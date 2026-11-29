@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-11-27 22:52",
+ "generated_at": "2026-11-29 02:54",
  "window_days": 1,
  "settings": {
   "date_range_days": 1,
   "stages": [],
   "auto_detect": true
  },
- "total": 2482,
- "new_count": 84,
+ "total": 2483,
+ "new_count": 6,
  "ai_stats": {
   "ai_calls": 1,
   "detected": [
@@ -28,6 +28,21 @@
  },
  "items": [
   {
+   "title": "2026年查道车照明灯与视频监控采购项目（二次）结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SZJC-SQ-GF-2026-01693-001&contentId=20777185&code=jggs",
+   "date": "2026-11-28",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
    "title": "校内集中采购SZUCG20260577HW “数字化”焊接动态变形监测技术系统组件 中标（成交）结果公告2026/11/27",
    "url": "https://bidding.szu.edu.cn/info/1024/387289.htm",
    "date": "2026-11-27",
@@ -40,7 +55,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "市生态环境局数字化总体设计项目（2026年）的采购结果公告",
@@ -57,7 +72,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市公安局盐田分局视频会议系统升级改造项目的采购公告",
@@ -74,7 +89,7 @@
     "视频会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "新建及修缮旧教学楼二楼四楼教师办公室及会议室改造项目的采购结果公告",
@@ -91,7 +106,7 @@
     "会议室改造"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "光明区人大常委会办公室多功能数码复合机（打印/复印）租赁服务项目意向公开",
@@ -108,7 +123,7 @@
     "多功能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "城市建设办公室（工程事务组）租赁彩色多功能复印机（实施购买前）",
@@ -125,7 +140,7 @@
     "多功能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "采购重点片区视频监控设备项目的采购公告",
@@ -142,7 +157,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "“青银计划”视频拍摄服务项目的采购公告",
@@ -159,7 +174,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "福田区视频AI大模型智能应用项目智能算力与多模态视觉智能引擎服务中标（成交）结果公告",
@@ -176,7 +191,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "福田区视频AI大模型智能应用项目承建商服务中标（成交）结果公告",
@@ -193,7 +208,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "采购视频结构化处理设备项目（重新征集）的采购结果公告",
@@ -210,7 +225,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "龙岗区二次供水设施提标改造工程（查漏补缺）-深水龙岗水务集团供水片区项目企业配套安防监控、水质监测设备采购开标情况",
@@ -227,7 +242,7 @@
     "安防监控"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "龙岗区二次供水设施提标改造工程（增补）—深水龙岗水务集团供水片区项目企业配套安防监控、水质监测设备采购开标情况",
@@ -244,7 +259,7 @@
     "安防监控"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年基层治理数字化平台运营服务采购结果公告",
@@ -261,7 +276,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市龙岗区第三人民医院数字化手术室采购（A）招标公告",
@@ -278,7 +293,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市人力资源和社会保障数据管理中心市人力资源保障局数字化总体设计项目(2026年)意向公开",
@@ -295,7 +310,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "沙井街道共和社区广场舞定向音响采购项目的采购结果公告",
@@ -312,7 +327,7 @@
     "音响"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "采购黄木岗社康排队叫号显示系统及自助机项目的采购公告",
@@ -329,7 +344,7 @@
     "显示"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南大学附属医院业务用房（病房）综合提升改造项目弱电智能...",
@@ -359,7 +374,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省政务服务和数字化建设服务中心-2026年省级政务信息化运维项目（网络链路租赁）标段四",
@@ -374,7 +389,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省政务服务和数字化建设服务中心-2026年省级政务信息化运维项目（网络链路租赁）标段三",
@@ -389,7 +404,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省政务服务和数字化建设服务中心-2026年省级政务信息化运维项目（网络链路租赁）标段一",
@@ -404,7 +419,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省政务服务和数字化建设服务中心-2026年省级政务信息化运维项目（云平台部分）标段二",
@@ -419,7 +434,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省政务服务和数字化建设服务中心--2026年省级政务信息化运维项目（云平台部分）标段三",
@@ -434,7 +449,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省政务服务和数字化建设服务中心吉林省博物馆数字化提升项目（一期）延期公告][延期公告]",
@@ -449,7 +464,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "阜外华中心血管病医院全数字化高端彩色多普勒超声诊断仪采购项目-中标公告",
@@ -563,7 +578,7 @@
     "音视频"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026-2027年市场营销服务类第一批框架采购（公开询比采购）成交候选人公示",
@@ -581,7 +596,7 @@
     "音视频"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【丰台区】[S110000A001021782020]园博园住宅三期工程Ⅱ标段项目智能化工程合格申请人商务信息公示",
@@ -596,7 +611,7 @@
     "智能化工程"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【西城区】[S110000A001045278001]中央党史和文献研究院南分办公区餐厅（礼堂）维修改造工程合格申请人商务信息公示",
@@ -611,7 +626,7 @@
     "礼堂"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【石景山区】[S110000C005115746001]古城中学(东校区)多功能楼设备配备(二期)教具采购项目公开招标公告",
@@ -641,7 +656,7 @@
     "音响"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【西城区】[S110000C005115711001]超高清视频分布式存储平台升级改造项目-02包成交公告更正公告",
@@ -656,7 +671,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【东城区】[S110000A001044118003]故宫周边院落申请式退租及恢复性修建二期项目中标候选人公示",
@@ -671,7 +686,7 @@
     "多功能"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【海淀区】[S110000A001036324044]海淀区东升镇北部片区朱房四街棚户区改造项目一期（安置房用地）（10#地块）电子与智能化工程施工资格预审公告",
@@ -686,7 +701,7 @@
     "智能化工程"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【海淀区】[S110000A001036324043]海淀区东升镇北部片区朱房四街棚户区改造项目一期(安置房用地)(09-1#住宅楼等31项)-电子与智能化工程施工资格预审公告",
@@ -701,7 +716,7 @@
     "智能化工程"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【石景山区】[S110000A001043342003]老山街道区域养老服务中心项目装修改造工程施工招标公告",
@@ -716,7 +731,7 @@
     "智能化工程"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "梅林安荟邻2027年裸眼3D视频制作项目供应商意向征集公告",
@@ -731,7 +746,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市深汕特别合作区安居有限公司档案管理及数字化服务项目候选人公示",
@@ -746,7 +761,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于采购《创意微视频》的申请候选人公示",
@@ -761,7 +776,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "果菜公司财务数字化系统候选人公示",
@@ -776,7 +791,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于芷峪澜湾安防监控系统项目招标文件的澄清通知",
@@ -791,7 +806,7 @@
     "安防监控"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深业上宸瑞府2026年第三轮小v自媒体视频投放服务询价采购公告",
@@ -806,7 +821,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "高清网络视频监控系统改造结果公示",
@@ -821,7 +836,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "五洲宾馆A 、B座电梯增设视频监控设备采购项目结果公示",
@@ -836,7 +851,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "高清网络视频监控系统改造候选人公示",
@@ -851,7 +866,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "东莞深燃综合能源项目2026-2027年度工程建设进展视频剪辑制作候选人公示",
@@ -866,7 +881,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳担保集团及所属企业2026年度数字化服务项目候选人公示",
@@ -881,7 +896,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳国际交流中心会议中心AV辅材采购项目-采购失败公示",
@@ -896,7 +911,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳音乐厅2026年小剧场投影机更换项目中标候选人公示",
@@ -911,7 +926,7 @@
     "投影"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "民宝路视频制作服务直接采购邀请函",
@@ -926,7 +941,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "系统集成事业部关于XTJC-3022011项目自控系统程序及上位机开发技术服务采购项目按公开询价方式采购的请示采购公告",
@@ -941,7 +956,7 @@
     "系统集成"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深城交项目参赛视频制作服务采购",
@@ -956,7 +971,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳国际交流中心会议酒店新媒体代运营服务项目招标公告",
@@ -971,7 +986,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "投资系统2026年第4次安全专题会及创新评审会议服务采购项目",
@@ -986,7 +1001,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深航2026年视频会议系统升级项目候选人公示",
@@ -1001,7 +1016,7 @@
     "视频会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市布吉供水有限公司2026-2027年度二供泵房安防监控视频点位接入授权项目中标候选人公示",
@@ -1017,7 +1032,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "福田区慢性病防治院住院配套医疗信息化建设项目合同公示",
@@ -1034,7 +1049,7 @@
     "信息化建设"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳大学总医院口腔中心建设项目信息化建设中软件开发的采购公告",
@@ -1051,7 +1066,7 @@
     "信息化建设"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】深圳鹏城技师学院2026年智慧城市学院物联网应用技术专业实训工作站采购项目合同公示",
@@ -1068,7 +1083,7 @@
     "智慧城市"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "公共交通安全立体防控系统C、D、服务器包及警用通信系统集成、交换机及内部办公场所基础设施信息化运维服务项目中标（成交）结果公告",
@@ -1085,7 +1100,7 @@
     "系统集成"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳医学科学院永久场地地块二会议设备采购项目（A）招标公告",
@@ -1102,7 +1117,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市公安局监所管理支队会议室设备采购项目(二次采购）的采购结果公告",
@@ -1119,7 +1134,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "光明区视联网会议系统及终端采购结果公告",
@@ -1136,7 +1151,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "香港中文大学（深圳）医院8号楼会议室设备采购项目（A）招标公告",
@@ -1153,7 +1168,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "多功能酶标仪的采购结果公告",
@@ -1170,7 +1185,7 @@
     "多功能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "田寮小学八秩美育成果展演暨元旦文艺晚会活动（调音师、灯光师）服务项目采购公告",
@@ -1187,7 +1202,7 @@
     "灯光"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "观澜派出所内部视频监控补盲项目的采购公告",
@@ -1204,7 +1219,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市公安局龙华分局公安智能视频租赁项目中标（成交）结果公告",
@@ -1221,7 +1236,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "新湖街道应急管理办（总值班室）关于2026年室内避难场所监控视频设备维护服务采购的公告(实施购买前)",
@@ -1238,7 +1253,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市公安局大鹏分局采购智能视频巡逻二期服务项目更正公告",
@@ -1255,7 +1270,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "AI智慧安防视频算法识别项目的采购公告",
@@ -1272,7 +1287,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深汕特别合作区软件和信息服务业 产业招商宣传视频制作服务项目的采购结果公告",
@@ -1289,7 +1304,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深汕公安分局内部视频监控运维服务项目的采购结果公告",
@@ -1306,7 +1321,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年宝安区妇幼保健院视频监控和门禁零星工程的采购结果公告",
@@ -1323,7 +1338,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "总院区电梯及门诊广告显示屏采购项目采购公告",
@@ -1340,7 +1355,7 @@
     "显示"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】深圳市中医院综合楼配套显示屏建设项目合同公示",
@@ -1357,7 +1372,7 @@
     "显示"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "[电子化][公开招标]吉林省新一代数字化金额风险监测预警平台【终止公告】",
@@ -1372,7 +1387,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南省周口监狱视频监控升级改造项目（二次）-公开招标公告",
@@ -1387,7 +1402,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年南方电网数字电网科技（广东）有限公司工程调试中心变电智能化工程施工安装服务框架公开招...",
@@ -1570,7 +1585,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南省农业农村厅河南省农业农村大数据平台和厅信息化基础设施运行维护项目公开招标公告",
@@ -1585,7 +1600,7 @@
     "数据平台"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市龙华科技实验高级中学校园安防监控设施设备采购项目（A）招标公告",
