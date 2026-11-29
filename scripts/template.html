@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>招投标项目情报看板 · 信息化/智能化/音视频</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --ink-2: #6b7280;
+    --line: #e5e7eb;
+    --brand: #1d4ed8;
+    --brand-soft: #eff4ff;
+    --ok: #047857;
+    --ok-soft: #ecfdf5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --danger: #be123c;
+    --danger-soft: #fff1f2;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 20px 48px; }
+  header.hero {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 12px; padding: 4px 2px 16px;
+  }
+  h1 { margin: 0; font-size: 24px; letter-spacing: .5px; }
+  h1 .accent { color: var(--brand); }
+  .meta { color: var(--ink-2); font-size: 13px; }
+  .admin-link { color: var(--brand); text-decoration: none; font-weight: 600; margin-left: 4px; }
+  .admin-link:hover { text-decoration: underline; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; }
+  .stat b { display: block; font-size: 24px; color: var(--brand); }
+  .stat span { color: var(--ink-2); font-size: 12px; }
+  .insight { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; }
+  .panel h3 { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+  .heat { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hword { cursor: pointer; padding: 5px 11px; border-radius: 999px; font-size: 13px; background: var(--brand-soft); color: var(--brand); border: 1px solid transparent; }
+  .hword .n { opacity: .65; font-size: 11px; margin-left: 3px; }
+  .hword:hover, .hword.on { background: var(--brand); color: #fff; }
+  .hword:hover .n, .hword.on .n { opacity: .85; }
+  .sbars { display: grid; gap: 8px; }
+  .sbar { display: grid; grid-template-columns: 48px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); }
+  .sbar .bar { background: #f1f5f9; border-radius: 6px; height: 14px; overflow: hidden; }
+  .sbar .fill { display: block; height: 100%; border-radius: 6px; }
+  .sbar .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .fill.s0 { background: #6366f1; } .fill.s1 { background: #059669; }
+  .fill.s2 { background: #2563eb; } .fill.s3 { background: #be123c; } .fill.s4 { background: #b45309; }
+  .tbars { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+  .tbar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; min-width: 0; }
+  .tbar .col { width: 100%; max-width: 34px; background: linear-gradient(180deg, #3b82f6, #1d4ed8); border-radius: 4px 4px 0 0; min-height: 2px; transition: height .3s ease; }
+  .tbar .lb { font-size: 10px; color: var(--ink-2); white-space: nowrap; transform: rotate(-38deg); transform-origin: bottom left; margin-top: 2px; }
+  .tbar .cnt { font-size: 10px; color: var(--brand); font-weight: 700; }
+  .filters {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 18px; display: flex;
+    flex-wrap: wrap; gap: 14px; align-items: center;
+  }
+  .filters .group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filters label { font-size: 13px; color: var(--ink-2); margin-right: 2px; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-2); border-radius: 999px;
+    padding: 5px 13px; font-size: 13px; cursor: pointer; transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--brand); color: var(--brand); }
+  .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .search {
+    flex: 1 1 220px; display: flex; gap: 8px; align-items: center;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: #fff;
+  }
+  .search input { border: 0; outline: 0; flex: 1; font-size: 14px; background: transparent; color: var(--ink); }
+  .result-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; color: var(--ink-2); font-size: 13px; }
+  .result-head b { color: var(--ink); }
+  .list { display: grid; gap: 10px; }
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 8px;
+    grid-template-columns: 92px 1fr;
+  }
+  .item .left { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .date { font-size: 12px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; border-radius: 6px; padding: 2px 8px; }
+  .tag.prov { background: var(--brand-soft); color: var(--brand); }
+  .tag.stage-gh { background: #eef2ff; color: #4338ca; }
+  .tag.stage-tb { background: var(--ok-soft); color: var(--ok); }
+  .tag.stage-zb { background: #eff6ff; color: #1d4ed8; }
+  .tag.stage-fix { background: var(--danger-soft); color: var(--danger); }
+  .tag.stage-other { background: var(--warn-soft); color: var(--warn); }
+  .tag.kw { background: #f3f4f6; color: var(--ink-2); }
+  .tag.src { background: #eef2ff; color: #4338ca; }
+  .tag.new { background: #dcfce7; color: #15803d; font-weight: 600; }
+  .item h3 { margin: 0; font-size: 15px; font-weight: 600; }
+  .item a { color: var(--ink); text-decoration: none; }
+  .item a:hover { color: var(--brand); text-decoration: underline; }
+  .empty {
+    text-align: center; color: var(--ink-2); padding: 48px 16px; background: var(--card);
+    border: 1px dashed var(--line); border-radius: var(--radius);
+  }
+  .pager {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;
+    margin-top: 18px;
+  }
+  .pager-info { color: var(--ink-2); font-size: 12px; margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .pager-btn {
+    min-width: 36px; padding: 6px 12px; border: 1px solid var(--line); background: #fff;
+    color: var(--ink); border-radius: 8px; font-size: 13px; cursor: pointer;
+    transition: all .15s ease; font-variant-numeric: tabular-nums;
+  }
+  .pager-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+  .pager-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .pager-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .pager-dot { color: var(--ink-2); padding: 0 2px; }
+  footer { margin-top: 26px; color: var(--ink-2); font-size: 12px; }
+  @media (max-width: 900px) {
+    .insight { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .item { grid-template-columns: 1fr; }
+    .item .left { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    h1 { font-size: 20px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .filters, .stats, .insight { display: none; }
+    .item { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>招投标项目情报看板 <span class="accent">· 信息化 / 智能化 / 音视频</span></h1>
+      <div class="meta">更新：<span id="updated"></span> ｜ 设置中心可调日期/阶段/关键词 <a class="admin-link" href="https://kennykaipro.github.io/bidding-board/admin.html" target="_blank" rel="noopener noreferrer">＋ 添加数据源 / 设置</a></div>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="概览统计">
+    <div class="stat"><b id="stTotal">0</b><span>收录项目</span></div>
+  </section>
+
+  <section class="insight" aria-label="态势感知">
+    <div class="panel">
+      <h3>🔥 热词态势 <span style="font-weight:400;font-size:11px">（点击热词即筛选）</span></h3>
+      <div class="heat" id="heat"></div>
+    </div>
+    <div class="panel">
+      <h3>🧩 阶段分布 <span style="font-weight:400;font-size:11px">（规划→招标→中标 全流程）</span></h3>
+      <div class="sbars" id="sbars"></div>
+    </div>
+    <div class="panel">
+      <h3>📈 每日动态</h3>
+      <div class="tbars" id="tbars"></div>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="筛选">
+    <div class="group" role="group" aria-label="省份筛选">
+      <label>省份</label>
+      <button class="chip active" data-prov="all">全部</button>
+    </div>
+    <div class="group" role="group" aria-label="阶段筛选">
+      <label>阶段</label>
+      <button class="chip active" data-stage="all">全部</button>
+      <button class="chip" data-stage="规划">规划/前期</button>
+      <button class="chip" data-stage="招标">招标/采购</button>
+      <button class="chip" data-stage="中标">中标/成交</button>
+      <button class="chip" data-stage="更正">更正/澄清</button>
+      <button class="chip" data-stage="其他">其他</button>
+    </div>
+    <div class="group" id="srcGroup" role="group" aria-label="来源筛选">
+      <label>来源</label>
+      <button class="chip active" data-src="all">全部</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="搜索标题关键词，如：智慧校园、监控、音视频…" aria-label="关键词搜索">
+    </div>
+  </section>
+
+  <div class="result-head"><span>共 <b id="shown">0</b> 条结果</span><span>按日期倒序</span></div>
+  <div class="list" id="list" aria-live="polite"></div>
+  <div class="empty" id="empty" hidden>没有符合条件的项目，换个筛选条件试试。</div>
+  <nav class="pager" id="pager" aria-label="分页"></nav>
+
+  <footer>本看板数据由程序每日自动抓取生成，仅供业务线索参考；以各平台原文为准。</footer>
+</div>
+
+<script>
+  window.__BIDDING_DATA__ = __DATA__;
+</script>
+<script src="./render.js" defer></script>
+</body>
+</html>

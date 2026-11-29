@@ -3,7 +3,7 @@
   var DATA = window.__BIDDING_DATA__ || null;
   if (!DATA || !DATA.items) DATA = { items: [] };
 
-  var items = DATA.items || [];
+  function boot() {
   var provinces = ["广东", "浙江", "江苏", "山东"];
   var STAGE_ORDER = ["规划", "招标", "中标", "更正", "其他"];
   var PAGE_SIZE = 20;
@@ -293,8 +293,27 @@
     }, 300);
   });
 
-  renderStats();
-  buildInsight();
-  render();
-  loadRegions();
+    renderStats();
+    buildInsight();
+    render();
+    loadRegions();
+  }
+
+  // 兜底刷新：即使 index.html 内嵌数据因发布延迟滞后，也读取已提交的 data/data.json。
+  // 读取失败或超时则退回内嵌数据，不影响原页面。
+  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = setTimeout(function () { if (controller) controller.abort(); }, 6000);
+  fetch("data/data.json?t=" + Date.now(), {
+    cache: "no-store",
+    signal: controller ? controller.signal : undefined
+  }).then(function (r) {
+    return r.ok ? r.json() : null;
+  }).then(function (d) {
+    if (d && Array.isArray(d.items) && (d.generated_at || "") > (DATA.generated_at || "")) {
+      DATA = d;
+    }
+  }).catch(function () {}).then(function () {
+    clearTimeout(timer);
+    boot();
+  });
 })();

@@ -34,6 +34,19 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
+# 运行时（GitHub Actions）默认 UTC，但数据源都按北京时间发布公告。
+# 统一用北京时间计算窗口和 generated_at，避免当天公告被算到前一天。
+try:
+    from zoneinfo import ZoneInfo
+    _CN_TZ = ZoneInfo("Asia/Shanghai")
+except Exception:  # 缺少 tzdata 时退回本机时区
+    _CN_TZ = None
+
+
+def now_cn():
+    return datetime.now(_CN_TZ) if _CN_TZ else datetime.now()
+
+
 # ============ 全局限速与并发保护 ============
 # 单域名限速：同一站点两次请求之间强制随机延时（默认 1200-2200ms），模拟人类浏览，防 WAF 封禁
 _DOMAIN_LAST = {}        # domain -> 上次请求完成时间
@@ -917,7 +930,7 @@ def parse_custom_source(src, cutoff: str, root: str = "", auto_detect: bool = Tr
     detected_parse = src.get("_detected_parse") or {}
     ptype = parse.get("type", "css")
     if ptype == "api_json":
-        end_date = datetime.now().strftime("%Y-%m-%d")
+        end_date = now_cn().strftime("%Y-%m-%d")
         items = _parse_api_json_custom(src, cutoff, end_date)
         stats["ok"] = sum(1 for it in items if "error" not in it)
         stats["fail"] = sum(1 for it in items if "error" in it)
@@ -1253,7 +1266,7 @@ def _parse_api_json_segmented(src, cutoff: str, end_date: str):
                 if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                     try:
                         ms = int(it.get(date_f) or 0)
-                        date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                        date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                     except Exception:  # noqa: BLE001
                         date = str(it.get(date_f) or "")[:10]
                 if date and date.replace("-", "") < cutoff.replace("-", ""):
@@ -1286,7 +1299,7 @@ def _parse_api_json_segmented(src, cutoff: str, end_date: str):
                 if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                     try:
                         ms = int(content[0].get(date_f) or 0)
-                        first_date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                        first_date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                     except Exception:  # noqa: BLE001
                         first_date = str(content[0].get(date_f) or "")[:10]
             if first_date and first_date.replace("-", "") < seg_begin.replace("-", ""):
@@ -1440,7 +1453,7 @@ def _parse_api_json_custom(src, cutoff: str, end_date: str):
             if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                 try:
                     ms = int(it.get(date_f) or 0)
-                    date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                    date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                 except Exception:  # noqa: BLE001
                     date = str(it.get(date_f) or "")[:10]
             href = str(it.get(link_f) or "")
@@ -1463,7 +1476,7 @@ def _parse_api_json_custom(src, cutoff: str, end_date: str):
             if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                 try:
                     ms = int(content[0].get(date_f) or 0)
-                    first_date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                    first_date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                 except Exception:  # noqa: BLE001
                     first_date = str(content[0].get(date_f) or "")[:10]
         if first_date and first_date.replace("-", "") < cutoff:
@@ -1681,7 +1694,7 @@ def main():
 
     days = args.days if args.days else int(settings.get("date_range_days", 7) or 7)
     stages_selected = settings.get("stages") or []
-    today = datetime.now()
+    today = now_cn()
     cutoff_date = today - timedelta(days=days)
     cutoff = cutoff_date.strftime("%Y%m%d")
     cutoff_dash = cutoff_date.strftime("%Y-%m-%d")
@@ -1905,7 +1918,9 @@ def main():
     if os.path.exists(seen_path):
         try:
             with open(seen_path, encoding="utf-8") as f:
-                seen_keys = set(json.load(f).get("keys", []))
+                # JSON 里二元组会变成 list，直接 set() 会因不可哈希而整体丢失
+                seen_keys = {tuple(k) for k in json.load(f).get("keys", [])
+                             if isinstance(k, (list, tuple)) and len(k) == 2}
         except Exception:
             seen_keys = set()
     new_count = 0

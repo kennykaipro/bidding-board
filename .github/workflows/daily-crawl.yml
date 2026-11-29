@@ -1,12 +1,25 @@
 name: 每日抓取招投标数据
 
 on:
+  push:
+    branches: [main]
+    # 生成物不再回触发工作流，避免"抓取→提交→再抓取"的死循环
+    paths-ignore:
+      - 'data/**'
+      - 'index.html'
   schedule:
-    - cron: '0 22 * * *' # UTC 22:00 = 北京时间 06:00
+    # GitHub 定时任务可能延迟或漏跑，设置多个时段互为兜底；同日已成功抓取会自动跳过
+    - cron: '0 18 * * *' # 北京时间 02:00
+    - cron: '0 22 * * *' # 北京时间 06:00
+    - cron: '0 2 * * *'  # 北京时间 10:00
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: daily-crawl-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   crawl:
@@ -16,26 +29,53 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: 今日已更新则跳过
+        id: fresh
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Shanghai date +%F)
+          gen=$(python3 -c "import json; print((json.load(open('data/data.json',encoding='utf-8')).get('generated_at') or '')[:10])" 2>/dev/null || true)
+          if [ "$gen" = "$today" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今日 $today 已抓取，跳过重复运行"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "上次抓取：$gen，今日：$today，开始抓取"
+          fi
+
       - name: Setup Python
+        if: steps.fresh.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install dependencies
+        if: steps.fresh.outputs.skip != 'true'
         run: pip install requests beautifulsoup4 pycryptodome lxml
 
+      - name: 校验页面模板
+        if: steps.fresh.outputs.skip != 'true'
+        run: test -f scripts/template.html || { echo "缺少 scripts/template.html，无法重建首页"; exit 1; }
+
       - name: Run crawler
-        run: python scripts/crawler.py --days 30
+        if: steps.fresh.outputs.skip != 'true'
+        run: python scripts/crawler.py --days 1
 
       - name: Commit data
+        if: steps.fresh.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/data.json
+          git pull --rebase origin main
+          # 必须提交 index.html：页面读取的是内嵌数据，只提交 data.json 前台不会更新
+          git add -- data/data.json data/seen.json index.html
           if git diff --cached --quiet; then
             echo "源数据无变化"
           else
-            git commit -m "chore: daily crawl $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git commit -m "chore: daily crawl $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M:%S%z) [skip ci]"
           fi
-          git pull --rebase origin main
           git push
