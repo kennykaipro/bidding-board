@@ -1220,6 +1220,90 @@ def parse_szu_datanews(src, cutoff_dash: str, end_dash: str):
     return items
 
 
+def _crcement_fetch_json(url: str, body: dict):
+    """华润建材采购平台 API 抓取：站点 TLS 使用旧的 renegotiation 协议，
+    需开启 OP_LEGACY_SERVER_CONNECT 才能建立连接；纯规则，0 AI 调用。"""
+    import ssl as _ssl
+    import json as _json
+    ctx = _ssl.create_default_context()
+    try:
+        ctx.options |= _ssl.OP_LEGACY_SERVER_CONNECT
+    except Exception:  # noqa: BLE001
+        pass
+    payload = _json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, method="POST", headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0",
+        "Content-Type": "application/json",
+        "Referer": "https://b2b.crcement.com/",
+        "Origin": "https://b2b.crcement.com",
+    })
+    with urllib.request.urlopen(req, timeout=15, context=ctx) as r:
+        return _json.loads(r.read().decode("utf-8", errors="replace"))
+
+
+def parse_crcement(src, cutoff_dash: str, end_dash: str):
+    """华润建材科技·网上招采平台（crcement）API 源：
+    - 公告列表接口 POST /srm-source/portal/souNotice/listPageBySou（公开，无需登录）；
+    - tempCode：2=采购公告、3=投标邀请函、5=延长报价公告；
+    - 响应 records 含 title / startDate / endDate / sourceNum / status / context（HTML 全文）；
+    - 按发布时间倒序，早于截止日期即熔断；页面 URL 用 /home/notice-detail?id=xxx。"""
+    name = src.get("name", src["key"])
+    base = "https://b2b.crcement.com"
+    api = base + "/srm-source/portal/souNotice/listPageBySou"
+    temp_codes = src.get("temp_codes") or ["2", "3", "5"]
+    items = []
+    for tc in temp_codes:
+        before = len(items)
+        consec_empty = 0
+        for page in range(1, 201):
+            try:
+                d = _crcement_fetch_json(api, {
+                    "tempCode": tc, "pageNum": page, "pageSize": 50, "queryTotal": "0",
+                })
+            except Exception as exc:  # noqa: BLE001
+                _log(f"\033[31m[采集] 站点「{name}」：tempCode={tc} 第{page}页请求失败：{exc}\033[0m")
+                break
+            recs = (d.get("data") or {}).get("records") or []
+            got = 0
+            reached_cutoff = False
+            for r in recs:
+                title = (r.get("title") or r.get("souName") or "").strip()
+                if not title:
+                    continue
+                d0 = _normalize_date(r.get("startDate") or r.get("createTime") or "")
+                if not d0:
+                    continue
+                if d0 < cutoff_dash:
+                    reached_cutoff = True
+                    break
+                rid = r.get("id") or ""
+                items.append({
+                    "title": title,
+                    "url": f"{base}/#/home/notice-detail?id={rid}" if rid else (r.get("sourceNum") or title),
+                    "date": d0,
+                    "stage": src.get("stage", "公告"),
+                    "province": src.get("source_province", "") or "",
+                    "source_num": r.get("sourceNum") or "",
+                    "end_date": (r.get("endDate") or "")[:10],
+                    "status": r.get("status") or "",
+                })
+                got += 1
+            if reached_cutoff:
+                _log(f"\033[33m[采集] 站点「{name}」：tempCode={tc} 第{page}页出现早于截止日期，熔断\033[0m")
+                break
+            if got == 0:
+                consec_empty += 1
+                if consec_empty >= 2:
+                    _log(f"[采集] 站点「{name}」：tempCode={tc} 连续{consec_empty}页无数据，停止")
+                    break
+            else:
+                consec_empty = 0
+            if page >= 200:
+                _log(f"[采集] 站点「{name}」：tempCode={tc} 到达最大翻页数停止")
+        _log(f"[采集] 站点「{name}」：tempCode={tc} 新增 {len(items) - before} 条")
+    return items
+
+
 def _aes_decrypt_payload(data, key: str, iv: str, encoding: str = "base64"):
     """福建式响应解密：密文先按 encoding 解码，再 AES-128-CBC PKCS7 解密为 UTF-8 文本。"""
     try:
@@ -1872,6 +1956,13 @@ def main():
             # 深圳大学招投标管理中心：列表页内嵌全量公告 JSON（var datanews），
             # 支持多栏目（招标公告/中标公示/采购意向公开），纯规则 0 AI 调用。
             parsed = parse_szu_datanews(src, src_cutoff_dash, end_dash)
+            stats = {"ok": len(parsed), "fail": 0,
+                     "dynamic": False, "ai_calls": 0, "detected": False,
+                     "skipped": False, "reused": False}
+        elif key == "crcement":
+            # 华润建材·网上招采平台：API 列表（采购公告/投标邀请/延长报价），
+            # 站点 TLS 旧协议需 legacy 选项，纯规则 0 AI 调用。
+            parsed = parse_crcement(src, src_cutoff_dash, end_dash)
             stats = {"ok": len(parsed), "fail": 0,
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
