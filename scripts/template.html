@@ -76,6 +76,15 @@
   }
   .chip:hover { border-color: var(--brand); color: var(--brand); }
   .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .srcprov { width: 100%; }
+  .srcprov-head {
+    display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent;
+    color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 2px;
+  }
+  .srcprov-head .arrow { font-size: 10px; transition: transform .18s ease; display: inline-block; }
+  .srcprov-head.open .arrow { transform: rotate(90deg); }
+  .srcprov-body { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 10px 4px; }
+  .srcprov-body[hidden] { display: none; }
   .search {
     flex: 1 1 220px; display: flex; gap: 8px; align-items: center;
     border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: #fff;
@@ -180,6 +189,12 @@
       <button class="chip" data-stage="中标">中标/成交</button>
       <button class="chip" data-stage="更正">更正/澄清</button>
       <button class="chip" data-stage="其他">其他</button>
+    </div>
+    <div class="group" role="group" aria-label="单位类型筛选">
+      <label>单位类型</label>
+      <button class="chip active" data-kind="all">全部</button>
+      <button class="chip" data-kind="企业">企业</button>
+      <button class="chip" data-kind="事业单位">事业单位</button>
     </div>
     <div class="group" id="srcGroup" role="group" aria-label="来源筛选">
       <label>来源</label>
