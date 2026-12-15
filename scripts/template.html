@@ -85,6 +85,54 @@
   .srcprov-head.open .arrow { transform: rotate(90deg); }
   .srcprov-body { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 10px 4px; }
   .srcprov-body[hidden] { display: none; }
+  .srcprov-head .num { margin-left: 4px; color: var(--ink-2); font-weight: 400; font-size: 12px; opacity: .75; }
+  .srcprov-head.open .num { color: var(--brand); opacity: 1; }
+  .srcprov-body .chip .mini { font-size: 11px; opacity: .7; margin-left: 4px; }
+  .kwbox {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 12px 16px; margin-bottom: 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .kw-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .kw-label { font-size: 13px; color: var(--ink-2); font-weight: 600; margin-right: 2px; }
+  .kw-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .kw-tab {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-2); border-radius: 8px;
+    padding: 5px 12px; font-size: 13px; cursor: pointer; transition: all .15s ease;
+  }
+  .kw-tab:hover { border-color: var(--brand); color: var(--brand); }
+  .kw-tab.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+  .kw-tab .cnt { opacity: .6; font-size: 11px; margin-left: 3px; }
+  .kw-search {
+    flex: 1 1 200px; display: flex; gap: 8px; align-items: center;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: #fff;
+  }
+  .kw-search input { border: 0; outline: 0; flex: 1; font-size: 14px; background: transparent; color: var(--ink); }
+  .kw-clear { border-color: var(--line); background: #fff; color: var(--ink-2); }
+  .kw-body { border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .kw-body[hidden] { display: none; }
+  .kw-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .kw-mini { font-size: 12px; padding: 3px 10px; border-radius: 8px; }
+  .kw-hint { font-size: 12px; color: var(--ink-2); margin-left: 4px; }
+  .kw-words { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kw-word {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-2); border-radius: 999px;
+    padding: 4px 12px; font-size: 13px; cursor: pointer; transition: all .15s ease;
+  }
+  .kw-word:hover { border-color: var(--brand); color: var(--brand); }
+  .kw-word.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .kw-sel {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    border-top: 1px dashed var(--line); padding-top: 10px;
+  }
+  .kw-sel[hidden] { display: none; }
+  .kw-sel-label { font-size: 12px; color: var(--ink-2); }
+  .kw-sel-chip {
+    display: inline-flex; align-items: center; gap: 5px; border-radius: 999px;
+    background: var(--brand); color: #fff; font-size: 12px; padding: 3px 10px;
+  }
+  .kw-sel-chip .x { cursor: pointer; opacity: .85; font-weight: 700; padding: 0 2px; }
+  .kw-sel-chip .x:hover { opacity: 1; }
   .search {
     flex: 1 1 220px; display: flex; gap: 8px; align-items: center;
     border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: #fff;
@@ -201,7 +249,29 @@
       <button class="chip active" data-src="all">全部</button>
     </div>
     <div class="search">
-      <input id="q" type="search" placeholder="搜索标题关键词，如：智慧校园、监控、音视频…" aria-label="关键词搜索">
+      <input id="q" type="search" placeholder="搜索标题关键词，如：智慧校园、监控、音视频…" aria-label="标题搜索">
+    </div>
+  </section>
+
+  <section class="kwbox" aria-label="关键词筛选">
+    <div class="kw-top">
+      <span class="kw-label">关键词</span>
+      <div class="kw-tabs" id="kwTabs" role="group" aria-label="关键词大类"></div>
+      <div class="kw-search">
+        <input id="kwSearch" type="search" placeholder="搜候选词，或输入新词后回车添加" aria-label="关键词搜索候选">
+      </div>
+      <button type="button" class="chip kw-clear" id="kwClear">清空</button>
+    </div>
+    <div class="kw-body" id="kwBody" hidden>
+      <div class="kw-sub">
+        <button type="button" class="chip kw-mini" id="kwAll">全选本类</button>
+        <button type="button" class="chip kw-mini" id="kwNone">清空本类</button>
+        <span class="kw-hint" id="kwHint"></span>
+      </div>
+      <div class="kw-words" id="kwWords"></div>
+    </div>
+    <div class="kw-sel" id="kwSel" hidden>
+      <span class="kw-sel-label">已选</span>
     </div>
   </section>
 
