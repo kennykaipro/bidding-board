@@ -1304,6 +1304,164 @@ def parse_crcement(src, cutoff_dash: str, end_dash: str):
     return items
 
 
+# ============ 中交招商局电子招标采购平台（ciesco） ============
+# 平台特点：
+#  - 列表接口 POST /zsj-menhu-web/gonggao/pageQuery，受 WAF 概率性拦截（同 URL 有时 200 有时 403）；
+#  - 请求必须带签名 header：X-Timestamp = Date.now()；
+#    concat = str(now) + lastUrl(接口名) + templateConfig；chars = sorted(concat)[::-1]；
+#    X-Authorization = md5(''.join(chars))；
+#  - templateConfig 从门户模板配置 /portalDomain/getTemplateConfigByDomain 获取（templateConfig 字段）；
+#  - gongGaoType：1=采购公告、2=评审结果(成交候选人公示)、3=项目结果、4=项目终止；
+#  - 分页固定 15 条/页（pageSize 其他值返回空列表）；数据按公告时间倒序，早于截止日期即熔断；
+#  - 不同 gongGaoType 的列表项字段不同：type1/3 用 ggStartTime+ggGuid；type2 用 gongShiStartTime+guid；
+#    type4 用 orderTime+zhongZhiGuid；详情路由 zbggDetail(采购/结果)/jgggDetail(评审)/zzggDetail(终止)。
+_CIESCO_BASE = "https://dzzb.ciesco.com.cn"
+_CIESCO_API = _CIESCO_BASE + "/zsj-menhu-web/gonggao/pageQuery"
+_CIESCO_DEFAULT_TC = "92d58439-e6aa-42ff-b06a-4d4379a4b36c-78"
+
+
+def _ms_to_dash(ms):
+    """毫秒时间戳 -> YYYY-MM-DD；非法输入返回空串。"""
+    if not ms:
+        return ""
+    try:
+        return datetime.fromtimestamp(int(ms) / 1000).strftime("%Y-%m-%d")
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _ciesco_fetch_json(body, template_config: str, retries: int = 6):
+    """中交平台列表接口：带 WAF 签名（X-Timestamp + X-Authorization）+ Referer，403 概率拦截时重试。
+    实测 WAF 对同 URL 概率性 403（约 45%），与请求频率关系不大，故重试等待取短值。"""
+    url = _CIESCO_API
+    last_url = url.split("?")[0].split("/")[-1]  # "pageQuery"
+    last = None
+    for _i in range(retries):
+        try:
+            now = int(time.time() * 1000)
+            concat = str(now) + last_url + template_config
+            chars = sorted(concat)[::-1]
+            auth = hashlib.md5("".join(chars).encode()).hexdigest()
+            payload = json.dumps(body).encode("utf-8")
+            req = urllib.request.Request(url, data=payload, method="POST", headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0",
+                "Content-Type": "application/json",
+                "Referer": _CIESCO_BASE + "/zsj-portal/trade-infomation",
+                "Origin": _CIESCO_BASE,
+                "X-Timestamp": str(now),
+                "X-Authorization": auth,
+            })
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return json.loads(r.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 403:  # WAF 概率拦截，短等待后重试
+                time.sleep(0.8 + random.random() * 0.7)
+                continue
+            raise
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(0.5 + random.random() * 0.5)
+    raise last
+
+
+def _ciesco_parse_type(src, gt, cutoff_dash: str, name: str, max_pages: int, template_config: str):
+    """单公告类型抓取：翻页 15 条/页，早于截止日期熔断；页级失败短等后重试一次再停；返回该类型 items。"""
+    items = []
+    consec_empty = 0
+    for page in range(1, max_pages + 1):
+        body = {"pageNum": page, "pageSize": 15, "total": 0,
+                "xinXiGuanLiType": "1", "jiTuanId": "", "zbFangShi": "",
+                "xmLeiXing": "", "gongGaoType": str(gt), "needErJiDanWei": 0,
+                "gongGaoPageConfigDtoList": []}
+        try:
+            d = _ciesco_fetch_json(body, template_config)
+        except Exception as exc:  # noqa: BLE001
+            # 单页 403 失败不立即熔断：可能遇临时风控，整体重试一次该页
+            _log(f"\033[33m[采集] 站点「{name}」：gongGaoType={gt} 第{page}页请求失败（{exc}），3秒后重试整页\033[0m")
+            time.sleep(3.0)
+            try:
+                d = _ciesco_fetch_json(body, template_config)
+            except Exception as exc2:  # noqa: BLE001
+                _log(f"\033[31m[采集] 站点「{name}」：gongGaoType={gt} 第{page}页重试仍失败：{exc2}，停止\033[0m")
+                break
+        lst = (d.get("data") or {}).get("list") or []
+        got = 0
+        reached_cutoff = False
+        for r in lst:
+            title = (r.get("ggName") or "").strip()
+            if not title:
+                continue
+            ts = r.get("ggStartTime") or r.get("gongShiStartTime") or r.get("orderTime") or r.get("createOrUpdatetime") or 0
+            d0 = _ms_to_dash(ts)
+            if not d0:
+                continue
+            if d0 < cutoff_dash:
+                reached_cutoff = True
+                break
+            gid = r.get("ggGuid") or r.get("guid") or r.get("zhongZhiGuid") or ""
+            rtype = r.get("type") or ""
+            if rtype == "menhuhxrgslist":          # 评审结果/成交候选人公示
+                route = "jgggDetail"
+            elif rtype == "menhuxmzzlist":         # 项目终止
+                route = "zzggDetail"
+            else:                                   # 采购公告 / 项目结果
+                route = "zbggDetail"
+            url = f"{_CIESCO_BASE}/zsj-portal/port-detail/{route}?guid={gid}" if gid else ""
+            items.append({
+                "title": title,
+                "url": url,
+                "date": d0,
+                "stage": src.get("stage", "公告"),
+                "province": match_province(title) or src.get("source_province", "") or "",
+                "zbr_name": r.get("zbrName") or r.get("zbRName") or "",
+                "gg_guid": gid,
+                "end_date": _ms_to_dash(r.get("ggEndTime")),
+            })
+            got += 1
+        if reached_cutoff:
+            _log(f"\033[33m[采集] 站点「{name}」：gongGaoType={gt} 第{page}页出现早于截止日期，熔断\033[0m")
+            break
+        if got == 0:
+            consec_empty += 1
+            if consec_empty >= 2:
+                _log(f"[采集] 站点「{name}」：gongGaoType={gt} 连续{consec_empty}页无数据，停止")
+                break
+        else:
+            consec_empty = 0
+        if page >= max_pages:
+            _log(f"[采集] 站点「{name}」：gongGaoType={gt} 到达最大翻页数停止")
+        # 域内限速：WAF 概率拦截与频率关系不大，短间隔即可
+        time.sleep(0.3 + random.random() * 0.4)
+    return items
+
+
+def parse_ciesco(src, cutoff_dash: str, end_dash: str):
+    """中交招商局电子招标采购平台（ciesco）API 源：
+    - 公开接口 + WAF 签名（X-Timestamp / X-Authorization），纯规则 0 AI 调用；
+    - gongGaoType：1=采购公告、2=评审结果、3=项目结果、4=项目终止（配置 gonggao_types 可选）；
+    - 分页固定 15 条/页，按公告时间倒序，早于截止日期即熔断（30 天窗口约 380 页/类型）；
+    - 多类型并发抓取提速，域内限速 + 403 重试防 WAF 封禁。"""
+    name = src.get("name", src["key"])
+    gonggao_types = [str(g) for g in (src.get("gonggao_types") or ["1", "2", "3", "4"])]
+    max_pages = int(src.get("max_pages") or 400)
+    template_config = src.get("template_config") or _CIESCO_DEFAULT_TC
+    all_items = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(3, len(gonggao_types))) as ex:
+        futs = {ex.submit(_ciesco_parse_type, src, gt, cutoff_dash, name, max_pages, template_config): gt
+                for gt in gonggao_types}
+        for fut in concurrent.futures.as_completed(futs):
+            gt = futs[fut]
+            try:
+                items = fut.result()
+            except Exception as exc:  # noqa: BLE001
+                _log(f"\033[31m[采集] 站点「{name}」：gongGaoType={gt} 解析异常：{exc}\033[0m")
+                continue
+            _log(f"[采集] 站点「{name}」：gongGaoType={gt} 新增 {len(items)} 条")
+            all_items.extend(items)
+    return all_items
+
+
 def _aes_decrypt_payload(data, key: str, iv: str, encoding: str = "base64"):
     """福建式响应解密：密文先按 encoding 解码，再 AES-128-CBC PKCS7 解密为 UTF-8 文本。"""
     try:
@@ -1952,7 +2110,7 @@ def main():
                      "fail": sum(1 for e in parsed if "error" in e),
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
-        elif key == "szu_bidding":
+        elif key in ("szu", "szu_bidding"):
             # 深圳大学招投标管理中心：列表页内嵌全量公告 JSON（var datanews），
             # 支持多栏目（招标公告/中标公示/采购意向公开），纯规则 0 AI 调用。
             parsed = parse_szu_datanews(src, src_cutoff_dash, end_dash)
@@ -1963,6 +2121,13 @@ def main():
             # 华润建材·网上招采平台：API 列表（采购公告/投标邀请/延长报价），
             # 站点 TLS 旧协议需 legacy 选项，纯规则 0 AI 调用。
             parsed = parse_crcement(src, src_cutoff_dash, end_dash)
+            stats = {"ok": len(parsed), "fail": 0,
+                     "dynamic": False, "ai_calls": 0, "detected": False,
+                     "skipped": False, "reused": False}
+        elif key == "ciesco":
+            # 中交招商局电子招标采购平台：API 列表（采购公告/评审结果/项目结果/项目终止），
+            # 请求带 WAF 签名（X-Timestamp + X-Authorization），纯规则 0 AI 调用。
+            parsed = parse_ciesco(src, src_cutoff_dash, end_dash)
             stats = {"ok": len(parsed), "fail": 0,
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
