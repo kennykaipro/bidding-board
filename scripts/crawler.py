@@ -1161,6 +1161,59 @@ def parse_szwater_search(src, cutoff_dash: str, end_dash: str, max_pages: int = 
     return items
 
 
+def parse_szu_datanews(src, cutoff_dash: str, end_dash: str):
+    """深圳大学招投标管理中心（szu_bidding）源：
+    - 列表页（第一页）内嵌全量公告 JSON（var datanews = [...]），kkpager 为前端分页；
+    - 直接解析首屏 JSON，按发布时间倒序，早于截止日期即熔断；
+    - 每条字段：showTitle=标题、date/showDate=日期、url.asString=链接（相对路径用列表页拼接）；
+    - 支持 list_urls 配置多个栏目（招标公告/中标公示/采购意向公开等）。"""
+    import json
+    import re as _re
+    name = src.get("name", src["key"])
+    items = []
+    list_urls = src.get("list_urls") or []
+    if not list_urls and src.get("list_url"):
+        list_urls = [src["list_url"]]
+    for lu in list_urls:
+        stage = lu.get("stage") or src.get("stage", "公告") if isinstance(lu, dict) else src.get("stage", "公告")
+        url = lu.get("url") if isinstance(lu, dict) else lu
+        try:
+            html = fetch_with_requests(url)
+        except Exception as exc:  # noqa: BLE001
+            _log(f"\033[31m[采集] 站点「{name}」：{url} 请求失败：{exc}\033[0m")
+            continue
+        m = _re.search(r"var\s+datanews\s*=\s*(\[.*?\])\s*;", html, _re.S)
+        if not m:
+            _log(f"\033[31m[采集] 站点「{name}」：{url} 未找到 datanews JSON，跳过\033[0m")
+            continue
+        try:
+            rows = json.loads(m.group(1))
+        except Exception as exc:  # noqa: BLE001
+            _log(f"\033[31m[采集] 站点「{name}」：{url} datanews JSON 解析失败：{exc}\033[0m")
+            continue
+        before = len(items)
+        for row in rows:
+            title = (row.get("showTitle") or row.get("tipsTitle") or "").strip()
+            if not title:
+                continue
+            d = _normalize_date(row.get("showDate") or row.get("date") or "")
+            if not d:
+                continue
+            if d < cutoff_dash:
+                break  # 时间倒序，早于截止日期即熔断
+            link = (row.get("url") or {}).get("asString") or ""
+            full = abs_url(url, link)
+            items.append({
+                "title": title,
+                "url": full,
+                "date": d,
+                "stage": stage,
+                "province": src.get("source_province", "") or "",
+            })
+        _log(f"[采集] 站点「{name}」：{url} 解析 {len(items) - before} 条")
+    return items
+
+
 def _aes_decrypt_payload(data, key: str, iv: str, encoding: str = "base64"):
     """福建式响应解密：密文先按 encoding 解码，再 AES-128-CBC PKCS7 解密为 UTF-8 文本。"""
     try:
@@ -1807,6 +1860,13 @@ def main():
             parsed = (parsed if isinstance(parsed, list) else []) + search_items
             stats = {"ok": sum(1 for e in parsed if "error" not in e),
                      "fail": sum(1 for e in parsed if "error" in e),
+                     "dynamic": False, "ai_calls": 0, "detected": False,
+                     "skipped": False, "reused": False}
+        elif key == "szu_bidding":
+            # 深圳大学招投标管理中心：列表页内嵌全量公告 JSON（var datanews），
+            # 支持多栏目（招标公告/中标公示/采购意向公开），纯规则 0 AI 调用。
+            parsed = parse_szu_datanews(src, src_cutoff_dash, end_dash)
+            stats = {"ok": len(parsed), "fail": 0,
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
         else:
