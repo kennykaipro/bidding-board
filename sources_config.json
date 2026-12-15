@@ -148,31 +148,46 @@
     },
     {
       "key": "szu",
-      "name": "深圳大学采购网",
-      "kind": "教育",
+      "name": "深圳大学招投标管理中心",
+      "kind": "事业单位",
       "stage": "公告",
-      "list_url": "https://bidding.szu.edu.cn/",
-      "page_depth": 1,
       "parse": {
-        "type": "css",
-        "item": "li:has(em)",
-        "title": "a.flex",
-        "date": "em",
-        "link": "a.flex"
+        "type": "datanews"
       },
-      "filter": true
+      "filter": true,
+      "list_urls": [
+        {
+          "url": "https://bidding.szu.edu.cn/cggg/zbcg/xnjzcg.htm",
+          "stage": "招标"
+        },
+        {
+          "url": "https://bidding.szu.edu.cn/cjjg/zbjggs/xnjzcg.htm",
+          "stage": "中标"
+        },
+        {
+          "url": "https://bidding.szu.edu.cn/cggg/cgyxgk.htm",
+          "stage": "规划"
+        }
+      ],
+      "source_province": "广东",
+      "days": 30
     },
     {
       "key": "crcement",
-      "name": "华润水泥采购网",
+      "name": "华润建材科技·网上招采平台",
       "kind": "央企",
       "stage": "公告",
-      "list_url": "https://b2b.crcement.com/#/home/index-more",
-      "page_depth": 1,
       "parse": {
         "type": "css"
       },
-      "filter": true
+      "filter": true,
+      "temp_codes": [
+        "2",
+        "3",
+        "5"
+      ],
+      "source_province": "广东",
+      "days": 30
     },
     {
       "key": "job592",
@@ -1041,29 +1056,6 @@
         "阶梯教室",
         "音乐厅"
       ],
-      "days": 30
-    },
-    {
-      "key": "szu_bidding",
-      "name": "深圳大学招投标管理中心",
-      "kind": "事业单位",
-      "stage": "公告",
-      "list_urls": [
-        {
-          "url": "https://bidding.szu.edu.cn/cggg/zbcg/xnjzcg.htm",
-          "stage": "招标"
-        },
-        {
-          "url": "https://bidding.szu.edu.cn/cjjg/zbjggs/xnjzcg.htm",
-          "stage": "中标"
-        },
-        {
-          "url": "https://bidding.szu.edu.cn/cggg/cgyxgk.htm",
-          "stage": "规划"
-        }
-      ],
-      "filter": true,
-      "source_province": "广东",
       "days": 30
     }
   ],
