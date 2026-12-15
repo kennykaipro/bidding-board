@@ -1192,6 +1192,7 @@ def parse_szu_datanews(src, cutoff_dash: str, end_dash: str):
             _log(f"\033[31m[采集] 站点「{name}」：{url} datanews JSON 解析失败：{exc}\033[0m")
             continue
         before = len(items)
+        stale = 0
         for row in rows:
             title = (row.get("showTitle") or row.get("tipsTitle") or "").strip()
             if not title:
@@ -1200,7 +1201,12 @@ def parse_szu_datanews(src, cutoff_dash: str, end_dash: str):
             if not d:
                 continue
             if d < cutoff_dash:
-                break  # 时间倒序，早于截止日期即熔断
+                # 置顶公告可能早于窗口且夹在最新数据中，先跳过；连续旧数据才熔断
+                stale += 1
+                if stale >= 30:
+                    break
+                continue
+            stale = 0
             link = (row.get("url") or {}).get("asString") or ""
             full = abs_url(url, link)
             items.append({
