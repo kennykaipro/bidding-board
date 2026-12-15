@@ -474,6 +474,67 @@
     box.appendChild(next);
   }
 
+  var ZB_METHOD_MAP = {
+    "1": "公开招标", "2": "邀请招标", "3": "竞争性磋商", "4": "竞争性谈判",
+    "5": "询价", "6": "单一来源", "7": "谈判采购", "8": "询比采购",
+    "9": "询价采购", "10": "比选", "11": "竞价", "12": "公开比选",
+    "13": "框架协议", "14": "电子竞价", "15": "竞争性磋商采购"
+  };
+  function methodText(it) {
+    var d = it.detail || {};
+    if (d.method) return d.method;
+    var zm = it.zb_method || it.method || "";
+    if (ZB_METHOD_MAP[zm]) return ZB_METHOD_MAP[zm];
+    return zm;
+  }
+  // 详情摘要：把 detail 里的关键字段渲染成可读信息块
+  function detailMeta(it) {
+    var d = it.detail || {};
+    var rows = [];
+    function row(label, val) {
+      if (val === undefined || val === null || val === "") return;
+      rows.push('<div class="drow"><span class="dlab">' + label + '</span><span class="dval">' + esc(val) + '</span></div>');
+    }
+    row("项目编号", d.project_no || it.project_no);
+    var m = methodText(it);
+    if (m) row("招标方式", m);
+    row("招标人", d.buyer || d.caiGouRen);
+    row("成交人", d.winner);
+    row("截止时间", d.deadline || it.end_date);
+    row("开始时间", d.start_time);
+    row("联系人", d.contact || d.linkMan);
+    row("电话", d.phone || d.mobile);
+    row("终止原因", d.reason);
+    return rows.length ? '<div class="dmeta">' + rows.join("") + '</div>' : "";
+  }
+  // 详情正文区：预览 + 展开完整内容
+  function detailBody(it) {
+    var d = it.detail || {};
+    var content = d.content || "";
+    var extra = [];
+    if (d.requirement) extra.push('<h4>资格要求</h4><div class="dsec">' + esc(d.requirement) + '</div>');
+    if (d.cand_text) extra.push('<h4>候选供应商</h4><div class="dsec">' + esc(d.cand_text) + '</div>');
+    var full = '<div class="dfull">' + (content ? '<div class="dsec">' + esc(content) + '</div>' : "") + extra.join("") + '</div>';
+    if (!content && !extra.length) return "";
+    var preview = content.length > 220 ? content.slice(0, 220) + "…" : content;
+    var hasFull = content.length > 220 || extra.length;
+    var btnLabel = content.length > 220 ? "展开完整内容" : "查看详情";
+    var btn = hasFull
+      ? '<button type="button" class="dbtn" data-act="toggle" data-open="' + esc(btnLabel) + '">' + btnLabel + '</button>'
+      : "";
+    return '<div class="dbody">' +
+      '<div class="dpreview">' + esc(preview) + '</div>' +
+      (hasFull ? '<div class="dfold" hidden>' + full + '</div>' : "") +
+      btn + '</div>';
+  }
+  function detailHTML(it) {
+    if (!it.detail) return "";
+    var meta = detailMeta(it);
+    var body = detailBody(it);
+    if (!meta && !body) return "";
+    return '<div class="detail">' + meta + body + '</div>';
+  }
+
   function render() {
     var shown = filtered();
     var totalPages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
@@ -500,7 +561,23 @@
       });
       el.innerHTML =
         '<div class="left"><span class="date">' + esc(it.date) + '</span><span class="tags">' + tags.join("") + '</span></div>' +
-        '<h3><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + highlight(it.title, state.q) + '</a></h3>';
+        '<div class="main"><h3><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + highlight(it.title, state.q) + '</a></h3>' +
+        detailHTML(it) + '</div>';
+      var btn = el.querySelector(".dbtn[data-act='toggle']");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var fold = el.querySelector(".dfold");
+          if (!fold) return;
+          var hidden = fold.hasAttribute("hidden");
+          if (hidden) {
+            fold.removeAttribute("hidden");
+            btn.textContent = "收起详情";
+          } else {
+            fold.setAttribute("hidden", "");
+            btn.textContent = btn.getAttribute("data-open") || "查看详情";
+          }
+        });
+      }
       list.appendChild(el);
     });
 
