@@ -16,6 +16,13 @@
     return STAGE_ORDER.indexOf(stage) >= 0 ? stage : "其他";
   }
 
+  function kindOf(it) {
+    var k = it.source_kind || "";
+    if (k === "国企" || k === "央企" || k === "企业" || k === "第三方") return "企业";
+    if (k === "政府" || k === "教育" || k === "国家级") return "事业单位";
+    return "";
+  }
+
   function renderStats() {
     document.getElementById("stTotal").textContent = items.length;
     var counts = {};
@@ -67,16 +74,71 @@
   function renderSources() {
     var box = document.getElementById("srcGroup");
     if (!box) return;
-    var seen = {};
+    var oldDyn = box.querySelectorAll(".srcprov");
+    for (var k = 0; k < oldDyn.length; k++) box.removeChild(oldDyn[k]);
+
+    // 聚合 source -> {name, prov}
+    var srcs = {};
     items.forEach(function (it) {
-      if (it.source && !seen[it.source]) {
-        seen[it.source] = true;
-        var b = document.createElement("button");
-        b.className = "chip";
-        b.setAttribute("data-src", it.source);
-        b.textContent = it.source_name || it.source;
-        box.appendChild(b);
+      if (!it.source) return;
+      var s = srcs[it.source];
+      if (!s) {
+        srcs[it.source] = { name: it.source_name || it.source, prov: it._src_province || it.province || "" };
+      } else if (!s.prov) {
+        s.prov = it._src_province || it.province || "";
       }
+    });
+
+    // 按省份分组
+    var groups = {};
+    Object.keys(srcs).forEach(function (key) {
+      var p = srcs[key].prov || "其他";
+      if (!groups[p]) groups[p] = [];
+      groups[p].push(key);
+    });
+
+    // 常用省份优先排序
+    var hot = ["广东", "浙江", "江苏", "山东"];
+    var provs = Object.keys(groups).sort(function (a, b) {
+      var ai = hot.indexOf(a), bi = hot.indexOf(b);
+      if (ai >= 0 && bi >= 0) return ai - bi;
+      if (ai >= 0) return -1;
+      if (bi >= 0) return 1;
+      return a.localeCompare(b, "zh");
+    });
+
+    provs.forEach(function (p) {
+      var wrap = document.createElement("div");
+      wrap.className = "srcprov";
+
+      var head = document.createElement("button");
+      head.type = "button";
+      var defaultOpen = p === "广东";
+      head.className = "srcprov-head" + (defaultOpen ? " open" : "");
+      head.innerHTML = esc(p) + ' <span class="arrow">▶</span>';
+
+      var body = document.createElement("div");
+      body.className = "srcprov-body";
+      body.hidden = !defaultOpen;
+
+      groups[p].forEach(function (key) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (state.src === key ? " active" : "");
+        b.setAttribute("data-src", key);
+        b.textContent = srcs[key].name;
+        body.appendChild(b);
+      });
+
+      head.addEventListener("click", function () {
+        var willOpen = body.hidden;
+        body.hidden = !willOpen;
+        head.classList.toggle("open", willOpen);
+      });
+
+      wrap.appendChild(head);
+      wrap.appendChild(body);
+      box.appendChild(wrap);
     });
   }
 
@@ -141,7 +203,7 @@
     });
   }
 
-  var state = { prov: "all", stage: "all", src: "all", q: "", page: 1 };
+  var state = { prov: "all", stage: "all", src: "all", kind: "all", q: "", page: 1 };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -161,6 +223,7 @@
       if (state.prov !== "all" && it.province !== state.prov) return false;
       if (state.src !== "all" && it.source !== state.src) return false;
       if (state.stage !== "all" && stageGroup(it.stage) !== state.stage) return false;
+      if (state.kind !== "all" && kindOf(it) !== state.kind) return false;
       if (q && it.title.toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
@@ -271,10 +334,11 @@
   document.querySelector(".filters").addEventListener("click", function (ev) {
     var chip = ev.target.closest(".chip");
     if (!chip) return;
-    var group = chip.parentElement.getAttribute("aria-label");
-    var key = group === "省份筛选" ? "prov" : (group === "来源筛选" ? "src" : "stage");
+    var groupEl = chip.closest(".group");
+    var group = groupEl ? groupEl.getAttribute("aria-label") : "";
+    var key = group === "省份筛选" ? "prov" : (group === "来源筛选" ? "src" : (group === "单位类型筛选" ? "kind" : "stage"));
     document.querySelectorAll(".filters .chip").forEach(function (c) {
-      if (c.parentElement.getAttribute("aria-label") === group) c.classList.remove("active");
+      if (c.closest(".group") === groupEl) c.classList.remove("active");
     });
     chip.classList.add("active");
     state[key] = chip.getAttribute("data-" + key);
