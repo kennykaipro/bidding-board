@@ -988,6 +988,24 @@
       },
       "filter": true,
       "source_province": "广东"
+    },
+    {
+      "key": "szwater_zb",
+      "name": "深圳环水集团·招标采购",
+      "kind": "国企",
+      "stage": "公告",
+      "list_url": "https://cg.sz-water.com.cn/hyfbz/index.jhtml",
+      "page_url_pattern": "https://cg.sz-water.com.cn/hyfbz/index_{page}.jhtml",
+      "page_depth": 6,
+      "parse": {
+        "type": "css",
+        "item": "div.List2 ul li",
+        "title": "a",
+        "date": "p span.Gray.Right",
+        "link": "a"
+      },
+      "filter": true,
+      "source_province": "广东"
     }
   ],
   "regions": [
