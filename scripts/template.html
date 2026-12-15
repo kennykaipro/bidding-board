@@ -162,6 +162,29 @@
   .item h3 { margin: 0; font-size: 15px; font-weight: 600; }
   .item a { color: var(--ink); text-decoration: none; }
   .item a:hover { color: var(--brand); text-decoration: underline; }
+  .item .main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .detail { display: flex; flex-direction: column; gap: 8px; }
+  .dmeta {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 8px 10px;
+    background: var(--brand-soft); border-radius: 8px; font-size: 12px;
+  }
+  .drow { display: inline-flex; gap: 6px; align-items: baseline; }
+  .dlab { color: var(--ink-2); white-space: nowrap; }
+  .dval { color: var(--ink); font-weight: 600; word-break: break-all; }
+  .dbody {
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    font-size: 13px; line-height: 1.65; color: var(--ink); background: #fff;
+  }
+  .dpreview { white-space: pre-wrap; word-break: break-word; }
+  .dfold { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+  .dfold h4 { margin: 8px 0 4px; font-size: 13px; color: var(--ink-2); }
+  .dsec { white-space: pre-wrap; word-break: break-word; }
+  .dbtn {
+    margin-top: 8px; border: 1px solid var(--brand); color: var(--brand);
+    background: transparent; border-radius: 6px; padding: 3px 10px;
+    font-size: 12px; cursor: pointer; transition: all .15s ease;
+  }
+  .dbtn:hover { background: var(--brand); color: #fff; }
   .empty {
     text-align: center; color: var(--ink-2); padding: 48px 16px; background: var(--card);
     border: 1px dashed var(--line); border-radius: var(--radius);
