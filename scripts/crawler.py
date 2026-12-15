@@ -1217,7 +1217,74 @@ def parse_szu_datanews(src, cutoff_dash: str, end_dash: str):
                 "province": src.get("source_province", "") or "",
             })
         _log(f"[采集] 站点「{name}」：{url} 解析 {len(items) - before} 条")
+
+    # 深大详情页为静态页（bidding.szu.edu.cn/info/xxx.htm），并发抓正文存 item["detail"]，
+    # 前端列表卡片直接展示，不点开也能看核心内容；外部 SPA（easyjcx 等）跳过。
+    static_items = [it for it in items if "bidding.szu.edu.cn" in (it.get("url") or "")]
+    if static_items:
+        _log(f"\033[36m[详情] 站点「{name}」：对 {len(static_items)} 条静态详情页抓正文\033[0m")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            futs = {ex.submit(_szu_fetch_detail_text, it.get("url", "")): it for it in static_items}
+            for fut in concurrent.futures.as_completed(futs):
+                it = futs[fut]
+                try:
+                    text = fut.result()
+                except Exception:  # noqa: BLE001
+                    continue
+                if text:
+                    it["detail"] = {"content": text[:6000]}
     return items
+
+
+def _szu_fetch_detail_text(url: str, limit: int = 6000):
+    """抓深圳大学招投标详情页正文（v_news_content / vsb_content 区域），失败返回空串。"""
+    import re as _re
+    try:
+        html = fetch_with_requests(url)
+    except Exception:  # noqa: BLE001
+        return ""
+
+    def _pick_region(html_src):
+        # 优先匹配 v_news_content（正文容器），否则 vsb_content；
+        # 用起始标签定位 + 平衡 div 计数，提取完整内容区，避免非贪婪截断。
+        for pat in (r'class="[^"]*v_news_content[^"]*"', r'id="vsb_content"'):
+            m = _re.search(pat, html_src)
+            if not m:
+                continue
+            start = html_src.rfind("<div", 0, m.start())
+            if start < 0:
+                start = m.start()
+            depth = 0
+            i = start
+            while i < len(html_src):
+                tag_start = html_src.find("<", i)
+                if tag_start < 0:
+                    break
+                tag_end = html_src.find(">", tag_start)
+                if tag_end < 0:
+                    break
+                tag = html_src[tag_start:tag_end + 1]
+                if tag.startswith("<!--"):
+                    i = html_src.find("-->", tag_end)
+                    i = i + 3 if i > 0 else tag_end + 1
+                    continue
+                if tag.startswith("</div"):
+                    depth -= 1
+                    if depth <= 0:
+                        return html_src[start:tag_end + 1]
+                elif tag.startswith("<div") or tag.startswith("<DIV"):
+                    depth += 1
+                i = tag_end + 1
+        return ""
+    region = _pick_region(html)
+    if not region:
+        return ""
+    # 移除脚本/样式/内联样式，提取纯文本
+    region = _re.sub(r"<script[\s\S]*?</script>", " ", region, flags=_re.I)
+    region = _re.sub(r"<style[\s\S]*?</style>", " ", region, flags=_re.I)
+    text = _re.sub(r"<[^>]+>", " ", region)
+    text = _re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
 
 
 def _crcement_fetch_json(url: str, body: dict):
@@ -1277,6 +1344,12 @@ def parse_crcement(src, cutoff_dash: str, end_dash: str):
                     reached_cutoff = True
                     break
                 rid = r.get("id") or ""
+                # 列表接口 records 已含 context（HTML 全文），清洗后存 item["detail"]，前端直接展示
+                ctx = r.get("context") or r.get("souContent") or ""
+                ctx_text = ""
+                if ctx:
+                    ctx_text = re.sub(r"<[^>]+>", " ", str(ctx))
+                    ctx_text = re.sub(r"\s+", " ", ctx_text).strip()
                 items.append({
                     "title": title,
                     "url": f"{base}/#/home/notice-detail?id={rid}" if rid else (r.get("sourceNum") or title),
@@ -1286,6 +1359,7 @@ def parse_crcement(src, cutoff_dash: str, end_dash: str):
                     "source_num": r.get("sourceNum") or "",
                     "end_date": (r.get("endDate") or "")[:10],
                     "status": r.get("status") or "",
+                    "detail": {"content": ctx_text[:6000]} if ctx_text else None,
                 })
                 got += 1
             if reached_cutoff:
@@ -1366,7 +1440,10 @@ def _ciesco_fetch_json(body, template_config: str, retries: int = 6):
 
 
 def _ciesco_parse_type(src, gt, cutoff_dash: str, name: str, max_pages: int, template_config: str):
-    """单公告类型抓取：翻页 15 条/页，早于截止日期熔断；页级失败短等后重试一次再停；返回该类型 items。"""
+    """单公告类型抓取：翻页 15 条/页，早于截止日期熔断；页级失败短等后重试一次再停；返回该类型 items。
+    详情 URL 采用官网真实跳转格式 /trade-infomation/detail/purchase-notice（带完整参数），
+    并把列表接口已有的字段（项目编号 xmBH、招标方式 zbFangShi、截止时间 jieZhiTime、招标人）随 item 入库，
+    供前端列表卡片直接展示，不点开也能看到核心信息。"""
     items = []
     consec_empty = 0
     for page in range(1, max_pages + 1):
@@ -1401,13 +1478,22 @@ def _ciesco_parse_type(src, gt, cutoff_dash: str, name: str, max_pages: int, tem
                 break
             gid = r.get("ggGuid") or r.get("guid") or r.get("zhongZhiGuid") or ""
             rtype = r.get("type") or ""
-            if rtype == "menhuhxrgslist":          # 评审结果/成交候选人公示
-                route = "jgggDetail"
-            elif rtype == "menhuxmzzlist":         # 项目终止
-                route = "zzggDetail"
-            else:                                   # 采购公告 / 项目结果
-                route = "zbggDetail"
-            url = f"{_CIESCO_BASE}/zsj-portal/port-detail/{route}?guid={gid}" if gid else ""
+            # 官网真实跳转（D3egdFGG.js 列表项组件）：
+            # /trade-infomation/detail/purchase-notice?zbFangShi=&xinXiLaiYuan=&banBenHao=&guid=&dataLeiXing=&xmBH=&bdBH=&noticeType=
+            # xinXiLaiYuan 缺省时回退到 dataLeiXing；noticeType 即 gongGaoType
+            zbfs = str(r.get("zbFangShi") or "")
+            xly = str(r.get("xinXiLaiYuan") or r.get("dataLeiXing") or "")
+            bbh = str(r.get("banBenHao") or "")
+            dlx = str(r.get("dataLeiXing") or "")
+            xmbh = str(r.get("xmBH") or "")
+            bdbh = str(r.get("bdBH") or "")
+            if gid:
+                url = (f"{_CIESCO_BASE}/zsj-portal/trade-infomation/detail/purchase-notice"
+                       f"?zbFangShi={zbfs}&xinXiLaiYuan={xly}&banBenHao={bbh}"
+                       f"&guid={gid}&dataLeiXing={dlx}&xmBH={xmbh}&bdBH={bdbh}"
+                       f"&noticeType={gt}")
+            else:
+                url = ""
             items.append({
                 "title": title,
                 "url": url,
@@ -1416,7 +1502,15 @@ def _ciesco_parse_type(src, gt, cutoff_dash: str, name: str, max_pages: int, tem
                 "province": match_province(title) or src.get("source_province", "") or "",
                 "zbr_name": r.get("zbrName") or r.get("zbRName") or "",
                 "gg_guid": gid,
-                "end_date": _ms_to_dash(r.get("ggEndTime")),
+                "end_date": _ms_to_dash(r.get("ggEndTime") or r.get("jieZhiTime")),
+                "project_no": xmbh or bdbh,          # 项目编号/标段编号（前端直接展示）
+                "zb_method": zbfs,                    # 招标方式编码（前端映射中文）
+                "ciesco_type": rtype,                 # 列表类型：menhugglist/menhuhxrgslist/menhujggglist/menhuxmzzlist
+                "ciesco_gt": str(gt),                 # 公告类型：1采购/2评审/3结果/4终止
+                "_ciesco_meta": {                     # 详情接口所需参数（后续抓正文用）
+                    "guid": gid, "xinXiLaiYuan": xly, "banBenHao": bbh,
+                    "zbFangShi": zbfs, "dataLeiXing": dlx, "gongGaoType": str(gt),
+                },
             })
             got += 1
         if reached_cutoff:
@@ -1460,6 +1554,298 @@ def parse_ciesco(src, cutoff_dash: str, end_dash: str):
             _log(f"[采集] 站点「{name}」：gongGaoType={gt} 新增 {len(items)} 条")
             all_items.extend(items)
     return all_items
+
+
+# ============ 招商局详情正文抓取（nonTender 系列接口） ============
+# 官网详情页是 Nuxt SPA：列表接口 pageQuery 不含正文；正文需再调详情接口。
+# 已从 BMdNJq2K.js($portService) + 实测确认各公告类型的正文接口配对：
+#   gongGaoType=1 采购公告 -> purchaseNotice/nonTenderDetail
+#   gongGaoType=2 评审/候选 -> candidateNotice/nonTenderDetail
+#   gongGaoType=3 项目结果  -> resultNotice/nonTenderDetailV3
+#   gongGaoType=4 项目终止  -> exceptionNotice/nonTenderExceptionDetail
+# 请求体: {"guid", "xinXiLaiYuan", "banBenHao", "zbFangShi", "dataLeiXing", "gongGaoType"}
+# 签名与列表接口相同（X-Timestamp + X-Authorization = md5(sorted(str(now)+lastUrl+templateConfig)[::-1])）。
+_CIESCO_DETAIL_APIS = {
+    "1": ("/zsj-menhu-web/gonggao/purchaseNotice/nonTenderDetail",
+          "/zsj-menhu-web/gonggao/purchaseNotice/tenderDetail"),
+    "2": ("/zsj-menhu-web/gonggao/candidateNotice/nonTenderDetail",
+          "/zsj-menhu-web/gonggao/candidateNotice/tenderDetail"),
+    "3": ("/zsj-menhu-web/gonggao/resultNotice/nonTenderDetailV3",
+          "/zsj-menhu-web/gonggao/resultNotice/tenderDetail"),
+    "4": ("/zsj-menhu-web/gonggao/exceptionNotice/nonTenderExceptionDetail",
+          "/zsj-menhu-web/gonggao/exceptionNotice/tenderExceptionDetail"),
+}
+
+
+def _ciesco_fetch_detail_json(path: str, body: dict, template_config: str, retries: int = 8):
+    """招商局详情接口（带 WAF 签名）；403 概率拦截时较长等待重试（批量抓取需低频率）。"""
+    url = _CIESCO_BASE + path
+    last_url = path.split("/")[-1]
+    last = None
+    for _i in range(retries):
+        try:
+            now = int(time.time() * 1000)
+            concat = str(now) + last_url + template_config
+            chars = sorted(concat)[::-1]
+            auth = hashlib.md5("".join(chars).encode()).hexdigest()
+            payload = json.dumps(body).encode("utf-8")
+            req = urllib.request.Request(url, data=payload, method="POST", headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0",
+                "Content-Type": "application/json",
+                "Referer": _CIESCO_BASE + "/zsj-portal/trade-infomation/detail/purchase-notice",
+                "Origin": _CIESCO_BASE,
+                "X-Timestamp": str(now),
+                "X-Authorization": auth,
+            })
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code == 403:
+                time.sleep(1.5 + random.random() * 1.5)
+                continue
+            raise
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(0.8 + random.random() * 0.7)
+    raise last
+
+
+def _ciesco_detail_text(value, limit: int = 6000):
+    """详情字段清洗：去空白/去 HTML 标签，截断超长文本。"""
+    if not value:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", str(value))
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
+
+
+def _ciesco_fetch_detail_one(it, template_config: str = _CIESCO_DEFAULT_TC):
+    """抓单条 ciesco 公告正文，写入 it["detail"]（纯规则，0 AI）。
+    成功后移除 _ciesco_meta（避免冗余入库）。失败抛异常由调用方跳过。"""
+    meta = it.get("_ciesco_meta") or {}
+    gt = meta.get("gongGaoType") or it.get("ciesco_gt") or "1"
+    apis = _CIESCO_DETAIL_APIS.get(gt, _CIESCO_DETAIL_APIS["1"])
+    body = {
+        "guid": meta.get("guid", ""),
+        "xinXiLaiYuan": meta.get("xinXiLaiYuan", ""),
+        "banBenHao": meta.get("banBenHao", ""),
+        "zbFangShi": meta.get("zbFangShi", ""),
+        "dataLeiXing": meta.get("dataLeiXing", ""),
+        "gongGaoType": gt,
+    }
+    detail = None
+    for api in apis:
+        try:
+            d = _ciesco_fetch_detail_json(api, body, template_config)
+        except Exception as exc:  # noqa: BLE001
+            _log(f"\033[33m[详情] 招商局 {it.get('title','')[:30]} 接口 {api} 请求失败：{exc}\033[0m")
+            continue
+        if d.get("success"):
+            detail = d.get("data") or {}
+            break
+        # 接口不匹配（dataSource/dataType notMatch）换下一个候选接口
+    if not detail:
+        raise RuntimeError("所有详情接口均未返回数据")
+    # 提取关键字段（按公告类型结构不同分别处理）
+    try:
+        if isinstance(detail, dict) and detail.get("zbgg"):
+            # 招标类（zbFangShi=10 等 tenderDetail 接口返回 zbgg 结构）
+            detail_out = _ciesco_extract_zbgg(detail, it)
+        elif isinstance(detail, dict) and detail.get("bpBaoGao"):
+            # 招标类候选公示（candidateNotice/tenderDetail 返回 bpBaoGao 结构）
+            detail_out = _ciesco_extract_bp_baogao(detail, it)
+        elif gt == "1":
+            detail_out = _ciesco_extract_purchase(detail, it)
+        elif gt == "2":
+            detail_out = _ciesco_extract_candidate(detail, it)
+        elif gt == "3":
+            detail_out = _ciesco_extract_result(detail, it)
+        else:
+            detail_out = _ciesco_extract_exception(detail, it)
+        # 有正文/联系方式等有效信息才算成功
+        has_val = any(v for k, v in detail_out.items() if k not in ("content", "requirement") and v)
+        if detail_out.get("content") or has_val:
+            it["detail"] = detail_out
+            it["_detail_ok"] = True
+    finally:
+        it.pop("_ciesco_meta", None)
+    return it
+
+
+def _ciesco_extract_zbgg(detail, it):
+    """招标类详情（zbFangShi=10 等走 tenderDetail 接口）：data.zbgg 含公告正文。"""
+    zb = detail.get("zbgg") or {}
+    if not isinstance(zb, dict):
+        zb = {}
+    return {
+        "project_name": (zb.get("ggName") or zb.get("gcName") or it.get("title") or ""),
+        "project_no": (zb.get("gcBH") or zb.get("bdBH") or it.get("project_no") or ""),
+        "method": (zb.get("zbFangShiText") or zb.get("caiGouTypeText") or ""),
+        "buyer": (zb.get("zbrName") or it.get("zbr_name") or ""),
+        "deadline": (zb.get("jieZhiTimeText") or zb.get("zuiZhongTouBiaoEndTimeText") or it.get("end_date") or ""),
+        "start_time": (zb.get("faBuTimeText") or zb.get("kbTimeText") or ""),
+        "contact": (zb.get("lianXiRen") or zb.get("daiLiLinkManName") or ""),
+        "phone": (zb.get("lianXiDianHua") or zb.get("daiLiLinkMobile") or ""),
+        "email": (zb.get("dianZiYouXiang") or ""),
+        "content": _ciesco_detail_text(zb.get("gongShiContent") or zb.get("zbContent") or zb.get("gongGaoContent")),
+        "requirement": "",
+        "winner": (zb.get("zhongBiaoRenName") or zb.get("dbZhongBiaoJieGuoGuid") or ""),
+    }
+
+
+def _ciesco_extract_bp_baogao(detail, it):
+    """招标类候选/评标结果公示（zbFangShi=10, gongGaoType=2）：data.bpBaoGao。"""
+    bp = detail.get("bpBaoGao") or {}
+    if not isinstance(bp, dict):
+        bp = {}
+    return {
+        "project_name": (bp.get("pbBaoGaoName") or bp.get("bdName") or it.get("title") or ""),
+        "project_no": (bp.get("bdBH") or it.get("project_no") or ""),
+        "method": (bp.get("pbBanFaText") or ""),
+        "buyer": (bp.get("zbrName") or it.get("zbr_name") or ""),
+        "deadline": _ciesco_ms_text(bp.get("gongShiEndTime")) or bp.get("gongShiEndTimeText") or "",
+        "start_time": _ciesco_ms_text(bp.get("gongShiStartTime")) or bp.get("gongShiStartTimeText") or "",
+        "contact": "",
+        "phone": "",
+        "email": "",
+        "content": _ciesco_detail_text(bp.get("gongShiContentZiDingYi") or bp.get("beiZhu") or bp.get("pbBaoGaoName")),
+        "requirement": "",
+        "winner": "",
+    }
+
+
+def _ciesco_ms_text(ms):
+    import datetime
+    try:
+        ms = int(ms)
+        return datetime.datetime.fromtimestamp(ms / 1000).strftime("%Y-%m-%d %H:%M:%S")
+    except Exception:
+        return ""
+
+
+def _ciesco_extract_purchase(detail, it):
+    """采购公告（gongGaoType=1）：xiangMu.lsBaoJian[0] 含采购内容/资格要求。"""
+    xm = detail.get("xiangMu") or {}
+    if not isinstance(xm, dict):
+        xm = {}
+    baojian = None
+    ls = xm.get("lsBaoJian")
+    if isinstance(ls, list) and ls:
+        baojian = ls[0]
+    if not isinstance(baojian, dict):
+        baojian = {}
+    lv = xm.get("liXiangVO") or {}
+    if not isinstance(lv, dict):
+        lv = {}
+    content = _ciesco_detail_text(baojian.get("caiGouContent") or xm.get("caiGouContent") or xm.get("content"))
+    requirement = _ciesco_detail_text(baojian.get("gysZiGeYaoQiu") or xm.get("gysZiGeYaoQiu"), 4000)
+    return {
+        "project_name": (xm.get("xiangMuName") or lv.get("gcName") or it.get("title") or ""),
+        "project_no": (lv.get("gcBH") or baojian.get("baoJianBianHao") or baojian.get("baoHao") or it.get("project_no") or ""),
+        "method": (xm.get("caiGouTypeText") or baojian.get("pingShenFangFa") or ""),
+        "buyer": (xm.get("caiGouRenName") or it.get("zbr_name") or ""),
+        "deadline": (xm.get("zuiZhongGongGaoEndTimeText") or xm.get("gongGaoEndTimeText") or it.get("end_date") or ""),
+        "start_time": xm.get("gongGaoStartTimeText") or "",
+        "contact": (xm.get("yiYiLianXiRen") or xm.get("caiGouRenLinkMan") or ""),
+        "phone": (xm.get("yiYiLianXiPhone") or xm.get("caiGouRenLinkPhone") or xm.get("caiGouRenLinkMobile") or ""),
+        "email": (xm.get("yiYiLianXiEmail") or xm.get("caiGouRenLinkEmail") or ""),
+        "content": content,
+        "requirement": requirement,
+    }
+
+
+def _ciesco_extract_candidate(detail, it):
+    """评审/成交候选人公示（gongGaoType=2）：jieGuo 含公示期/候选供应商。"""
+    jg = detail.get("jieGuo") or {}
+    if not isinstance(jg, dict):
+        jg = {}
+    xm = jg.get("xiangMu") or {}
+    if not isinstance(xm, dict):
+        xm = {}
+    lv = xm.get("liXiangVO") or {}
+    if not isinstance(lv, dict):
+        lv = {}
+    bj = jg.get("baoJian") or {}
+    if not isinstance(bj, dict):
+        bj = {}
+    # 候选供应商列表
+    cands = jg.get("lsGongYingShang") or []
+    cand_text = ""
+    if isinstance(cands, list) and cands:
+        names = []
+        for c in cands:
+            if isinstance(c, dict):
+                nm = c.get("gongYingShangName") or c.get("name") or c.get("supplierName") or ""
+                px = c.get("paiMing") or c.get("paixu") or ""
+                if nm:
+                    names.append(f"{px} {nm}".strip())
+            elif c:
+                names.append(str(c))
+        cand_text = "；".join(names)[:1000]
+    return {
+        "project_name": (jg.get("gongShiName") or lv.get("gcName") or it.get("title") or ""),
+        "project_no": (lv.get("gcBH") or bj.get("baoJianBianHao") or it.get("project_no") or ""),
+        "method": jg.get("caiGouTypeText") or "",
+        "buyer": it.get("zbr_name") or "",
+        "deadline": jg.get("gongShiEndTimeText") or "",
+        "start_time": jg.get("gongShiStartTimeText") or "",
+        "contact": "",
+        "phone": "",
+        "email": "",
+        "content": (_ciesco_detail_text(jg.get("yiChangYuanYinContent") or jg.get("content"))
+                    or (f"成交候选人：{cand_text}" if cand_text else "")),
+        "requirement": "",
+        "candidate": cand_text,
+    }
+
+
+def _ciesco_extract_result(detail, it):
+    """项目结果公告（gongGaoType=3）：jieGuo 含成交人/联系人。"""
+    jg = detail.get("jieGuo") or {}
+    if not isinstance(jg, dict):
+        jg = {}
+    return {
+        "project_name": (jg.get("gongGaoName") or jg.get("gcName") or it.get("title") or ""),
+        "project_no": (jg.get("gcBH") or jg.get("baoJianBianHao") or it.get("project_no") or ""),
+        "method": jg.get("caiGouTypeText") or "",
+        "buyer": (jg.get("caiGouRenName") or it.get("zbr_name") or ""),
+        "deadline": "",
+        "start_time": "",
+        "contact": (jg.get("linkManName") or jg.get("daiLiLinkManName") or ""),
+        "phone": (jg.get("linkManMobile") or jg.get("daiLiLinkMobile") or ""),
+        "email": "",
+        "content": _ciesco_detail_text(jg.get("reason") or jg.get("chengJiaoNeiRong") or jg.get("content")),
+        "requirement": "",
+        "winner": jg.get("chengJiaoRenName") or "",
+    }
+
+
+def _ciesco_extract_exception(detail, it):
+    """项目终止公告（gongGaoType=4）：xiangMuException 含终止原因/联系人。"""
+    xe = detail.get("xiangMuException") or {}
+    if not isinstance(xe, dict):
+        xe = {}
+    xm = xe.get("xiangMu") or {}
+    if not isinstance(xm, dict):
+        xm = {}
+    lv = xm.get("liXiangVO") or {}
+    if not isinstance(lv, dict):
+        lv = {}
+    return {
+        "project_name": (xe.get("xiangMuName") or xe.get("baoJianName") or it.get("title") or ""),
+        "project_no": (xe.get("xiangMuBianHao") or xe.get("baoJianBianHao") or lv.get("gcBH") or it.get("project_no") or ""),
+        "method": xe.get("caiGouTypeText") or "",
+        "buyer": xe.get("caiGouRenName") or it.get("zbr_name") or "",
+        "deadline": "",
+        "start_time": "",
+        "contact": xe.get("caiGouRenLinkMan") or "",
+        "phone": xe.get("caiGouRenLinkPhone") or "",
+        "email": "",
+        "content": _ciesco_detail_text(xe.get("exceptionDesc") or xe.get("content")),
+        "requirement": "",
+        "reason": xe.get("exceptionTypeText") or "",
+    }
 
 
 def _aes_decrypt_payload(data, key: str, iv: str, encoding: str = "base64"):
@@ -2038,6 +2424,8 @@ def main():
     ap.add_argument("--days", type=int, default=None, help="回溯天数（覆盖配置，默认读配置）")
     ap.add_argument("--out-dir", default=None, help="输出目录（默认脚本上级目录）")
     ap.add_argument("--only", default=None, help="只抓指定源（逗号分隔 key）")
+    ap.add_argument("--no-ciesco-detail", action="store_true",
+                    help="跳过 ciesco 详情正文补充（保留 _ciesco_meta 供后续独立脚本补抓）")
     ap.add_argument("--no-history", action="store_true",
                     help="重建模式：不合并历史 data.json，仅输出本次抓取+关键词过滤结果（用于清理历史无关数据）")
     args = ap.parse_args()
@@ -2286,6 +2674,24 @@ def main():
 
     filtered.sort(key=lambda x: (x["date"], x["source"]), reverse=True)
 
+    # ===== ciesco 详情正文补充 =====
+    # 招商局详情页是 SPA（旧路由缺参数导致官网详情页空白），列表接口不含正文。
+    # 对已收录的 ciesco 条目调用官网详情接口（nonTender 系列，WAF 签名）抓正文存 item["detail"]，
+    # 前端列表卡片直接展示，不点开也能看。失败跳过，不影响主流程。
+    ciesco_detail_items = [it for it in filtered if it.get("source") == "ciesco" and it.get("_ciesco_meta") and it.get("_ciesco_meta", {}).get("guid")]
+    if ciesco_detail_items and not args.no_ciesco_detail:
+        _log(f"\033[36m[详情] 站点「招商局集团电子招标采购交易平台」：对 {len(ciesco_detail_items)} 条已收录公告抓详情正文\033[0m")
+        # 并发过高会触发 WAF 403 概率拦截（实测 4 线程批量几乎全 403），
+        # 降为 2 线程 + 接口内加大重试间隔，提高成功覆盖率。
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+            futs = {ex.submit(_ciesco_fetch_detail_one, it): it for it in ciesco_detail_items}
+            for fut in concurrent.futures.as_completed(futs):
+                it = futs[fut]
+                try:
+                    fut.result()
+                except Exception as exc:  # noqa: BLE001
+                    _log(f"\033[33m[详情] 招商局详情抓取失败（{exc}），跳过\033[0m")
+
     # ===== 累积合并：读取历史 data.json，与新抓取结果合并（url 优先，同 url 再按标题+日期） =====
     # 每次抓取只覆盖窗口内数据，历史通过累积保留 → 回溯天数加大后看板能显示更久之前的数据
     def merge_key(it):
@@ -2360,6 +2766,13 @@ def main():
                     replace = True
                 elif cur_pri == prev_pri and d > pd:
                     replace = True
+                elif cur_pri == prev_pri and d == pd:
+                    # 同源同日期的重复条目：优先保留信息更完整者
+                    # （新抓取的 ciesco 条目带 _ciesco_meta/detail 与真实跳转 URL，旧路由条目仅 guid）
+                    cur_rich = bool(it.get("detail")) or bool(it.get("_ciesco_meta"))
+                    prev_rich = bool(prev.get("detail")) or bool(prev.get("_ciesco_meta"))
+                    if cur_rich and not prev_rich:
+                        replace = True
                 if replace:
                     dedup_merged.remove(prev)
                     cands[j] = it
