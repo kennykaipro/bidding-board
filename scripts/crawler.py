@@ -34,19 +34,6 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
-# 运行时（GitHub Actions）默认 UTC，但数据源都按北京时间发布公告。
-# 统一用北京时间计算窗口和 generated_at，避免当天公告被算到前一天。
-try:
-    from zoneinfo import ZoneInfo
-    _CN_TZ = ZoneInfo("Asia/Shanghai")
-except Exception:  # 缺少 tzdata 时退回本机时区
-    _CN_TZ = None
-
-
-def now_cn():
-    return datetime.now(_CN_TZ) if _CN_TZ else datetime.now()
-
-
 # ============ 全局限速与并发保护 ============
 # 单域名限速：同一站点两次请求之间强制随机延时（默认 1200-2200ms），模拟人类浏览，防 WAF 封禁
 _DOMAIN_LAST = {}        # domain -> 上次请求完成时间
@@ -99,6 +86,7 @@ SOURCES = [
         "kind": "政府",
         "base": "http://www.ccgp.gov.cn/cggg/dfgg/",
         "filter": False,   # 全量收录：不因未命中关键词而漏掉仍在进行（未截标）的项目；搜索/热词仍保留
+        "days": 30,        # 覆盖全局窗口：招标公告投标期通常20-30天，仅7天会漏掉仍在投标期的在途项目
         "page_depth": 3,
         "columns": [
             ("gkzb", "招标公告"),
@@ -388,8 +376,8 @@ def fetch_with_requests(url: str, cookies: str = None, retries: int = 3) -> str:
         headers["Cookie"] = cookies
     _timeout = 6
     if "shenzhenmc.com" in url:
-        _timeout = 15
-        retries = max(retries, 6)
+        _timeout = 3  # 快速熔断：3秒超时，1次重试
+        retries = 1
     session = _get_cached_session(url)
     last = None
     for attempt in range(1, retries + 1):
@@ -604,7 +592,7 @@ def parse_source(src, cutoff: str, days: int = 7):
                     rel = f"./{_month}/t{date_str}_{doc_id}.htm"
                     items.append({
                         "title": title.strip(),
-                        "url": base + rel[2:],
+                        "url": col_url + rel[2:],
                         "date": f"{date_str[:4]}-{date_str[4:6]}-{date_str[6:]}",
                         "stage": stage,
                     })
@@ -744,13 +732,14 @@ def _search_szggzy_keywords(src, cutoff: str, end_date: str, keywords=None):
                         continue
                     seen.add(key)
                     page_new += 1
-                    href = it.get("linkTo") or ""
-                    if not href:
-                        cid = it.get("contentId") or it.get("id") or ""
-                        if cid:
-                            href = f"https://www.szggzy.com/jygg/details.html?contentId={cid}"
+                    # 优先用 contentId 构造新站标准链接（避免 8084 非标端口被用户网络拦截）
+                    cid = it.get("contentId") or it.get("id") or ""
+                    href = f"https://www.szggzy.com/jygg/details.html?contentId={cid}" if cid else (it.get("linkTo") or "")
                     if href and not href.startswith("http"):
                         href = "https://www.szggzy.com/" + href.lstrip("/")
+                    # 兜底：如果 href 仍是 8084 旧链接且无 cid，丢弃该条目
+                    if "zfcg.szggzy.com:8084" in href and not cid:
+                        continue
                     items.append({
                         "title": title.strip(),
                         "url": href,
@@ -857,13 +846,14 @@ def parse_szggzy(src, cutoff: str, end_date: str, days: int = 7, keywords=None):
                         continue
                     seg_seen.add(key)
                     page_new += 1
-                    href = it.get("linkTo") or ""
-                    if not href:
-                        cid = it.get("contentId") or it.get("id") or ""
-                        if cid:
-                            href = f"https://www.szggzy.com/jygg/details.html?contentId={cid}"
+                    # 优先用 contentId 构造新站标准链接（避免 8084 非标端口被用户网络拦截）
+                    cid = it.get("contentId") or it.get("id") or ""
+                    href = f"https://www.szggzy.com/jygg/details.html?contentId={cid}" if cid else (it.get("linkTo") or "")
                     if href and not href.startswith("http"):
                         href = "https://www.szggzy.com/" + href.lstrip("/")
+                    # 兜底：如果 href 仍是 8084 旧链接且无 cid，丢弃该条目
+                    if "zfcg.szggzy.com:8084" in href and not cid:
+                        continue
                     items.append({
                         "title": title.strip(),
                         "url": href,
@@ -930,7 +920,7 @@ def parse_custom_source(src, cutoff: str, root: str = "", auto_detect: bool = Tr
     detected_parse = src.get("_detected_parse") or {}
     ptype = parse.get("type", "css")
     if ptype == "api_json":
-        end_date = now_cn().strftime("%Y-%m-%d")
+        end_date = datetime.now().strftime("%Y-%m-%d")
         items = _parse_api_json_custom(src, cutoff, end_date)
         stats["ok"] = sum(1 for it in items if "error" not in it)
         stats["fail"] = sum(1 for it in items if "error" in it)
@@ -1090,6 +1080,71 @@ def parse_yfbzb(src, cutoff_dash: str, end_dash: str, max_pages: int = 150):
                     "stage": tds[1].get_text(strip=True) or src.get("stage", "公告"),
                     "province": _province_from_region(tds[2].get_text(strip=True)),
                     "region": tds[2].get_text(strip=True),
+                })
+                got += 1
+            if reached_cutoff:
+                _log(f"\033[33m[采集] 站点「{name}」：关键词「{kw}」翻到第{page}页出现早于截止日期，熔断\033[0m")
+                break
+            if got == 0:
+                consec_empty += 1
+                if consec_empty >= 2:
+                    _log(f"[采集] 站点「{name}」：关键词「{kw}」连续{consec_empty}页无数据，停止")
+                    break
+            else:
+                consec_empty = 0
+        _log(f"[采集] 站点「{name}」：关键词「{kw}」新增 {len(items) - before} 条")
+    return items
+
+
+def parse_szwater_search(src, cutoff_dash: str, end_dash: str, max_pages: int = 10):
+    """深圳环水集团·招标采购（szwater_zb）站内搜索源：
+    - 列表页只显示最新公告，用户业务关键词项目（会议/LED屏/视频会议等）若发布时间稍早
+      会被挤出列表前几页，导致漏抓；
+    - 使用站内搜索 /search.jspx?q=关键词（倒序分页 search_{page}.jspx?q=...）按关键词深挖；
+    - 每个关键词从第1页翻页，出现早于截止日期即熔断；
+    - 请求使用 fetch_with_requests（浏览器头 + 限速 + 重试），不消耗 AI。"""
+    import urllib.parse
+    name = src.get("name", src["key"])
+    words = src.get("search_words") or []
+    base = "https://cg.sz-water.com.cn"
+    items = []
+    for kw in words:
+        before = len(items)
+        q = urllib.parse.quote(kw)
+        consec_empty = 0
+        for page in range(1, max_pages + 1):
+            url = f"{base}/search.jspx?q={q}" if page == 1 else f"{base}/search_{page}.jspx?q={q}"
+            try:
+                html = fetch_with_requests(url)
+            except Exception as exc:  # noqa: BLE001
+                _log(f"\033[31m[采集] 站点「{name}」：关键词「{kw}」第{page}页请求失败：{exc}\033[0m")
+                break
+            soup = BeautifulSoup(html, "lxml")
+            lis = soup.select("div.List1 ul li") or soup.select("div.List2 ul li")
+            got = 0
+            reached_cutoff = False
+            for li in lis:
+                a = li.find("a")
+                if not a:
+                    continue
+                title = a.get_text(strip=True)
+                link = (a.get("href") or "").strip()
+                if not title or not link:
+                    continue
+                date_el = li.select_one("p span.Gray.Right") or li.select_one("p")
+                d = _normalize_date(date_el.get_text(strip=True) if date_el else "")
+                if not d:
+                    continue
+                if d < cutoff_dash:
+                    reached_cutoff = True
+                    break
+                url = abs_url(base, link)
+                items.append({
+                    "title": title,
+                    "url": url,
+                    "date": d,
+                    "stage": src.get("stage", "公告"),
+                    "province": src.get("source_province", "") or "",
                 })
                 got += 1
             if reached_cutoff:
@@ -1266,7 +1321,7 @@ def _parse_api_json_segmented(src, cutoff: str, end_date: str):
                 if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                     try:
                         ms = int(it.get(date_f) or 0)
-                        date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                        date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                     except Exception:  # noqa: BLE001
                         date = str(it.get(date_f) or "")[:10]
                 if date and date.replace("-", "") < cutoff.replace("-", ""):
@@ -1299,7 +1354,7 @@ def _parse_api_json_segmented(src, cutoff: str, end_date: str):
                 if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                     try:
                         ms = int(content[0].get(date_f) or 0)
-                        first_date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                        first_date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                     except Exception:  # noqa: BLE001
                         first_date = str(content[0].get(date_f) or "")[:10]
             if first_date and first_date.replace("-", "") < seg_begin.replace("-", ""):
@@ -1453,7 +1508,7 @@ def _parse_api_json_custom(src, cutoff: str, end_date: str):
             if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                 try:
                     ms = int(it.get(date_f) or 0)
-                    date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                    date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                 except Exception:  # noqa: BLE001
                     date = str(it.get(date_f) or "")[:10]
             href = str(it.get(link_f) or "")
@@ -1476,7 +1531,7 @@ def _parse_api_json_custom(src, cutoff: str, end_date: str):
             if src.get("api_date_field_ms") or parse.get("api_date_field_ms"):
                 try:
                     ms = int(content[0].get(date_f) or 0)
-                    first_date = (datetime.fromtimestamp(ms / 1000, _CN_TZ) if _CN_TZ else datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
+                    first_date = (datetime.fromtimestamp(ms / 1000)).strftime("%Y-%m-%d")
                 except Exception:  # noqa: BLE001
                     first_date = str(content[0].get(date_f) or "")[:10]
         if first_date and first_date.replace("-", "") < cutoff:
@@ -1562,10 +1617,13 @@ def _parse_regex(html, parse, link_prefix, default_stage, cutoff, list_url=""):
 
 
 def _normalize_date(text):
-    m = re.search(r"(\d{4})[-\/年.](\d{1,2})[-\/月.](\d{1,2})", text or "")
+    # 支持四位年份（2026-10-14）与两位年份（26-10-14，自动补 20xx）
+    m = re.search(r"(\d{4}|\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})", text or "")
     if not m:
         return ""
     y, mo, da = m.groups()
+    if len(y) == 2:
+        y = "20" + y
     return f"{y}-{int(mo):02d}-{int(da):02d}"
 
 
@@ -1694,7 +1752,7 @@ def main():
 
     days = args.days if args.days else int(settings.get("date_range_days", 7) or 7)
     stages_selected = settings.get("stages") or []
-    today = now_cn()
+    today = datetime.now()
     cutoff_date = today - timedelta(days=days)
     cutoff = cutoff_date.strftime("%Y%m%d")
     cutoff_dash = cutoff_date.strftime("%Y-%m-%d")
@@ -1714,27 +1772,45 @@ def main():
     total_dynamic = []
     total_skipped = []
     def run_one(src):
-        """单源采集（线程池 worker）：返回 (key, parsed_items, stats)。"""
+        """单源采集（线程池 worker）：返回 (key, parsed_items, stats)。
+        支持按源覆盖回溯窗口（src.days）：更新慢的栏目（如深圳住建局建设监督）用更大窗口。"""
         key = src.get("key")
+        src_days = int(src.get("days") or 0) or days
+        if src_days != days:
+            src_cutoff_d = today - timedelta(days=src_days)
+            src_cutoff = src_cutoff_d.strftime("%Y%m%d")
+            src_cutoff_dash = src_cutoff_d.strftime("%Y-%m-%d")
+        else:
+            src_cutoff, src_cutoff_dash = cutoff, cutoff_dash
         if key in ("ccgp", "csg"):
-            parsed = parse_source(src, cutoff, days)
+            parsed = parse_source(src, src_cutoff, src_days)
             stats = {"ok": sum(1 for e in parsed if "error" not in e),
                      "fail": sum(1 for e in parsed if "error" in e),
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
         elif key == "szggzy":
-            parsed = parse_szggzy(src, cutoff_dash, end_dash, days, keywords)
+            parsed = parse_szggzy(src, src_cutoff_dash, end_dash, src_days, keywords)
             stats = {"ok": sum(1 for e in parsed if "error" not in e),
                      "fail": sum(1 for e in parsed if "error" in e),
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
         elif key == "yfbzb":
-            parsed = parse_yfbzb(src, cutoff_dash, end_dash)
+            parsed = parse_yfbzb(src, src_cutoff_dash, end_dash)
             stats = {"ok": len(parsed), "fail": 0,
                      "dynamic": False, "ai_calls": 0, "detected": False,
                      "skipped": False, "reused": False}
+        elif key == "szwater_zb":
+            # 该站列表页只展示最新公告，用户业务关键词项目（会议/LED屏等）会从列表前几页消失；
+            # 先抓列表页最新全量，再按站内搜索关键词深挖历史，两者互补。
+            parsed, _lst = parse_custom_source(src, src_cutoff, root, auto_detect)
+            search_items = parse_szwater_search(src, src_cutoff_dash, end_dash)
+            parsed = (parsed if isinstance(parsed, list) else []) + search_items
+            stats = {"ok": sum(1 for e in parsed if "error" not in e),
+                     "fail": sum(1 for e in parsed if "error" in e),
+                     "dynamic": False, "ai_calls": 0, "detected": False,
+                     "skipped": False, "reused": False}
         else:
-            parsed, stats = parse_custom_source(src, cutoff, root, auto_detect)
+            parsed, stats = parse_custom_source(src, src_cutoff, root, auto_detect)
         return key, parsed, stats
 
     # 全局并发限制：最多同时并发 2 个网站采集，避免一次性全部网站同时跑导致卡死/被封
@@ -1831,6 +1907,10 @@ def main():
             continue
         # 省份：标题内省名优先，否则用源级省份兜底（官方平台标题常不带省名，不再因省份缺失丢弃）
         it["province"] = match_province(it["title"]) or it.get("_src_province", "") or ""
+        # 全量收录源（filter=False）：不因未命中关键词漏掉仍在进行的项目，直接收录
+        if it.get("_nofilter"):
+            filtered.append(it)
+            continue
         # 关键词：标题命中直接收；标题未中时进正文检查队列（每源/全局限量）
         hits = match_keywords(it["title"], keywords)
         if hits:
@@ -1857,13 +1937,28 @@ def main():
                     filtered.append(it)
 
     # 乙方宝是聚合补充源：与已有官方源同标题+日期的项目不再重复收录（官方源在前，乙方宝在后）
-    seen_td_final = set()
+    # 2026-11-19 升级：跨源同标题+同日期也去重（如深圳交易中心 vs 阳光采购、ccgp vs 省级站），
+    # 按源优先级保留官方源；不同公告阶段（中标/定标/更正）标题不同不受影响。
+    SRC_PRIORITY = {
+        "ccgp": 1, "szggzy": 2, "cq_zbtb": 2, "sd_ggzy": 2, "nx_ggzy": 2,
+        "fj_ggzy_zfcg": 2, "fj_ggzy_gcjs": 2, "hen_ggzy": 2, "hlj_ggzy": 2,
+        "zjj_sz": 2, "csg": 2, "szygcgpt": 3, "szmc_zbinfo": 3, "szmc_cgfuwu": 3,
+        "yfbzb": 4,
+    }
+    def _src_pri(src: str) -> int:
+        return SRC_PRIORITY.get(src, 5)
+    seen_td_final = {}
     filtered_dedup = []
     for it in filtered:
         td = (it["title"], it.get("date", ""))
-        if it.get("source") == "yfbzb" and td in seen_td_final:
+        if td in seen_td_final:
+            # 已有同标题+同日期条目：保留优先级更高的源（数字小优先）；同优先级保留先出现的
+            if _src_pri(it.get("source", "")) < _src_pri(seen_td_final[td].get("source", "")):
+                filtered_dedup.remove(seen_td_final[td])
+                seen_td_final[td] = it
+                filtered_dedup.append(it)
             continue
-        seen_td_final.add(td)
+        seen_td_final[td] = it
         filtered_dedup.append(it)
     filtered = filtered_dedup
 
@@ -1910,7 +2005,49 @@ def main():
     # 上限 50000：加入乙方宝聚合源 + 30 天窗口后扩容，兼顾收录全与单文件体积
     if len(merged_items) > 50000:
         merged_items = merged_items[:50000]
-    filtered = merged_items
+    # ===== 合并后跨源去重（2026-11-19）=====
+    # 同一项目可能被多个官方源重复收录（如深圳交易中心 vs 中国政府采购网、山东站内多条），
+    # 且各源发布日期可能相差 1 天（平台同步延迟）。规则：标题完全一致 + 日期相差 <=1 天
+    # 视为同一公告，按源优先级保留一条。不同公告阶段（中标/定标/更正等）标题不同，不受影响。
+    def _norm_title(t):
+        return "".join((t or "").split()).lower()
+    dedup_merged = []
+    title_index = {}
+    for it in merged_items:
+        t = _norm_title(it.get("title", ""))
+        if not t:
+            dedup_merged.append(it)
+            continue
+        d = it.get("date", "")
+        cands = title_index.get(t)
+        if cands is None:
+            title_index[t] = [it]
+            dedup_merged.append(it)
+            continue
+        merged_dup = False
+        for j, prev in enumerate(cands):
+            pd = prev.get("date", "")
+            same_day = (d == pd)
+            diff_one = (abs((datetime.strptime(d, "%Y-%m-%d") - datetime.strptime(pd, "%Y-%m-%d")).days) <= 1) if d and pd else False
+            if same_day or diff_one:
+                # 冲突：保留源优先级更高者；同源保留日期更新者；其余保留先出现者
+                cur_pri = SRC_PRIORITY.get(it.get("source", ""), 5)
+                prev_pri = SRC_PRIORITY.get(prev.get("source", ""), 5)
+                replace = False
+                if cur_pri < prev_pri:
+                    replace = True
+                elif cur_pri == prev_pri and d > pd:
+                    replace = True
+                if replace:
+                    dedup_merged.remove(prev)
+                    cands[j] = it
+                    dedup_merged.append(it)
+                merged_dup = True
+                break
+        if not merged_dup:
+            cands.append(it)
+            dedup_merged.append(it)
+    filtered = dedup_merged
 
     # ===== 已见公告库（去重）：历史抓取过的 (title,date) 不再算新增 =====
     seen_path = os.path.join(data_dir, "seen.json")
@@ -1918,9 +2055,7 @@ def main():
     if os.path.exists(seen_path):
         try:
             with open(seen_path, encoding="utf-8") as f:
-                # JSON 里二元组会变成 list，直接 set() 会因不可哈希而整体丢失
-                seen_keys = {tuple(k) for k in json.load(f).get("keys", [])
-                             if isinstance(k, (list, tuple)) and len(k) == 2}
+                seen_keys = set(json.load(f).get("keys", []))
         except Exception:
             seen_keys = set()
     new_count = 0
