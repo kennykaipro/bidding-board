@@ -7,6 +7,42 @@
   var provinces = ["广东", "浙江", "江苏", "山东"];
   var STAGE_ORDER = ["规划", "招标", "中标", "更正", "其他"];
   var PAGE_SIZE = 20;
+  var KIND_ORDER = ["央企", "国企", "政府", "事业单位", "其他"];
+
+  // 来源映射：key -> {name, kind}
+  var srcMap = {};
+  (DATA.sources || []).forEach(function (s) { srcMap[s.key] = s; });
+  function srcName(key) { return (srcMap[key] && srcMap[key].name) || ""; }
+  function srcKind(key) { return (srcMap[key] && srcMap[key].kind) || ""; }
+  function kindGroup(k) {
+    if (k === "央企") return "央企";
+    if (k === "国企") return "国企";
+    if (k === "政府" || k === "国家级") return "政府";
+    if (k === "事业单位" || k === "教育") return "事业单位";
+    return "其他";
+  }
+
+  // 关键词大类（与 sources_config.json keywords 一致；联网拉取成功会覆盖）
+  var KEYWORD_GROUPS = [
+    { group: "信息化类", words: ["信息化建设", "数字化", "数据平台", "智慧城市", "数字政府", "系统集成"] },
+    { group: "智能化类", words: ["智能化工程", "弱电智能化", "智慧园区", "智慧楼宇", "安防监控", "AI应用"] },
+    { group: "音视频类", words: ["音视频", "视频会议", "会议室改造", "LED显示", "音响扩声", "多媒体", "音频", "音响", "扩声", "会议", "多功能", "舞台机械", "灯光", "投影", "视频", "LED", "显示", "声光电", "礼堂", "阶梯教室", "音乐厅"] }
+  ];
+  var CUSTOM_GROUP = { group: "自定义", words: [] };
+  function allWords() {
+    var out = [];
+    KEYWORD_GROUPS.forEach(function (g) { out = out.concat(g.words); });
+    out = out.concat(CUSTOM_GROUP.words);
+    return out;
+  }
+  function allWordSet() {
+    var s = {};
+    allWords().forEach(function (w) { s[w] = 1; });
+    return s;
+  }
+
+  var state = { prov: "all", stage: "all", src: "all", kind: "all", q: "", kws: [], page: 1 };
+  var kwTab = KEYWORD_GROUPS.length ? KEYWORD_GROUPS[0].group : "";
 
   function stageClass(stage) {
     var map = { "规划": "stage-gh", "招标": "stage-tb", "中标": "stage-zb", "更正": "stage-fix", "其他": "stage-other" };
@@ -14,13 +50,6 @@
   }
   function stageGroup(stage) {
     return STAGE_ORDER.indexOf(stage) >= 0 ? stage : "其他";
-  }
-
-  function kindOf(it) {
-    var k = it.source_kind || "";
-    if (k === "国企" || k === "央企" || k === "企业" || k === "第三方") return "企业";
-    if (k === "政府" || k === "教育" || k === "国家级") return "事业单位";
-    return "";
   }
 
   function renderStats() {
@@ -41,12 +70,30 @@
       if (!r.ok) throw new Error("bad");
       return r.json();
     }).then(function (cfg) {
-      if (!cfg || !Array.isArray(cfg.regions) || !cfg.regions.length) return;
-      provinces = cfg.regions.map(function (r) { return r.province; });
+      if (cfg && Array.isArray(cfg.regions) && cfg.regions.length) {
+        provinces = cfg.regions.map(function (r) { return r.province; });
+      }
+      if (cfg && Array.isArray(cfg.keywords) && cfg.keywords.length) {
+        var has = cfg.keywords.some(function (g) { return g && g.group && Array.isArray(g.words) && g.words.length; });
+        if (has) {
+          KEYWORD_GROUPS = cfg.keywords.filter(function (g) { return g && g.group && Array.isArray(g.words); });
+          if (!KEYWORD_GROUPS.some(function (g) { return g.group === CUSTOM_GROUP.group; })) {
+            // 保持自定义类独立
+          }
+          if (KEYWORD_GROUPS.length && KEYWORD_GROUPS.indexOf({}) < 0) {
+            var cur = kwTab;
+            var exists = KEYWORD_GROUPS.some(function (g) { return g.group === cur; });
+            if (!exists) kwTab = KEYWORD_GROUPS[0].group;
+          }
+        }
+      }
       buildProvinceUI();
+      buildKeywordUI();
       renderStats();
       render();
-    }).catch(function () {});
+    }).catch(function () {
+      buildKeywordUI();
+    });
   }
 
   function buildProvinceUI() {
@@ -77,56 +124,52 @@
     var oldDyn = box.querySelectorAll(".srcprov");
     for (var k = 0; k < oldDyn.length; k++) box.removeChild(oldDyn[k]);
 
-    // 聚合 source -> {name, prov}
-    var srcs = {};
+    // 聚合来源：优先 sources 配置，fallback item 数据
+    var seen = {};
+    (DATA.sources || []).forEach(function (s) {
+      seen[s.key] = { name: s.name, kind: s.kind || "" };
+    });
     items.forEach(function (it) {
-      if (!it.source) return;
-      var s = srcs[it.source];
-      if (!s) {
-        srcs[it.source] = { name: it.source_name || it.source, prov: it._src_province || it.province || "" };
-      } else if (!s.prov) {
-        s.prov = it._src_province || it.province || "";
-      }
+      if (!it.source || seen[it.source]) return;
+      seen[it.source] = { name: it.source_name || it.source, kind: it.source_kind || "" };
     });
 
-    // 按省份分组
     var groups = {};
-    Object.keys(srcs).forEach(function (key) {
-      var p = srcs[key].prov || "其他";
-      if (!groups[p]) groups[p] = [];
-      groups[p].push(key);
+    Object.keys(seen).forEach(function (key) {
+      var g = kindGroup(seen[key].kind);
+      if (!groups[g]) groups[g] = [];
+      groups[g].push(key);
     });
 
-    // 常用省份优先排序
-    var hot = ["广东", "浙江", "江苏", "山东"];
-    var provs = Object.keys(groups).sort(function (a, b) {
-      var ai = hot.indexOf(a), bi = hot.indexOf(b);
+    var kinds = Object.keys(groups).sort(function (a, b) {
+      var ai = KIND_ORDER.indexOf(a), bi = KIND_ORDER.indexOf(b);
       if (ai >= 0 && bi >= 0) return ai - bi;
       if (ai >= 0) return -1;
       if (bi >= 0) return 1;
       return a.localeCompare(b, "zh");
     });
 
-    provs.forEach(function (p) {
+    kinds.forEach(function (g) {
       var wrap = document.createElement("div");
       wrap.className = "srcprov";
 
       var head = document.createElement("button");
       head.type = "button";
-      var defaultOpen = p === "广东";
+      var defaultOpen = g === "央企" || g === "国企";
       head.className = "srcprov-head" + (defaultOpen ? " open" : "");
-      head.innerHTML = esc(p) + ' <span class="arrow">▶</span>';
+      head.innerHTML = esc(g) + ' <span class="num">' + groups[g].length + ' 个</span> <span class="arrow">▶</span>';
 
       var body = document.createElement("div");
       body.className = "srcprov-body";
       body.hidden = !defaultOpen;
 
-      groups[p].forEach(function (key) {
+      groups[g].sort(function (a, b) { return seen[a].name.localeCompare(seen[b].name, "zh"); });
+      groups[g].forEach(function (key) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "chip" + (state.src === key ? " active" : "");
         b.setAttribute("data-src", key);
-        b.textContent = srcs[key].name;
+        b.textContent = seen[key].name;
         body.appendChild(b);
       });
 
@@ -139,6 +182,120 @@
       wrap.appendChild(head);
       wrap.appendChild(body);
       box.appendChild(wrap);
+    });
+  }
+
+  // ---------- 关键词两级选择器 ----------
+  function groupsForTab(tab) {
+    var all = KEYWORD_GROUPS.concat([CUSTOM_GROUP]);
+    for (var i = 0; i < all.length; i++) if (all[i].group === tab) return all[i];
+    return all[0];
+  }
+  function tabWords(tab) {
+    var g = groupsForTab(tab);
+    return g ? (g.words || []) : [];
+  }
+  function setKwTab(tab) {
+    kwTab = tab;
+    var tabs = document.querySelectorAll(".kw-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle("active", tabs[i].getAttribute("data-tab") === kwTab);
+    }
+    document.getElementById("kwBody").hidden = false;
+    renderKwWords();
+  }
+  function buildKeywordUI() {
+    // tabs
+    var tabsEl = document.getElementById("kwTabs");
+    tabsEl.innerHTML = "";
+    var list = KEYWORD_GROUPS.concat(CUSTOM_GROUP.words.length ? [CUSTOM_GROUP] : []);
+    list.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kw-tab" + (g.group === kwTab ? " active" : "");
+      b.setAttribute("data-tab", g.group);
+      b.innerHTML = esc(g.group) + ' <span class="cnt">' + (g.words ? g.words.length : 0) + '</span>';
+      b.addEventListener("click", function () { setKwTab(g.group); });
+      tabsEl.appendChild(b);
+    });
+    if (!list.some(function (g) { return g.group === kwTab; })) {
+      kwTab = list.length ? list[0].group : "";
+    }
+    renderKwWords();
+    renderKwSel();
+  }
+  function renderKwWords() {
+    var box = document.getElementById("kwWords");
+    var hint = document.getElementById("kwHint");
+    box.innerHTML = "";
+    var q = document.getElementById("kwSearch").value.trim().toLowerCase();
+    var set = {};
+    state.kws.forEach(function (w) { set[w] = 1; });
+
+    var words, sourceNote = false;
+    if (q) {
+      // 全局搜索候选
+      words = [];
+      KEYWORD_GROUPS.forEach(function (g) {
+        (g.words || []).forEach(function (w) {
+          if (w.toLowerCase().indexOf(q) >= 0) words.push(w);
+        });
+      });
+      (CUSTOM_GROUP.words || []).forEach(function (w) {
+        if (w.toLowerCase().indexOf(q) >= 0) words.push(w);
+      });
+      if (!words.length) {
+        hint.textContent = "没有匹配的词，按回车把「" + document.getElementById("kwSearch").value.trim() + "」添加为自定义词";
+        document.getElementById("kwAll").disabled = true;
+        document.getElementById("kwNone").disabled = true;
+        return;
+      }
+      hint.textContent = "匹配 " + words.length + " 个候选词，点击选中；也可按回车添加新词";
+    } else {
+      words = tabWords(kwTab);
+      if (!words.length) {
+        hint.textContent = "暂无词，可在上方输入新词后回车添加";
+        document.getElementById("kwAll").disabled = true;
+        document.getElementById("kwNone").disabled = true;
+        return;
+      }
+      hint.textContent = groupsForTab(kwTab).group === "自定义" ? "自定义词" : "点击选择，可多选";
+    }
+    document.getElementById("kwAll").disabled = false;
+    document.getElementById("kwNone").disabled = false;
+    words.forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kw-word" + (set[w] ? " on" : "");
+      b.textContent = w;
+      b.addEventListener("click", function () { toggleKw(w); });
+      box.appendChild(b);
+    });
+  }
+  function toggleKw(w) {
+    var i = state.kws.indexOf(w);
+    if (i >= 0) state.kws.splice(i, 1);
+    else state.kws.push(w);
+    state.page = 1;
+    renderKwWords();
+    renderKwSel();
+    render();
+  }
+  function renderKwSel() {
+    var box = document.getElementById("kwSel");
+    box.innerHTML = "";
+    if (!state.kws.length) { box.hidden = true; return; }
+    box.hidden = false;
+    var label = document.createElement("span");
+    label.className = "kw-sel-label";
+    label.textContent = "已选 " + state.kws.length + " 个";
+    box.appendChild(label);
+    state.kws.forEach(function (w) {
+      var c = document.createElement("span");
+      c.className = "kw-sel-chip";
+      c.innerHTML = esc(w) + '<span class="x" title="移除">×</span>';
+      c.querySelector(".x").addEventListener("click", function () { toggleKw(w); });
+      box.appendChild(c);
     });
   }
 
@@ -160,12 +317,15 @@
       var n = document.createElement("span"); n.className = "n"; n.textContent = t.n;
       s.appendChild(n);
       s.addEventListener("click", function () {
-        state.q = t.k;
-        state.page = 1;
-        document.getElementById("q").value = t.k;
-        document.querySelectorAll(".hword").forEach(function (h) { h.classList.remove("on"); });
-        s.classList.add("on");
-        render();
+        var wset = allWordSet();
+        if (wset[t.k]) toggleKw(t.k);
+        else {
+          state.q = t.k;
+          state.page = 1;
+          document.getElementById("q").value = t.k;
+          render();
+        }
+        markHeat();
       });
       heat.appendChild(s);
     });
@@ -202,8 +362,12 @@
       tbars.appendChild(bar);
     });
   }
-
-  var state = { prov: "all", stage: "all", src: "all", kind: "all", q: "", page: 1 };
+  function markHeat() {
+    document.querySelectorAll(".hword").forEach(function (h) {
+      var w = h.childNodes[0] ? h.childNodes[0].textContent : "";
+      h.classList.toggle("on", state.kws.indexOf(w) >= 0 || state.q === w);
+    });
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -217,6 +381,18 @@
     return t.replace(re, "<mark>$1</mark>");
   }
 
+  function kwMatches(it) {
+    if (!state.kws.length) return true;
+    var mk = it.matched_keywords || [];
+    var t = (it.title || "").toLowerCase();
+    for (var i = 0; i < state.kws.length; i++) {
+      var w = state.kws[i];
+      if (mk.indexOf(w) >= 0) return true;
+      if (w && t.indexOf(w.toLowerCase()) >= 0) return true;
+    }
+    return false;
+  }
+
   function filtered() {
     var q = state.q.trim().toLowerCase();
     return items.filter(function (it) {
@@ -224,6 +400,7 @@
       if (state.src !== "all" && it.source !== state.src) return false;
       if (state.stage !== "all" && stageGroup(it.stage) !== state.stage) return false;
       if (state.kind !== "all" && kindOf(it) !== state.kind) return false;
+      if (!kwMatches(it)) return false;
       if (q && it.title.toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
@@ -314,7 +491,7 @@
       var el = document.createElement("article");
       el.className = "item";
       var tags = [];
-      tags.push('<span class="tag src">' + esc(it.source_name || it.source) + '</span>');
+      tags.push('<span class="tag src">' + esc(srcName(it.source) || it.source_name || it.source) + '</span>');
       tags.push('<span class="tag prov">' + esc(it.province || "其他") + '</span>');
       tags.push('<span class="tag ' + stageClass(it.stage) + '">' + esc(stageGroup(it.stage)) + '</span>');
       if (it.is_new) tags.push('<span class="tag new">新</span>');
@@ -349,7 +526,7 @@
   var debounceTimer = null;
   document.getElementById("q").addEventListener("input", function () {
     state.q = this.value;
-    document.querySelectorAll(".hword").forEach(function (h) { h.classList.remove("on"); });
+    markHeat();
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(function () {
       state.page = 1;
@@ -357,8 +534,54 @@
     }, 300);
   });
 
+  // 关键词选择器事件
+  document.getElementById("kwSearch").addEventListener("input", function () {
+    document.getElementById("kwBody").hidden = false;
+    renderKwWords();
+  });
+  document.getElementById("kwSearch").addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter") return;
+    var v = this.value.trim();
+    if (!v) return;
+    var set = allWordSet();
+    if (!set[v]) {
+      CUSTOM_GROUP.words.push(v);
+    }
+    if (state.kws.indexOf(v) < 0) state.kws.push(v);
+    this.value = "";
+    state.page = 1;
+    buildKeywordUI();
+    renderKwSel();
+    render();
+  });
+  document.getElementById("kwAll").addEventListener("click", function () {
+    var ws = tabWords(kwTab);
+    ws.forEach(function (w) { if (state.kws.indexOf(w) < 0) state.kws.push(w); });
+    state.page = 1;
+    renderKwWords();
+    renderKwSel();
+    render();
+  });
+  document.getElementById("kwNone").addEventListener("click", function () {
+    var ws = {};
+    tabWords(kwTab).forEach(function (w) { ws[w] = 1; });
+    state.kws = state.kws.filter(function (w) { return !ws[w]; });
+    state.page = 1;
+    renderKwWords();
+    renderKwSel();
+    render();
+  });
+  document.getElementById("kwClear").addEventListener("click", function () {
+    state.kws = [];
+    state.page = 1;
+    renderKwWords();
+    renderKwSel();
+    render();
+  });
+
   renderStats();
   buildInsight();
+  buildKeywordUI();
   render();
   loadRegions();
 })();
