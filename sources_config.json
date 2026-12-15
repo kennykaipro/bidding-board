@@ -1042,6 +1042,29 @@
         "音乐厅"
       ],
       "days": 30
+    },
+    {
+      "key": "szu_bidding",
+      "name": "深圳大学招投标管理中心",
+      "kind": "事业单位",
+      "stage": "公告",
+      "list_urls": [
+        {
+          "url": "https://bidding.szu.edu.cn/cggg/zbcg/xnjzcg.htm",
+          "stage": "招标"
+        },
+        {
+          "url": "https://bidding.szu.edu.cn/cjjg/zbjggs/xnjzcg.htm",
+          "stage": "中标"
+        },
+        {
+          "url": "https://bidding.szu.edu.cn/cggg/cgyxgk.htm",
+          "stage": "规划"
+        }
+      ],
+      "filter": true,
+      "source_province": "广东",
+      "days": 30
     }
   ],
   "regions": [
