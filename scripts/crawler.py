@@ -2713,6 +2713,13 @@ def main():
         # 重建模式：不读历史 data.json，仅用本次过滤结果（清理历史无关数据后首跑使用）
         fresh_keys = set()
         for it in filtered:
+            # 保护已有详情：新抓条目若未带详情（--no-ciesco-detail 或接口失败），
+            # 沿用历史条目已抓到的 detail/_ciesco_meta，避免每日增量覆盖丢失详情。
+            old = merged.get(merge_key(it))
+            if old and isinstance(old, dict):
+                for f in ("detail", "_ciesco_meta"):
+                    if f in old and not it.get(f):
+                        it[f] = old[f]
             merged[merge_key(it)] = it
             fresh_keys.add(merge_key(it))
     else:
@@ -2724,6 +2731,14 @@ def main():
                 merged[merge_key(it)] = it
         fresh_keys = set()
         for it in filtered:
+            # 保护已有详情（正常增量合并同样生效）：新抓条目若未带详情
+            # （--no-ciesco-detail 或接口失败），沿用历史条目已抓到的
+            # detail/_ciesco_meta，避免每日增量/补跑覆盖丢失详情。
+            old = merged.get(merge_key(it))
+            if old and isinstance(old, dict):
+                for f in ("detail", "_ciesco_meta"):
+                    if f in old and not it.get(f):
+                        it[f] = old[f]
             merged[merge_key(it)] = it
             fresh_keys.add(merge_key(it))
     # 排序（新的在前），超上限截断保留最近
