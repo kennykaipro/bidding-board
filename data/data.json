@@ -1,18 +1,16 @@
 {
- "generated_at": "2026-12-16 16:54",
+ "generated_at": "2026-12-16 23:50",
  "window_days": 1,
  "settings": {
   "date_range_days": 1,
   "stages": [],
   "auto_detect": true
  },
- "total": 19810,
- "new_count": 1762,
+ "total": 19836,
+ "new_count": 1746,
  "ai_stats": {
-  "ai_calls": 1,
-  "detected": [
-   "北京市公共资源交易服务平台"
-  ],
+  "ai_calls": 0,
+  "detected": [],
   "reused": [],
   "dynamic": [
    "香港城市大学东莞"
@@ -26,6 +24,68 @@
   ]
  },
  "items": [
+  {
+   "title": "天翼云科技有限公司河北分公司2026年秦皇岛市视频监控组...",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/0067/0101/20261217/006784c449d0e8994d508e0b9a7cd2ad4dbb.html",
+   "date": "2026-12-17",
+   "stage": "其他",
+   "source": "nat_ggzy",
+   "source_name": "全国公共资源交易平台",
+   "source_kind": "国家级",
+   "province": "河北",
+   "matched_keywords": [
+    "视频监控",
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "通信信息集团企业精益数字化项目大屏技术咨询服务谈判采购公...",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/0067/0101/20261217/0067eed7046a8ec14723a5d26357359fda0d.html",
+   "date": "2026-12-17",
+   "stage": "招标",
+   "source": "nat_ggzy",
+   "source_name": "全国公共资源交易平台",
+   "source_kind": "国家级",
+   "province": "",
+   "matched_keywords": [
+    "数字化"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "新建上海至南京至合肥高速铁路四电及相关工程综合视频监控、...",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/0067/0101/20261217/006768a60124cc9d450aa2519ffd953cb8c9.html",
+   "date": "2026-12-17",
+   "stage": "其他",
+   "source": "nat_ggzy",
+   "source_name": "全国公共资源交易平台",
+   "source_kind": "国家级",
+   "province": "江苏",
+   "matched_keywords": [
+    "视频监控",
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "天翼云科技有限公司河北分公司2026年衡水市智慧医疗软件...",
+   "url": "https://www.ggzy.gov.cn/information/deal/html/a/0067/0101/20261217/0067756a0a393b294cdd84b9bfa04cdc1fec.html",
+   "date": "2026-12-17",
+   "stage": "其他",
+   "source": "nat_ggzy",
+   "source_name": "全国公共资源交易平台",
+   "source_kind": "国家级",
+   "province": "河北",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "content",
+   "is_new": true
+  },
   {
    "title": "种植土及有机基质辅料处理打包系统采购项目中标候选人公示",
    "url": "https://cg.sz-water.com.cn:443/hyzbhxrgs/96781.jhtml",
@@ -1628,7 +1688,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南省农业农村厅河南省农业农村大数据平台和厅信息化基础设施运行维护项目-中标公告",
@@ -1643,7 +1703,7 @@
     "数据平台"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "郑州大学信息化办公室、网络管理中心“郑大智伴”主动式超级智能体平台采购项目-成交公告",
@@ -1658,7 +1718,7 @@
     "智能体"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南省经济管理学校智慧校园私有云建设项目-成交公告",
@@ -1673,7 +1733,7 @@
     "智慧校园"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "襄财磋商采购-2026-59襄城县退役军人事务局襄城县革命烈士纪念馆改造修缮项目（不见面开标）-竞争性磋商公告",
@@ -1688,7 +1748,7 @@
     "纪念馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "郑州铁路职业技术学院兰考校区校园网络与数据中心机房建设项目包2（三次）竞争性磋商公告",
@@ -1703,7 +1763,7 @@
     "数据中心"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南师范大学2027年度实验室危险废弃物收集、运维、处置服务项目（四次）-竞争性磋商公告",
@@ -1718,7 +1778,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广州供电局2026年第10批仪器仪表专项物资公开询比（便携式色谱仪、气相色谱仪、500kV变压器中性...",
@@ -1872,7 +1932,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南方电网广西电动汽车服务有限公司2027-2028年工程建设项目可行性研究和勘察设计框架招标项目中...",
@@ -1886,7 +1946,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广西",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南方电网广西电动汽车服务有限公司2027-2028年工程建设项目施工框架招标项目中标公示",
@@ -1900,7 +1960,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广西",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "海南电网有限责任公司2026-2027年客户体验提升辅导专项公开招标项目中标公告",
@@ -1914,7 +1974,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "海南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年南方电网数字电网集团信息通信科技有限公司存储配件及软件license授权采购项目直接采购公示",
@@ -1928,7 +1988,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "贵州电网有限责任公司服务类2026年第三批（数据管理技术服务、信息系统技术服务等）公开招标标包...",
@@ -1942,7 +2002,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "贵州",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年南网电算工程公司电能高效转换测试设备公开招标采购项目中标公示",
@@ -1956,7 +2016,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广州供电局2027-2028年数字应用相关信息系统维护框架中标公示",
@@ -1970,7 +2030,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广东电网有限责任公司2026年融通创新能力信息化项目专项采购（数算Token量化体系研究）[CG030002...",
@@ -1984,7 +2044,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "海南电网能源发展有限公司2026-2027年第二批技术服务专项直接采购项目直接采购公示",
@@ -1998,6 +2058,286 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "海南",
+   "is_new": false
+  },
+  {
+   "title": "海南电网有限责任公司2026年AI算力服务器专项公开招标项目招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454866.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "海南电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "海南",
+   "is_new": true
+  },
+  {
+   "title": "贵州电网有限责任公司工程类2026-2027年第六批非生产用房及附属设施改造项目EPC总承包、监理公开...",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454863.jhtml",
+   "date": "2026-12-16",
+   "stage": "其他",
+   "buyer": "贵州电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "贵州",
+   "is_new": true
+  },
+  {
+   "title": "云南电网有限责任公司2026年第23批货物类整合专项采购（公开招标）招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454855.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "云南电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "云南",
+   "is_new": true
+  },
+  {
+   "title": "广东电网有限责任公司汕尾供电局2027-2028年电梯及附属设施维护保养服务、机械式停车位维保服务...",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454852.jhtml",
+   "date": "2026-12-16",
+   "stage": "其他",
+   "buyer": "广东电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广东",
+   "is_new": true
+  },
+  {
+   "title": "广西电网能源科技有限责任公司2026年第五批工程类公开招标采购项目招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454851.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "广西电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广西",
+   "is_new": true
+  },
+  {
+   "title": "贵州电网有限责任公司服务类2026年第三批媒体信息发布公开招标招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454816.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "贵州电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "贵州",
+   "is_new": true
+  },
+  {
+   "title": "广东电网有限责任公司潮州供电局2026-2027年取证培训委托服务项目招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454759.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "广东电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广东",
+   "is_new": true
+  },
+  {
+   "title": "广东电网有限责任公司2026年度系统运行服务类第七批专项招标（网安主站功能开发）招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454836.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "广东电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广东",
+   "is_new": true
+  },
+  {
+   "title": "2026年南网数字运营软件科技（广东）有限公司IT报表组件开发实施服务采购项目公开招标招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454834.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "南方电网数字电网集团有限公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广东",
+   "is_new": true
+  },
+  {
+   "title": "广西电网公司来宾供电局2026年第一批办公专业汽车维修及保养服务等3个公开招标招标公告",
+   "url": "https://www.bidding.csg.cn/zbgg/1200454811.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "广西电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广西",
+   "is_new": true
+  },
+  {
+   "title": "云南电网能源投资有限责任公司售电服务部内部网络服务零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454854.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "云南电网能源投资有限责任公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "云南",
+   "is_new": true
+  },
+  {
+   "title": "楚雄武定供电局2027年度东坡供电所职工值休室租赁项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454850.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "云南电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "云南",
+   "is_new": true
+  },
+  {
+   "title": "楚雄武定供电局2027年度己衣供电所职工值休室租赁项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454849.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "云南电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "云南",
+   "is_new": true
+  },
+  {
+   "title": "楚雄武定供电局2027年度高桥供电所职工值休室租赁项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454848.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "云南电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "云南",
+   "is_new": true
+  },
+  {
+   "title": "楚雄武定供电局2027年度插甸供电所职工值休室租赁项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454847.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "云南电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "云南",
+   "is_new": true
+  },
+  {
+   "title": "贵州送变电有限责任公司500kV金海湖变电站工程设计变更增加小电抗接地接入采购（直接采购）零星...",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454845.jhtml",
+   "date": "2026-12-16",
+   "stage": "更正",
+   "buyer": "贵州电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "贵州",
+   "is_new": true
+  },
+  {
+   "title": "南方电网综合能源股份有限公司办公终端、打印机维修及网络布线服务项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454844.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "南方电网综合能源股份有限公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "",
+   "is_new": true
+  },
+  {
+   "title": "南方电网澜湄能源咨询(广东)有限责任公司老挝语大语言模型服务项目零星采购零星采购澄清公告",
+   "url": "https://www.bidding.csg.cn/lxcgcqgg/1200454843.jhtml",
+   "date": "2026-12-16",
+   "stage": "更正",
+   "buyer": "南方电网澜湄能源咨询（广东）有限责任公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广东",
+   "is_new": true
+  },
+  {
+   "title": "广西送变电建设有限责任公司机械化公司2026年商品混凝土及细砂等物资零星采购项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454841.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "广西电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广西",
+   "is_new": true
+  },
+  {
+   "title": "广西送变电建设有限责任公司机械化公司2026年螺纹套筒等物资零星采购项目零星采购公告",
+   "url": "https://www.bidding.csg.cn/lxcggg/1200454840.jhtml",
+   "date": "2026-12-16",
+   "stage": "招标",
+   "buyer": "广西电网公司",
+   "source": "csg",
+   "source_name": "南方电网供应链统一服务平台",
+   "source_kind": "央企",
+   "_nofilter": true,
+   "_src_province": "",
+   "province": "广西",
    "is_new": true
   },
   {
@@ -4469,7 +4809,7 @@
     "体育馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【大兴区】[S110000A001045138002]大兴区天宫院街道老旧小区配套设施工程-智能化工程中标结果公示",
@@ -4529,7 +4869,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【市级】[S110000A001034328053]新建潍宿高铁临沂段工程国铁集团管理甲供物资第4批次(GSM-R系统无线子系统设备（基站）、通信电缆、通信光缆、综合视频监控系统摄像机、通信高频开关电源设备)采购招标中标结果公告",
@@ -4545,7 +4885,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【通州区】[S110000C005116292001]2027年-2029年大运河文化旅游景区绿化养护服务更正公告",
@@ -4560,7 +4900,7 @@
     "景区"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【市级】[S110000C005116061001]北京画院美术馆石材幕墙外檐改造项目成交公告更正公告",
@@ -4575,7 +4915,7 @@
     "美术馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【市级】[S110000D013105811001]亚太国际会议中心有限公司10%股权",
@@ -4590,7 +4930,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【市级】[S110000D013105812001]湖北天禄旅游酒店有限责任公司35%股权",
@@ -4605,7 +4945,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【市级】[S110000A001023230041]新建雄安新区至忻州高速铁路河北段节能验收技术咨询服务招标公告",
@@ -4620,7 +4960,7 @@
     "地铁"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【市级】[S110000A001029864082]新建天津至潍坊高速铁路通信系统及通信铁塔第三方检测招标公告",
@@ -4636,7 +4976,7 @@
     "视频监控"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【顺义区】[S110000A001045713001]潮白河绿道（顺义段）建设工程（设计）招标公告",
@@ -4651,7 +4991,7 @@
     "显示屏"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【顺义区】[S110000A001045713002]潮白河绿道（顺义段）建设工程（勘察）招标公告",
@@ -4666,7 +5006,7 @@
     "显示屏"
    ],
    "match_scope": "content",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "天津市和平区城市管理综合行政执法支队 天津市和平区城市管理综合行政执法支队执法装备采购项目 (项目编号:ZMZY-2026-158)竞争性磋商公告",
@@ -6658,6 +6998,36 @@
    "province": "",
    "matched_keywords": [
     "等保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年前海桂湾酒店客房饮用水采购项目-采购失败公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0061877-01&contentId=20816835&code=qtgs",
+   "date": "2026-12-15",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年-2030年T3航站楼及GTC共用燃气管道维保项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SZJC-SQ-GF-2026-05359-001&contentId=20816848&code=hxrgs",
+   "date": "2026-12-15",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
    ],
    "match_scope": "title",
    "is_new": true
@@ -8747,7 +9117,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "郑州大学计算机与人工智能学院、软件学院新一代反无装备与具身智能集群系统试验平台采购项目公开招标公告",
@@ -8762,7 +9132,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "电梯人像监控信息系统集成服务中标（成交）结果公告",
@@ -23838,7 +24208,7 @@
     "政务云"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "津武（挂）2026-053号地块居住项目1标段设计施工总承包招标公告",
@@ -24931,7 +25301,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南广播电视台安全播出设施改造项目-中标公告",
@@ -24946,7 +25316,7 @@
     "广播"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南省郑州生态环境监测中心2027年环境空气自动监测运维项目-竞争性磋商公告",
@@ -24961,7 +25331,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南经贸职业学院人工智能+产教融合生产性实训基地及人工智能通识教育中心货物采购项目-中标公告",
@@ -24976,7 +25346,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "国产化服务器集群和AI算力建设项目 招标公告",
@@ -24991,7 +25361,7 @@
     "算力"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南中医药大学第一附属医院放射诊疗设备维保服务采购项目（二次）-公开招标公告",
@@ -25006,7 +25376,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南经贸职业学院人工智能+产教融合生产性实训基地及人工智能通识教育中心货物采购项目-废标（终止）公告",
@@ -25021,7 +25391,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "郑州铁路职业技术学院兰考校区校园网络与数据中心机房建设项目（二次）-包2废标公告",
@@ -25036,7 +25406,7 @@
     "数据中心"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "安顺市西秀区县域医共体强基工程建设项目（信息化建设部分）-安顺市西秀区县域医共体强基工程建设项目（信息化建设部分）交易证明书",
@@ -50386,7 +50756,7 @@
     "图书馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河南机电职业学院人工智能+跨行业人才培养基地建设（双高）（一）项目-成交公告",
@@ -50401,7 +50771,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南阳师范学院机器人与机器人视觉实验室、先进智能控制实训平台建设项目-成交公告",
@@ -50416,7 +50786,7 @@
     "机器人"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "贵州省贵阳市监管支队（十四五装备）视频诊断分析设备采购项目（二次）中标（成交）结果公告",
