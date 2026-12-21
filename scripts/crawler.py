@@ -2303,13 +2303,32 @@ def _parse_regex(html, parse, link_prefix, default_stage, cutoff, list_url=""):
 
 def _normalize_date(text):
     # 支持四位年份（2026-10-14）与两位年份（26-10-14，自动补 20xx）
-    m = re.search(r"(\d{4}|\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})", text or "")
-    if not m:
-        return ""
-    y, mo, da = m.groups()
-    if len(y) == 2:
-        y = "20" + y
-    return f"{y}-{int(mo):02d}-{int(da):02d}"
+    raw = (text or "").strip()
+    m = re.search(r"(\d{4}|\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})", raw)
+    if m:
+        y, mo, da = m.groups()
+        if len(y) == 2:
+            y = "20" + y
+        return f"{y}-{int(mo):02d}-{int(da):02d}"
+    # 兼容无年份的「月-日」格式（如新疆公共资源交易网的 12-21）：
+    # 仅当整段文本就是 MM-DD / M-D 时按当前年份补齐；若补齐后晚于今天，则视为去年。
+    m2 = re.fullmatch(r"(\d{1,2})[-/月](\d{1,2})日?", raw)
+    if m2:
+        mo, da = int(m2.group(1)), int(m2.group(2))
+        if not (1 <= mo <= 12 and 1 <= da <= 31):
+            return ""
+        now = datetime.now()
+        try:
+            dt = datetime(now.year, mo, da)
+        except ValueError:
+            return ""
+        if dt.date() > (now + timedelta(days=1)).date():
+            try:
+                dt = datetime(now.year - 1, mo, da)
+            except ValueError:
+                return ""
+        return dt.strftime("%Y-%m-%d")
+    return ""
 
 
 def match_province(title: str):
