@@ -1234,6 +1234,216 @@ def parse_szu_datanews(src, cutoff_dash: str, end_dash: str):
     return items
 
 
+# ================= 招标要求（评标方式）与资质匹配（雅乐实业可投判断） =================
+# 雅乐实业资质画像（用户确认）：
+#   1. 电子与智能化工程专业承包二级
+#   2. 安全生产许可证 + ISO 体系认证
+#   3. 音视频、舞台灯光、舞台机械、音响专业能力
+# 评标方式与资质要求只写在公告详情正文里，列表页没有。对招标/采购类公告抓正文后，
+# 用纯规则（0 AI 成本）提取三项：
+#   bid_method  评标/采购方式：竞价 / 最低价 / 综合评分 / ""
+#   qual_text   资格要求原文片段（截断）
+#   qual_ok     雅乐能否满足资格门槛：ok 可投 / risk 需核对 / no 不可投
+
+_RE_JINGJIA = re.compile(r"竞价")
+# 正文里的「竞价」需限定语境，避免"不得恶意竞价""竞价失败"等噪声误判
+_RE_JINGJIA_STRICT = re.compile(r"竞价(?:采购|成交|方式|报价|系统|平台|公告|出让|交易)")
+_RE_XUNJIA = re.compile(r"询价")
+_RE_LOWEST = re.compile(
+    r"最低(?:评标)?价(?:法)?|经评审的最低(?:投标)?价|最低投标价|最低报价(?:法|中标)|低价中标|比价")
+_RE_SCORE = re.compile(r"综合(?:评分|评估|打分)(?:法)?")
+
+# 雅乐达不到的资质门槛 → 不可投
+_QUAL_NO_PATTERNS = [
+    r"电子与智能化工程专业承包\s*[一壹]\s*级",
+    r"电子与智能化工程专业承包\s*甲级",
+    r"电子与智能化工程专业承包\s*特级",
+    r"建筑智能化工程(?:专业承包|设计)?\s*(?:与施工)?\s*[一壹]\s*级",
+    r"建筑机电安装工程专业承包\s*[一壹]\s*级",
+    r"机电工程施工总承包",
+    r"建筑(?:工程)?施工总承包",
+    r"市政(?:公用)?工程施工总承包",
+    r"电力工程施工总承包",
+    r"通信工程施工总承包",
+    r"消防设施工程专业承包",
+    r"建筑装修装饰工程专业承包",
+    r"涉密信息系统集成",
+    r"信息系统集成及服务\s*[一壹]\s*级",
+    r"音视频集成工程企业(?:能力|资质)\s*[一壹]\s*级",
+    r"(?:舞台|演艺)设备(?:工程)?(?:设计|安装).{0,6}[一壹]\s*级",
+]
+_RE_QUAL_NO = re.compile("|".join(_QUAL_NO_PATTERNS))
+
+# 雅乐可能具备、但需人工核对（同级或未定级）→ 需核对
+_QUAL_RISK_PATTERNS = [
+    r"机电安装工程专业承包",
+    r"电子与智能化工程专业承包\s*[二贰三叁]\s*级",
+    r"建筑智能化工程(?:专业承包)?\s*[二贰三叁]\s*级",
+    r"安全技术防范", r"安防(?:工程)?(?:资质|设计施工|系统)",
+    r"音视频集成", r"信息系统集成",
+    r"舞台(?:灯光|机械|音响)", r"专业音响",
+    r"安全生产许可证",
+]
+_RE_QUAL_RISK = re.compile("|".join(_QUAL_RISK_PATTERNS))
+
+# 资格要求段落定位（"二、申请人的资格要求：" / "投标人资格要求" / "供应商资格要求"）
+_RE_QUAL_SECTION = re.compile(
+    r"(?:申请人|投标人|供应商|报价人)(?:的)?(?:特定)?资格(?:要求|条件)\s*[:：]?\s*([\s\S]{0,1500})")
+# 段落到下一个大标题截止，避免把整篇正文当资格要求
+_RE_SECTION_END = re.compile(r"\n\s*[三四五六七八九十]、\s*\S")
+
+
+def _extract_bid_method(title: str, text: str) -> str:
+    """判断招标要求属于哪种价格竞争类型。返回：竞价 / 最低价 / 综合评分 / ""。
+    标题信号最可靠（"竞价采购公告""询价公告"），正文作为补充。
+    询价按行业惯例为最低价成交，归入「最低价」；竞争性谈判/磋商不归入（需方案比选）。"""
+    t = title or ""
+    if _RE_JINGJIA.search(t):
+        return "竞价"
+    if _RE_LOWEST.search(t):
+        return "最低价"
+    if _RE_XUNJIA.search(t):
+        return "最低价"
+    blob = text or ""
+    if not blob:
+        return ""
+    if _RE_JINGJIA_STRICT.search(blob):
+        return "竞价"
+    if _RE_LOWEST.search(blob):
+        return "最低价"
+    if _RE_SCORE.search(blob):
+        return "综合评分"
+    return ""
+
+
+def _extract_qual(title: str, text: str):
+    """返回 (qual_text, qual_ok)。qual_ok: ok 可投 / risk 需核对 / no 不可投 / "" 无信息。"""
+    blob = text or ""
+    section = ""
+    m = _RE_QUAL_SECTION.search(blob)
+    if m:
+        section = m.group(1)
+        end = _RE_SECTION_END.search(section)
+        if end:
+            section = section[:end.start()]
+    # 判定范围：优先只看资格要求段落（更准），无该段落时退回全文
+    scope = section.strip() or blob
+    qual_text = re.sub(r"\s+", " ", section).strip()[:400] if section.strip() else ""
+    if not scope:
+        return qual_text, ""
+    # 只取"资格/资质/要求"相关句，降低无关上下文误判（如正文里的项目概况提到"建筑工程"）
+    if not section.strip():
+        m2 = re.search(r"([\s\S]{0,80}(?:资格|资质|具备)[\s\S]{0,600})", blob)
+        if not m2:
+            return qual_text, ""
+        scope = m2.group(1)
+    if _RE_QUAL_NO.search(scope):
+        return qual_text, "no"
+    if _RE_QUAL_RISK.search(scope):
+        return qual_text, "risk"
+    return qual_text, "ok"
+
+
+def _ccgp_fetch_detail_text(url: str, limit: int = 8000) -> str:
+    """抓中国政府采购网详情页正文（静态 HTML）。失败返回空串，不影响主流程。
+    正文容器用「起始标签定位 + 平衡 div 计数」提取，避免非贪婪正则在内层 </div> 提前截断。"""
+    import html as _html
+    try:
+        raw = fetch_with_requests(url, retries=2)
+    except Exception:  # noqa: BLE001
+        return ""
+    if not raw:
+        return ""
+    raw = re.sub(r"<(script|style)[^>]*>[\s\S]*?</\1>", " ", raw, flags=re.I)
+
+    def _pick_region(src):
+        for pat in (r'class="[^"]*vF_detail_content[^"]*"', r'id="print-content"',
+                    r'class="[^"]*vT_detail_content[^"]*"'):
+            m = re.search(pat, src)
+            if not m:
+                continue
+            start = src.rfind("<div", 0, m.start())
+            if start < 0:
+                start = m.start()
+            depth = 0
+            i = start
+            while i < len(src):
+                tag_start = src.find("<", i)
+                if tag_start < 0:
+                    break
+                tag_end = src.find(">", tag_start)
+                if tag_end < 0:
+                    break
+                tag = src[tag_start:tag_end + 1]
+                if tag.startswith("<!--"):
+                    i = src.find("-->", tag_end)
+                    i = i + 3 if i > 0 else tag_end + 1
+                    continue
+                if tag.startswith("</div"):
+                    depth -= 1
+                    if depth <= 0:
+                        return src[start:tag_end + 1]
+                elif tag[:4].lower() == "<div":
+                    depth += 1
+                i = tag_end + 1
+        return ""
+
+    body = _pick_region(raw) or raw
+    body = re.sub(r"<(?:br|/p|/div|/tr|/td|/h\d|/li)[^>]*>", "\n", body, flags=re.I)
+    body = re.sub(r"<[^>]+>", " ", body)
+    body = _html.unescape(body)
+    body = re.sub(r"[ \t\u3000\u00a0]+", " ", body)
+    body = re.sub(r"\n\s*\n+", "\n", body).strip()
+    return body[:limit]
+
+
+def enrich_bid_requirements(items, max_items: int = 1200, workers: int = 4, log=None):
+    """对招标/采购类公告抓详情正文，规则提取评标方式与资质匹配，就地写入条目。
+    只处理 ccgp 静态详情页（可稳定抓取）；已有 bid_method/qual_ok 的条目跳过，天然增量。
+    max_items 控制单次耗时（约 1 秒/条 / workers）。"""
+    _log = log or (lambda *a, **k: None)
+    todo = [
+        it for it in items
+        if it.get("stage") == "招标"
+        and "ccgp.gov.cn" in (it.get("url") or "")
+        and not it.get("_qual_scanned")
+    ]
+    if not todo:
+        _log("[规则] 招标要求/资质匹配：无待处理条目")
+        return 0
+    todo = todo[:max_items]
+    _log(f"\033[36m[规则] 招标要求/资质匹配：对 {len(todo)} 条招标公告抓正文并提取（0 AI 成本）\033[0m")
+    done = 0
+
+    def _one(it):
+        text = _ccgp_fetch_detail_text(it.get("url", ""))
+        it["_qual_scanned"] = True
+        if not text:
+            return False
+        method = _extract_bid_method(it.get("title", ""), text)
+        qual_text, qual_ok = _extract_qual(it.get("title", ""), text)
+        if method:
+            it["bid_method"] = method
+        if qual_ok:
+            it["qual_ok"] = qual_ok
+        if qual_text:
+            it["qual_text"] = qual_text
+        return True
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(_one, it) for it in todo]
+        for i, fut in enumerate(concurrent.futures.as_completed(futs), 1):
+            try:
+                if fut.result():
+                    done += 1
+            except Exception:  # noqa: BLE001
+                pass
+            if i % 100 == 0:
+                _log(f"[规则] 已处理 {i}/{len(todo)} 条，成功 {done} 条")
+    _log(f"\033[32m[规则] 招标要求/资质匹配完成：{done}/{len(todo)} 条提取到正文\033[0m")
+    return done
+
+
 def _szu_fetch_detail_text(url: str, limit: int = 6000):
     """抓深圳大学招投标详情页正文（v_news_content / vsb_content 区域），失败返回空串。"""
     import re as _re
@@ -2445,6 +2655,10 @@ def main():
                     help="跳过 ciesco 详情正文补充（保留 _ciesco_meta 供后续独立脚本补抓）")
     ap.add_argument("--no-history", action="store_true",
                     help="重建模式：不合并历史 data.json，仅输出本次抓取+关键词过滤结果（用于清理历史无关数据）")
+    ap.add_argument("--no-detail-enrich", action="store_true",
+                    help="跳过招标要求/资质匹配的详情抓取（评标方式、资质可投判断）")
+    ap.add_argument("--enrich-max", type=int, default=1200,
+                    help="单次最多处理的招标公告条数（默认 1200，约 5 分钟）")
     args = ap.parse_args()
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -2691,6 +2905,14 @@ def main():
 
     filtered.sort(key=lambda x: (x["date"], x["source"]), reverse=True)
 
+    # ===== 招标要求（评标方式）+ 资质匹配（雅乐可投）=====
+    # 只对本次新抓的招标/采购类 ccgp 公告抓正文（0 AI 成本），已扫描过的条目跳过，天然增量。
+    if not args.no_detail_enrich:
+        try:
+            enrich_bid_requirements(filtered, max_items=args.enrich_max, log=_log)
+        except Exception as exc:  # noqa: BLE001
+            _log(f"\033[31m[规则] 招标要求/资质匹配异常（{exc}），跳过该步骤\033[0m")
+
     # ===== ciesco 详情正文补充 =====
     # 招商局详情页是 SPA（旧路由缺参数导致官网详情页空白），列表接口不含正文。
     # 对已收录的 ciesco 条目调用官网详情接口（nonTender 系列，WAF 签名）抓正文存 item["detail"]，
@@ -2736,7 +2958,8 @@ def main():
             # 沿用历史条目已抓到的 detail/_ciesco_meta，避免每日增量覆盖丢失详情。
             old = merged.get(merge_key(it))
             if old and isinstance(old, dict):
-                for f in ("detail", "_ciesco_meta"):
+                for f in ("detail", "_ciesco_meta", "bid_method", "qual_ok",
+                          "qual_text", "_qual_scanned"):
                     if f in old and not it.get(f):
                         it[f] = old[f]
             merged[merge_key(it)] = it
@@ -2755,7 +2978,8 @@ def main():
             # detail/_ciesco_meta，避免每日增量/补跑覆盖丢失详情。
             old = merged.get(merge_key(it))
             if old and isinstance(old, dict):
-                for f in ("detail", "_ciesco_meta"):
+                for f in ("detail", "_ciesco_meta", "bid_method", "qual_ok",
+                          "qual_text", "_qual_scanned"):
                     if f in old and not it.get(f):
                         it[f] = old[f]
             merged[merge_key(it)] = it
@@ -2815,6 +3039,22 @@ def main():
             cands.append(it)
             dedup_merged.append(it)
     filtered = dedup_merged
+
+    # ===== 招标要求标记（竞价 / 最低价 / 综合评分）=====
+    # 标题信号对全库（含历史累积）都适用，纯规则 0 AI 成本，因此对每条都重算一遍；
+    # 已由详情正文识别出的结果优先保留（正文比标题更准）。
+    for it in filtered:
+        if not it.get("bid_method"):
+            bm = _extract_bid_method(it.get("title", ""), "")
+            if bm:
+                it["bid_method"] = bm
+    _bm_stat = {}
+    for it in filtered:
+        bm = it.get("bid_method") or ""
+        if bm:
+            _bm_stat[bm] = _bm_stat.get(bm, 0) + 1
+    if _bm_stat:
+        _log(f"[规则] 招标要求标记：{_bm_stat}")
 
     # ===== 已见公告库（去重）：历史抓取过的 (title,date) 不再算新增 =====
     seen_path = os.path.join(data_dir, "seen.json")
