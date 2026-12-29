@@ -42,7 +42,7 @@
     return s;
   }
 
-  var state = { prov: "all", stage: "all", src: "all", kind: "all", q: "", kws: [], page: 1 };
+  var state = { prov: "all", stage: "all", src: "all", kind: "all", bid: "all", qual: "all", q: "", kws: [], page: 1 };
   var kwTab = KEYWORD_GROUPS.length ? KEYWORD_GROUPS[0].group : "";
 
   function stageClass(stage) {
@@ -401,6 +401,8 @@
       if (state.src !== "all" && it.source !== state.src) return false;
       if (state.stage !== "all" && stageGroup(it.stage) !== state.stage) return false;
       if (state.kind !== "all" && kindOf(it) !== state.kind) return false;
+      if (state.bid !== "all" && (it.bid_method || "") !== state.bid) return false;
+      if (state.qual !== "all" && (it.qual_ok || "") !== state.qual) return false;
       if (!kwMatches(it)) return false;
       if (q && it.title.toLowerCase().indexOf(q) === -1) return false;
       return true;
@@ -514,6 +516,7 @@
     var content = d.content || "";
     var extra = [];
     if (d.requirement) extra.push('<h4>资格要求</h4><div class="dsec">' + esc(d.requirement) + '</div>');
+    if (it.qual_text && !d.requirement) extra.push('<h4>资格要求（正文提取）</h4><div class="dsec">' + esc(it.qual_text) + '</div>');
     if (d.cand_text) extra.push('<h4>候选供应商</h4><div class="dsec">' + esc(d.cand_text) + '</div>');
     var full = '<div class="dfull">' + (content ? '<div class="dsec">' + esc(content) + '</div>' : "") + extra.join("") + '</div>';
     if (!content && !extra.length) return "";
@@ -529,7 +532,7 @@
       btn + '</div>';
   }
   function detailHTML(it) {
-    if (!it.detail) return "";
+    if (!it.detail && !it.qual_text) return "";
     var meta = detailMeta(it);
     var body = detailBody(it);
     if (!meta && !body) return "";
@@ -557,6 +560,10 @@
       tags.push('<span class="tag prov">' + esc(it.province || "其他") + '</span>');
       tags.push('<span class="tag ' + stageClass(it.stage) + '">' + esc(stageGroup(it.stage)) + '</span>');
       if (it.is_new) tags.push('<span class="tag new">新</span>');
+      if (it.bid_method) tags.push('<span class="tag bid">' + esc(it.bid_method) + '</span>');
+      if (it.qual_ok === "ok") tags.push('<span class="tag qok">雅乐可投</span>');
+      else if (it.qual_ok === "risk") tags.push('<span class="tag qrisk">资质需核对</span>');
+      else if (it.qual_ok === "no") tags.push('<span class="tag qno">门槛不符</span>');
       (it.matched_keywords || []).slice(0, 4).forEach(function (k) {
         tags.push('<span class="tag kw">' + esc(k) + '</span>');
       });
@@ -591,7 +598,8 @@
     if (!chip) return;
     var groupEl = chip.closest(".group");
     var group = groupEl ? groupEl.getAttribute("aria-label") : "";
-    var key = group === "省份筛选" ? "prov" : (group === "来源筛选" ? "src" : (group === "单位类型筛选" ? "kind" : "stage"));
+    var GROUP_KEY = { "省份筛选": "prov", "来源筛选": "src", "单位类型筛选": "kind", "阶段筛选": "stage", "招标要求筛选": "bid", "资质匹配筛选": "qual" };
+    var key = GROUP_KEY[group] || "stage";
     document.querySelectorAll(".filters .chip").forEach(function (c) {
       if (c.closest(".group") === groupEl) c.classList.remove("active");
     });
