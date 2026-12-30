@@ -1255,6 +1255,7 @@ _RE_SCORE = re.compile(r"综合(?:评分|评估|打分)(?:法)?")
 
 # 雅乐达不到的资质门槛 → 不可投
 _QUAL_NO_PATTERNS = [
+    # 智能化/机电类高等级
     r"电子与智能化工程专业承包\s*[一壹]\s*级",
     r"电子与智能化工程专业承包\s*甲级",
     r"电子与智能化工程专业承包\s*特级",
@@ -1271,6 +1272,28 @@ _QUAL_NO_PATTERNS = [
     r"信息系统集成及服务\s*[一壹]\s*级",
     r"音视频集成工程企业(?:能力|资质)\s*[一壹]\s*级",
     r"(?:舞台|演艺)设备(?:工程)?(?:设计|安装).{0,6}[一壹]\s*级",
+    # 其他行业的专项资质（雅乐不持有，出现即门槛不符）
+    r"医疗器械(?:经营|生产)(?:许可|备案)|医疗器械注册证",
+    r"药品(?:经营|生产)许可",
+    r"食品(?:经营|生产)许可",
+    r"物业服务企业(?:资质|备案)|物业管理(?:企业)?资质",
+    r"印刷经营许可",
+    r"特种设备(?:安装|改造|维修|制造|生产)许可",
+    r"电梯(?:安装|改造|维修|制造)许可",
+    r"危险化学品(?:经营|生产)许可",
+    r"保安服务许可",
+    r"劳务派遣经营许可",
+    r"道路运输经营许可",
+    r"检验检测机构资质认定|\bCMA\b|\bCNAS\b",
+    r"水利(?:水电)?工程施工总承包|公路工程施工总承包|铁路工程施工总承包|港口与航道",
+    r"环保工程专业承包|环境污染治理",
+    r"建筑幕墙|地基基础工程|钢结构工程专业承包|古建筑工程",
+    r"输变电工程专业承包",
+    r"工程设计(?:综合|行业|专业)资质|城乡规划编制|测绘资质",
+    r"地质灾害|造林绿化|园林绿化(?:施工)?资质",
+    r"锅炉(?:安装|制造)|压力管道(?:安装|设计)",
+    r"消防设施维护保养检测",
+    r"会计师事务所执业|律师事务所执业|拍卖经营许可|烟草专卖|粮食收购",
 ]
 _RE_QUAL_NO = re.compile("|".join(_QUAL_NO_PATTERNS))
 
@@ -1317,7 +1340,11 @@ def _extract_bid_method(title: str, text: str) -> str:
 
 
 def _extract_qual(title: str, text: str):
-    """返回 (qual_text, qual_ok)。qual_ok: ok 可投 / risk 需核对 / no 不可投 / "" 无信息。"""
+    """返回 (qual_text, qual_ok)。qual_ok: ok 可投 / risk 需核对 / no 不可投 / "" 无信息。
+
+    判定依据优先用「资格要求」段落（公告里专门列门槛的地方，最准）；
+    没有该段落时只在全文里定位资质相关上下文，命中不了明确要求就返回空（无信息），
+    避免把"未提及资质"误判成"雅乐可投"。"""
     blob = text or ""
     section = ""
     m = _RE_QUAL_SECTION.search(blob)
@@ -1326,22 +1353,26 @@ def _extract_qual(title: str, text: str):
         end = _RE_SECTION_END.search(section)
         if end:
             section = section[:end.start()]
-    # 判定范围：优先只看资格要求段落（更准），无该段落时退回全文
-    scope = section.strip() or blob
-    qual_text = re.sub(r"\s+", " ", section).strip()[:400] if section.strip() else ""
-    if not scope:
-        return qual_text, ""
-    # 只取"资格/资质/要求"相关句，降低无关上下文误判（如正文里的项目概况提到"建筑工程"）
-    if not section.strip():
-        m2 = re.search(r"([\s\S]{0,80}(?:资格|资质|具备)[\s\S]{0,600})", blob)
+    section = section.strip()
+    qual_text = re.sub(r"\s+", " ", section)[:400] if section else ""
+
+    if section:
+        scope = section
+    else:
+        # 无资格要求段落：只在全文里截取资质相关上下文，作为弱证据
+        m2 = re.search(r"([\s\S]{0,120}(?:资格要求|资质要求|须具备|应具备)[\s\S]{0,700})", blob)
         if not m2:
             return qual_text, ""
         scope = m2.group(1)
+
     if _RE_QUAL_NO.search(scope):
         return qual_text, "no"
     if _RE_QUAL_RISK.search(scope):
         return qual_text, "risk"
-    return qual_text, "ok"
+    # 明确写了「特定资格要求：无」或只要求政府采购法 22 条通用条件 → 门槛低，可投
+    if section:
+        return qual_text, "ok"
+    return qual_text, ""
 
 
 def _ccgp_fetch_detail_text(url: str, limit: int = 8000) -> str:
