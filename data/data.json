@@ -1,16 +1,18 @@
 {
- "generated_at": "2026-12-30 23:23",
+ "generated_at": "2026-12-31 02:11",
  "window_days": 1,
  "settings": {
   "date_range_days": 1,
   "stages": [],
   "auto_detect": true
  },
- "total": 26740,
- "new_count": 1930,
+ "total": 26894,
+ "new_count": 1869,
  "ai_stats": {
-  "ai_calls": 0,
-  "detected": [],
+  "ai_calls": 2,
+  "detected": [
+   "北京市公共资源交易服务平台"
+  ],
   "reused": [],
   "dynamic": [
    "香港城市大学东莞"
@@ -24,6 +26,588 @@
   ]
  },
  "items": [
+  {
+   "title": "滁州市第四自来水厂深度处理工程可行性研究报告编制服务中标候选人公示",
+   "url": "https://cg.sz-water.com.cn:443/hyzbhxrgs/97799.jhtml",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "source": "szwater_zb",
+   "source_name": "深圳环水集团·招标采购",
+   "source_kind": "国企",
+   "_nofilter": true,
+   "_src_province": "广东",
+   "province": "安徽",
+   "is_new": true
+  },
+  {
+   "title": "龙岗区优质饮用水入户工程（查漏补缺）-深水龙岗水务集团供水片区项目（竣工测...",
+   "url": "https://cg.sz-water.com.cn:443/hyzbgg/97798.jhtml",
+   "date": "2026-12-31",
+   "stage": "其他",
+   "source": "szwater_zb",
+   "source_name": "深圳环水集团·招标采购",
+   "source_kind": "国企",
+   "_nofilter": true,
+   "_src_province": "广东",
+   "province": "广东",
+   "is_new": true
+  },
+  {
+   "title": "龙华派出所信息化建设项目第三方检测服务的采购结果公告",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858058",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "area": "龙华区",
+   "channel": "政府采购",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "信息化建设"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市深汕特别合作区智慧城市建设管理服务中心2026年度内部审计服务项目的采购结果公告",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858022",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "area": "深汕特别合作区",
+   "channel": "政府采购",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "智慧城市"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【初始合同】龙岗区人工智能赋能教育高质量发展中小学墨水屏学教终端（试点）采购项目（A包）合同公示",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858306",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "area": "龙岗区",
+   "channel": "政府采购",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "人工智能"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【初始合同】龙岗区人工智能赋能教育高质量发展中小学墨水屏学教终端（试点）采购项目（B包）合同公示",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858308",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "area": "龙岗区",
+   "channel": "政府采购",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "人工智能"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【初始合同】深圳大学城图书馆2027年incoPat全球专利数据库采购项目合同公示",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858311",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "area": "市本级",
+   "channel": "政府采购",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "图书馆"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "招商银行总部大厦项目2栋一单元10层评标中心智能化工程",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20857867",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "area": "南山区",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "智能化工程"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "招商银行总部大厦项目2栋一单元10层评标中心智能化工程截标信息",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20857866",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "area": "南山区",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "智能化工程"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "招商银行总部大厦项目2栋一单元10层评标中心智能化工程最高投标限价",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20857801",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "area": "南山区",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "智能化工程"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市城市轨道交通17号线一期工程车辆设备及维保服务采购项目截标时间变更",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858335",
+   "date": "2026-12-31",
+   "stage": "更正",
+   "area": "市本级",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市城市轨道交通17号线一期工程车辆设备及维保服务采购项目招标文件附件变更",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858334",
+   "date": "2026-12-31",
+   "stage": "更正",
+   "area": "市本级",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市城市轨道交通19号线一期工程、25号线一期工程及29号线一期工程车辆设备及维保服务采购项目截标时间变更",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858333",
+   "date": "2026-12-31",
+   "stage": "更正",
+   "area": "市本级",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市城市轨道交通19号线一期工程、25号线一期工程及29号线一期工程车辆设备及维保服务采购项目招标文件附件变更",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20858332",
+   "date": "2026-12-31",
+   "stage": "更正",
+   "area": "市本级",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市第四十五高级中学项目地铁振动影响评估及减隔振方案编制服务（小型工程）",
+   "url": "https://www.szggzy.com/jygg/details.html?contentId=20857784",
+   "date": "2026-12-31",
+   "stage": "其他",
+   "area": "市本级",
+   "channel": "建设工程",
+   "source": "szggzy",
+   "source_name": "深圳公共资源交易中心",
+   "source_kind": "政府",
+   "province": "广东",
+   "matched_keywords": [
+    "地铁"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "北京招商局广场2027年AB座电梯维保服务成交候选人公示",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=5&xinXiLaiYuan=5&banBenHao=3&guid=efd72a69-fb00-4e0c-9c80-e47b6b3101bf&dataLeiXing=4&xmBH=&bdBH=G1100000175303758001001&noticeType=2",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "province": "北京",
+   "zbr_name": "北京招商局物业管理有限公司",
+   "gg_guid": "efd72a69-fb00-4e0c-9c80-e47b6b3101bf",
+   "end_date": "",
+   "project_no": "G1100000175303758001001",
+   "zb_method": "5",
+   "ciesco_type": "menhuhxrgslist",
+   "ciesco_gt": "2",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "北京招商局广场2027年AB座电梯维保服务成交候选人公示",
+    "project_no": "G1100000175303758001",
+    "method": "",
+    "buyer": "北京招商局物业管理有限公司",
+    "deadline": "2026-12-31 10:30:00",
+    "start_time": "2026-12-31 10:00:00",
+    "contact": "",
+    "phone": "",
+    "email": "",
+    "content": "",
+    "requirement": "",
+    "candidate": ""
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "北京招商局广场数据中心2027年高压和低压配电设备维保服务成交候选人公示",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=5&xinXiLaiYuan=5&banBenHao=3&guid=010984c5-a7ef-4199-94bf-441a3d625882&dataLeiXing=4&xmBH=&bdBH=G1100000175303756001001&noticeType=2",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "province": "北京",
+   "zbr_name": "北京招商局物业管理有限公司",
+   "gg_guid": "010984c5-a7ef-4199-94bf-441a3d625882",
+   "end_date": "",
+   "project_no": "G1100000175303756001001",
+   "zb_method": "5",
+   "ciesco_type": "menhuhxrgslist",
+   "ciesco_gt": "2",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "数据中心",
+    "维保"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "北京招商局广场数据中心2027年高压和低压配电设备维保服务成交候选人公示",
+    "project_no": "G1100000175303756001",
+    "method": "",
+    "buyer": "北京招商局物业管理有限公司",
+    "deadline": "2026-12-31 10:30:00",
+    "start_time": "2026-12-31 10:00:00",
+    "contact": "",
+    "phone": "",
+    "email": "",
+    "content": "",
+    "requirement": "",
+    "candidate": ""
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "招商交科科技馆展陈改造项目成交候选人公示",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=1&xinXiLaiYuan=1&banBenHao=3&guid=68130d1d-2cc5-4cd1-8190-9f7e3662d8ae&dataLeiXing=4&xmBH=&bdBH=G1100000175303459001001&noticeType=2",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "province": "",
+   "zbr_name": "招商局交通科技（重庆）有限公司",
+   "gg_guid": "68130d1d-2cc5-4cd1-8190-9f7e3662d8ae",
+   "end_date": "",
+   "project_no": "G1100000175303459001001",
+   "zb_method": "1",
+   "ciesco_type": "menhuhxrgslist",
+   "ciesco_gt": "2",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "科技馆"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "招商交科科技馆展陈改造项目成交候选人公示",
+    "project_no": "G1100000175303459001",
+    "method": "",
+    "buyer": "招商局交通科技（重庆）有限公司",
+    "deadline": "2027-01-03 10:00:00",
+    "start_time": "2026-12-31 10:00:00",
+    "contact": "",
+    "phone": "",
+    "email": "",
+    "content": "",
+    "requirement": "",
+    "candidate": ""
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "招商局金融科技有限公司2026年大数据实时计算软件采购项目成交候选人公示",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=1&xinXiLaiYuan=1&banBenHao=3&guid=bd432cc6-00b3-42da-a520-e11417f72dc9&dataLeiXing=4&xmBH=&bdBH=G1100000175302161001001&noticeType=2",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "province": "",
+   "zbr_name": "招商局金融科技有限公司",
+   "gg_guid": "bd432cc6-00b3-42da-a520-e11417f72dc9",
+   "end_date": "",
+   "project_no": "G1100000175302161001001",
+   "zb_method": "1",
+   "ciesco_type": "menhuhxrgslist",
+   "ciesco_gt": "2",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "大数据"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "招商局金融科技有限公司2026年大数据实时计算软件采购项目成交候选人公示",
+    "project_no": "G1100000175302161001",
+    "method": "",
+    "buyer": "招商局金融科技有限公司",
+    "deadline": "2027-01-01 09:30:00",
+    "start_time": "2026-12-31 09:30:00",
+    "contact": "",
+    "phone": "",
+    "email": "",
+    "content": "",
+    "requirement": "",
+    "candidate": ""
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "浙江友联起重设备维保服务年度合同(58台桥门式起重设备年度维保服务)结果公告",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=6&xinXiLaiYuan=1&banBenHao=3&guid=121f4955-9c8c-4493-9c63-5d97d177958b&dataLeiXing=5&xmBH=&bdBH=G1100000175304137001001&noticeType=3",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "province": "浙江",
+   "zbr_name": "浙江友联修造船有限公司",
+   "gg_guid": "121f4955-9c8c-4493-9c63-5d97d177958b",
+   "end_date": "",
+   "project_no": "G1100000175304137001001",
+   "zb_method": "6",
+   "ciesco_type": "menhujggglist",
+   "ciesco_gt": "3",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "浙江友联起重设备维保服务年度合同(58台桥门式起重设备年度维保服务)结果公告",
+    "project_no": "G1100000175304137001",
+    "method": "谈判采购",
+    "buyer": "浙江友联修造船有限公司",
+    "deadline": "",
+    "start_time": "",
+    "contact": "王昶欢",
+    "phone": "17692780221",
+    "email": "",
+    "content": "",
+    "requirement": "",
+    "winner": ""
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "辽宁港口股份有限公司(油品)排污点视频监控设备安装联网项目-邀请函",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=5&xinXiLaiYuan=3&banBenHao=2&guid=e6ebf3ee-dc28-4fa0-bf5f-0ef13356621a&dataLeiXing=&xmBH=G1100000175304840001&bdBH=&noticeType=1",
+   "date": "2026-12-31",
+   "stage": "其他",
+   "province": "辽宁",
+   "zbr_name": "辽宁港口股份有限公司",
+   "gg_guid": "e6ebf3ee-dc28-4fa0-bf5f-0ef13356621a",
+   "end_date": "2027-01-06",
+   "project_no": "G1100000175304840001",
+   "zb_method": "5",
+   "ciesco_type": "menhugglist",
+   "ciesco_gt": "1",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "视频监控",
+    "视频"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "辽宁港口股份有限公司(油品)排污点视频监控设备安装联网项目-邀请函",
+    "project_no": "G1100000175304840001",
+    "method": "直接采购",
+    "buyer": "辽宁港口股份有限公司",
+    "deadline": "2027-01-06 10:00:00",
+    "start_time": "2026-12-31 10:00:00",
+    "contact": "颜飞",
+    "phone": "0411-82623805",
+    "email": "yanfei@cmhk.com",
+    "content": "分别在原油油气回收装置检测口、原油油气回收装置监测站房、成品油油气回收装置检测口、成品油油气回收装置监测站房、污水场监测站房、污水场污水采样点、污水场污、排放口各安装1台防爆摄像机，在成品油门岗安装1台摄像机，共安装8台摄像机。在机房安装1台硬盘录像机，通过专线与监管平台进行对接等。",
+    "requirement": "（1）诚信要求： ①未被市场监督管理部门在“国家企业信用信息公示系统”网站（www.gsxt.gov.cn）中公布为严重违法失信名单； ②未被最高人民法院在“信用中国”网站（www.creditchina.gov.cn）或各级信用信息共享平台中公布为严重失信主体名单（即纳入失信被执行人名单）;"
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "2027年大连集装箱码头有限公司消防物联网及设施维保服务-询比采购公告",
+   "url": "https://dzzb.ciesco.com.cn/zsj-portal/trade-infomation/detail/purchase-notice?zbFangShi=1&xinXiLaiYuan=3&banBenHao=2&guid=33d7d83b-3b36-48ae-b2d2-0dac54f1a10b&dataLeiXing=&xmBH=G1100000175304672001&bdBH=&noticeType=1",
+   "date": "2026-12-31",
+   "stage": "招标",
+   "province": "辽宁",
+   "zbr_name": "辽宁港口股份有限公司",
+   "gg_guid": "33d7d83b-3b36-48ae-b2d2-0dac54f1a10b",
+   "end_date": "2027-01-06",
+   "project_no": "G1100000175304672001",
+   "zb_method": "1",
+   "ciesco_type": "menhugglist",
+   "ciesco_gt": "1",
+   "source": "ciesco",
+   "source_name": "招商局集团电子招标采购交易平台",
+   "source_kind": "央企",
+   "matched_keywords": [
+    "物联网",
+    "维保"
+   ],
+   "match_scope": "title",
+   "detail": {
+    "project_name": "2027年大连集装箱码头有限公司消防物联网及设施维保服务-询比采购公告",
+    "project_no": "G1100000175304672001",
+    "method": "询比采购",
+    "buyer": "辽宁港口股份有限公司",
+    "deadline": "2027-01-06 09:00:00",
+    "start_time": "2026-12-31 09:00:00",
+    "contact": "张女士",
+    "phone": "041182623719",
+    "email": "zhanglanxiao@cmhk.com",
+    "content": "消防物联网远程监控传输系统和消防设施维保服务,详见技术规格书",
+    "requirement": "（1）诚信要求： ①未被市场监督管理部门在“国家企业信用信息公示系统”网站（www.gsxt.gov.cn）中公布为严重违法失信名单； ②未被最高人民法院在“信用中国”网站（www.creditchina.gov.cn）或各级信用信息共享平台中公布为严重失信主体名单（即纳入失信被执行人名单）; （2）关联关系禁止报价要求：供应商之间存在以下情形的，禁止参与同一标段或者未划分标段的同一采购项目： ①不同供应商的单位负责人或法定代表人为同一人的； ②不同供应商之间存在控股、管理关系的； ③不同供应商的股东中存在相同自然人的（除非供应商提供充足证据证明该情形不会影响到采购公正性）"
+   },
+   "_detail_ok": true,
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000P001035457]朝阳区东坝边缘集团剩余可开发区域土地储备项目北区北小河以东东坝大街以南二期土地一级开发项目（规划三岔河村北三街（东苇三路-首都机场第二高速辅路）、规划三岔河村东二路（规划三岔河村北街-规划三岔河村北五街））道路及市政管线工程",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxgcjszbjh/20261231/5866398.html",
+   "date": "2026-12-31",
+   "stage": "规划",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "机场"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000A001043636006]BOEPark厂区配套用房项目（BOEPark厂区配套用房等4项）弱电智能化工程施工资格预审公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxggjtbyqs/20261231/5866394.html",
+   "date": "2026-12-31",
+   "stage": "其他",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "智能化工程"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "北京市公共资源交易大数据分析服务项目成交结果公告",
+   "url": "https://ggzyfw.beijing.gov.cn/zxjjqt/20261231/5866401.html",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "大数据"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000A001043323005]北京集成电路标准厂房建设项目幕墙工程施工资格预审公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxggjtbyqs/20261231/5866390.html",
+   "date": "2026-12-31",
+   "stage": "其他",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "灯光"
+   ],
+   "match_scope": "content",
+   "is_new": true
+  },
+  {
+   "title": "【通州区】[S110000A001045532001]轨道交通M101线一期工程消防检测、消防查验技术服务项目中标候选人公示",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxzbhxrgs/20261231/5866430.html",
+   "date": "2026-12-31",
+   "stage": "中标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "机场"
+   ],
+   "match_scope": "content",
+   "is_new": true
+  },
   {
    "title": "北京深能商务酒店管理有限公司2026-2027年度食材框架采购寻源",
    "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261200008&contentId=20854597&code=hxrgs",
@@ -65,6 +649,1795 @@
    "province": "",
    "matched_keywords": [
     "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "泉州市公共文化中心2027年电梯维保服务项目(三次)公开招标公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTGKZB20261029012045-0001-3&contentId=20857443&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "福建",
+   "matched_keywords": [
+    "维保",
+    "文化中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "麻涌文化中心四害消杀项目结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064488-01&contentId=20857299&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "文化中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "麻涌文化中心空调水处理维保项目结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064487-01&contentId=20857300&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保",
+    "文化中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "麻涌文化中心消防维保结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064491-01&contentId=20857298&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保",
+    "文化中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "研究所统一研究服务平台2026-2028年运维服务采购项目邀请函",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=DYLYCG2612081565–001&contentId=20857276&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "沙河股份2027年度算力资源租赁成交结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTDYLY20261211012844-0001&contentId=20857175&code=jggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "算力"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "置地A类项目2027年门禁系统改造工程服务询价招标/采购异常",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTXJCG20261208012769-0001&contentId=20857167&code=qtgs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "门禁"
+   ],
+   "match_scope": "title",
+   "bid_method": "最低价",
+   "is_new": true
+  },
+  {
+   "title": "2027年国资云与政务云之间以太网专线互联互通项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064956-01&contentId=20857166&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "政务云"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027-2028年前海桂湾酒店客房布草干洗服务采购项目候选中标人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0063100-01&contentId=20857153&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "国任保险2026-2027年日志平台维保服务采购",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064954-01&contentId=20857160&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027-2028年前海桂湾酒店客房布草干洗服务采购项目定标结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0063100-01&contentId=20857152&code=dbjggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "郑州市五龙口污水处理厂对标绿色低碳标杆厂改造工程一期3#生物池工艺AOA改造项目(AOA运维服务)采购公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=FW9226255-001&contentId=20857137&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "河南",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "科创总部项目（地块三）施工总承包工程智能化工程公开招标采购公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261230GC0011&contentId=20857134&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "智能化工程"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市盐田区深能环保有限公司2027年信息化运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202844&contentId=20857128&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "特发东部坪山分公司2027年坪山园区项目弱电维保服务候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0063468-01&contentId=20857046&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市A808-0035宗地项目占道施工视频监控服务采购成交候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261225HW0002&contentId=20857067&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "视频监控",
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "国产算力集群监测设备及配套服务候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0061220-01&contentId=20857036&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "算力"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深能苏尼特左旗宝德尔风电场2027年消防维保及消防设施年检项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201034&contentId=20857043&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "车载气瓶充装信息追溯智能监督管理系统采购",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR260901844&contentId=20857054&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "管理系统"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "公务车辆定点维保及配件服务项目-采购失败公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0061847-01&contentId=20857050&code=qtgs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "政务指挥大厅人力及软硬件运维服务采购项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0062125-01&contentId=20857051&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深城交项目数据运维服务采购中标结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0061871-01&contentId=20857047&code=jggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市A808-0035宗地项目住建施工视频监控服务采购成交候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261225FW0003&contentId=20857068&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "视频监控",
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳机场 2026年航站区应急零星维修工程结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SZJC-JZ-GF-2026-04687-001&contentId=20856946&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "机场"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【CG-JS-ZB-2026-112】深圳市特区建工科工集团建设有限公司龙川新城全民健身体育基础设施建设项目+龙川新城邻里中心项目+龙川新城三加一综合体(科技馆、文化馆、工人文化宫、集中商业)项目混凝土（备选）采购（第三次）公开招标采购公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261230HW0018&contentId=20856886&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "科技馆"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳希诺检测有限公司2027年信息化运维服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202708&contentId=20856883&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "财务系统运维支持服务框架协议采购",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR260601554&contentId=20856812&code=jggs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "招标管理系统运维支持服务框架协议",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201327&contentId=20856821&code=jggs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "管理系统",
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市盐田区深能环保有限公司2026年信息化运维服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202838&contentId=20856742&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "SIS系统运维支持服务框架协议",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201226&contentId=20856819&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳机场动力分公司工控系统维保服务项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0060589-01&contentId=20856705&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "维保",
+    "机场"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "系统集成事业部关于XTJC-302239污泥干化机除尘过滤袋采购项目按公开询价方式采购的请示中标候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=HW8626324-001&contentId=20856904&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "系统集成"
+   ],
+   "match_scope": "title",
+   "bid_method": "最低价",
+   "is_new": true
+  },
+  {
+   "title": "天健悦湾府2027年电梯维保服务成交候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261224FW0016&contentId=20856700&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【CG-JS-ZB-2026-112】深圳市特区建工科工集团建设有限公司龙川新城全民健身体育基础设施建设项目+龙川新城邻里中心项目+龙川新城三加一综合体(科技馆、文化馆、工人文化宫、集中商业)项目混凝土（备选）采购（第二次）流标报告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261221HW0001&contentId=20856687&code=qtgs",
+   "date": "2026-12-30",
+   "stage": "更正",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "科技馆"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "天骄北庐智慧人行管理系统改造工程公开询价采购公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261230FW0005&contentId=20856631&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "管理系统"
+   ],
+   "match_scope": "title",
+   "bid_method": "最低价",
+   "is_new": true
+  },
+  {
+   "title": "深农投人力资源数字化系统项目定标结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0033392-01&contentId=20856602&code=dbjggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "数字化"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年政府产权公交场站消防设施维保服务项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064366-01&contentId=20856553&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "（兴安）天健城市服务2027年度广深惠地区消防维保服务采购框架协议续签公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20856538&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "内蒙古",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "（安盾）天健城市服务2027年度广深惠地区消防维保服务采购框架协议续签公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20856530&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "软件大厦2027年度电梯维保服务候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0064403-01&contentId=20856536&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "鱼台深能环保有限公司2026年度能源集团信息化运维服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202765&contentId=20856448&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "潮州深能燃气有限公司2027年信息化运维服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202427&contentId=20857769&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2026-2027年深圳交易集团华为视频云会议SaaS版授权服务项目结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0064327-01&contentId=20856421&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "会议"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "软件大厦消防设施设备维保候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0064409-01&contentId=20856529&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "贵安园区净水站年度维保服务结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064164-01&contentId=20856435&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "KSY2628项目AI视频巡检系统结果公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=FW14326185-001&contentId=20856586&code=jggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深能巴州燃气股份有限公司2027年信息化运维服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201885&contentId=20856386&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "安纳班纳深圳酒店2027年度食材采购及配送(二次)",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0061941-01-C1&contentId=20856292&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "KGC2636-M视频分析算法识别采购采购公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=GC14326160-001&contentId=20856158&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳机场所属企业及二级单位员工行政工服采购项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0064677-01&contentId=20856140&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "机场"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市前海大数据资源管理中心有限公司2027年度数据基础设施运维服务项目招标公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0064743-01&contentId=20856134&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "大数据",
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深航酒店管理公司2026年100公斤级水洗机项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QT0059863-01&contentId=20856106&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳巴士集团官方微信视频号与抖音号代运营服务项目(二次)候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0062188-01-C1&contentId=20856109&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深环绿盾2027年度污水、废气在线运维服务采购候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0063331-01&contentId=20856528&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市龙华深能环保有限公司2027年度信息化运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202788&contentId=20856026&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "力合（佛山）科技园建筑消防设施维保服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20856020&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "视频代运营项目流标公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SZJC-SQ-JT-2026-04125-001&contentId=20856027&code=qtgs",
+   "date": "2026-12-30",
+   "stage": "更正",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "集团AI智能体开发项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0064856-01&contentId=20856005&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "智能体"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳河河道水面保洁项目2026年12月运维材料采购直接采购邀请函",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261230HW0010&contentId=20855986&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "奇台电站与上级220kV条湖光伏升压汇集站签订2027年度委托运维项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201965&contentId=20855949&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "南京片区中山东路项目2026年空调专项维保服务（二次）中标候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTXJCG20261120012433-0001&contentId=20855867&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年博兴、博隆、博丰大厦消防设施 维保服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20855863&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年博盈大厦消防设施维保服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20855864&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳港集团网站集约化平台2026年-2027年度运维服务结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=JT-2026-ZN-FGCFW-040-A&contentId=20856241&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "泰美珠宝园2027年度消防维保服务候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0063952-01&contentId=20855905&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【深圳憬居】酒店2027-2028年度清洁剂及杂件采购中标候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTXJCG20261204012711-0001&contentId=20855789&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深汕合作区分公司《水务大管家运维管养项目有害生物防治技术服务项目》消杀药品采购项目（1月）直接采购邀请函",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=TQJG20261230HW0002&contentId=20855772&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "采购税务管理系统（一期）基础运维服务及税企直连订阅服务直接委托邀请函",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTZJWT20261230013156-0001&contentId=20855742&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "管理系统",
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深能环保（寻乌）有限公司2027年度信息化运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202771&contentId=20855739&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深能环保（寻乌）有限公司2026年信息化运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202756&contentId=20855736&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "力合科创(仲恺)创新基地2027年消防维保服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0064847-01&contentId=20855723&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市安居建业投资运营有限公司信创电脑采购",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0064841-01&contentId=20855717&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "信创"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳机场B4、B3货站等区域充电桩改造项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SZJC-SQ-JT-2026-05405-001&contentId=20855695&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "机场"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027委属消防维保候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0062650-01&contentId=20855687&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "麻涌文化中心电梯维保候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064493-01&contentId=20855688&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保",
+    "文化中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市龙华深能环保有限公司2026年信息化运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202770&contentId=20855701&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "皇御苑9台电梯维保服务候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0063272-01&contentId=20855681&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "研修院结对班单次酒店服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0064854-01&contentId=20855670&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "潮州市消防救援指挥中心易地新建项目园林景观咨询服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064821-01&contentId=20855650&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "指挥中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "国任保险数据中心硬件管理平台(DCOS) 原厂维保服务的采购项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064849-01&contentId=20855646&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "数据中心",
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "基于厂级生产管理系统优化改造服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201314&contentId=20855549&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "管理系统"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年和林格尔数据中心西区冷水机组水源热泵系统维保项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZD0064833-01&contentId=20855484&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "数据中心",
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027年华为云廊坊数据中心消防系统维护保养项目（一）候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0063602-01&contentId=20855445&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "河北",
+   "matched_keywords": [
+    "数据中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳会展中心新增计量设备设施及电能数据传输显示项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201663&contentId=20855692&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "显示"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "空调PLC成套设备、显示器采购候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064281-01&contentId=20855556&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "显示"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳大厦有限公司26-27年度消防维保服务采购项目候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0061936-01&contentId=20855447&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "国信证券新一代薪酬管理系统建设项目中标结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0052867-01&contentId=20855443&code=jggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "管理系统"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深能华盛（清远）燃气有限公司2027年信息化运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202065&contentId=20855442&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "南昌深圳农产品中心批发市场有限公司智慧海吉星系统技术运维服务(含数据存储)合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20855454&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "南昌深圳农产品中心批发市场有限公司云数据平台系统技术运维服务(含数据存储)合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20855453&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "数据平台",
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市深航货运有限公司2026年信息化系统运维及网络安全综合保障服务项目中标结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QT0058893-01&contentId=20855384&code=jggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "网络安全",
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳香蜜湖国际交流中心发展有限公司商务酒店分公司洲际酒店客房不锈钢布草货柜采购项目结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0062813-01&contentId=20855369&code=jggs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "南昌深圳农产品中心批发市场有限公司深农聚合交易系统技术运维服务合同",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20855382&code=htxqgs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "安纳班纳深圳酒店2027年度食材采购及配送-采购失败公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0061941-01&contentId=20855374&code=qtgs",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市国贸春天商业管理有限公司商管ERP购物中心商户管理系统维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0064816-01&contentId=20855351&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "管理系统",
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027~2029年燃气管道AI视频监控运维项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261202710&contentId=20855335&code=cggg",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "视频监控",
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "人工智能产业发展研究报告撰写服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZG0064813-01&contentId=20855332&code=cggg",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "人工智能"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深铁运营6号线及深铁城际车站业务外包（2027-2029年度）项目采购公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=FW-20260113-1713&contentId=20855309&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "车站"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "特发臻华荟都项目地铁联通道电梯工程",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0064801-01&contentId=20855150&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "地铁"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027 年金城大厦电梯维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0063632-01&contentId=20855126&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳美术馆（新馆）2026-2027年食堂全品类食材物资采购项目中标候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SYJTGKZB20261124012505-0001&contentId=20854938&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "美术馆"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "前海国际会议中心中央空调设备维修服务项目(二次)候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0062498-01-C1&contentId=20854944&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "会议"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027 年高嘉花园电梯维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0063630-01&contentId=20855122&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "“鹏城云脑”网络智能重大科技基础设施土建工程项目智能化工程合同变更公示02",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=&contentId=20854709&code=gcbggs",
+   "date": "2026-12-30",
+   "stage": "更正",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "智能化工程"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "前海博物馆周边配套工程竣工测绘",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064804-01&contentId=20854602&code=cggg",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "博物馆"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳机场一体化供电网络电力智能集控扩容项目流标公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SZJC-JZ-JT-2026-00948-001&contentId=20854553&code=qtgs",
+   "date": "2026-12-30",
+   "stage": "更正",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "机场"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "前海建设工程数字化监督管理平台定标结果公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0061431-01&contentId=20854540&code=dbjggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "数字化"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳市深水宝安水务有限公司福永水务运营中心2027-2028年水厂自控维保服务项目中标候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=FW66326013-001&contentId=20854526&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "鹤壁山城污水处理公司2027年度在线监测设备委托运维采购项目中标候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=FW11526095-001&contentId=20854522&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "河南",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深圳能源集团视频监视系统运维服务",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=PUR261201123&contentId=20854459&code=jggs",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "广东",
+   "matched_keywords": [
+    "视频"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "拖车服务中心3号楼四楼办公网络安全设备采购安装项目邀请函",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=SJ-2026-ZN-FGCHW-009-A&contentId=20854318&code=yqh",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "网络安全"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "地铁前海时代广场项目5-1号地块酒店厨房、洗衣房设备采购及安装工程",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26QG0064714-01&contentId=20854311&code=cggg",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027 年罗湖联华大厦电梯维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0063627-01&contentId=20854307&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027 年德敦广房大厦电梯维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0063626-01&contentId=20854304&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027 年南洋大厦电梯维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0063624-01&contentId=20854301&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "2027 年友谊熙龙大厦电梯维保服务项目",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZQ0063623-01&contentId=20854298&code=yqh",
+   "date": "2026-12-30",
+   "stage": "其他",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "深铁皇冠假日酒店3#电梯钢丝绳更换服务项目结果公告",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=FW-20261110-5151&contentId=20854435&code=jggs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "酒店"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "前海建设工程数字化监督管理平台监理服务候选人公示",
+   "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZX0064438-01&contentId=20854519&code=hxrgs",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "szygcgpt",
+   "source_name": "深圳阳光采购平台",
+   "source_kind": "国企",
+   "province": "",
+   "matched_keywords": [
+    "数字化"
    ],
    "match_scope": "title",
    "is_new": true
@@ -159,32 +2532,6 @@
    "_nofilter": true,
    "_src_province": "广东",
    "bid_method": "最低价",
-   "is_new": true
-  },
-  {
-   "title": "KSY2628项目AI视频巡检系统结果公告",
-   "url": "https://cg.sz-water.com.cn:443/hfcgjggg/97769.jhtml",
-   "date": "2026-12-30",
-   "stage": "中标",
-   "province": "广东",
-   "source": "szwater_zb",
-   "source_name": "深圳环水集团·招标采购",
-   "source_kind": "国企",
-   "_nofilter": true,
-   "_src_province": "广东",
-   "is_new": true
-  },
-  {
-   "title": "KGC2636-M视频分析算法识别采购采购公告",
-   "url": "https://cg.sz-water.com.cn:443/hfcggg/97759.jhtml",
-   "date": "2026-12-30",
-   "stage": "招标",
-   "province": "广东",
-   "source": "szwater_zb",
-   "source_name": "深圳环水集团·招标采购",
-   "source_kind": "国企",
-   "_nofilter": true,
-   "_src_province": "广东",
    "is_new": true
   },
   {
@@ -498,23 +2845,6 @@
    "province": "",
    "matched_keywords": [
     "等保"
-   ],
-   "match_scope": "title",
-   "is_new": true
-  },
-  {
-   "title": "【初始合同】龙岗区人工智能赋能教育高质量发展中小学墨水屏学教终端（试点）采购项目（B包）合同公示",
-   "url": "https://www.szggzy.com/jygg/details.html?contentId=20857332",
-   "date": "2026-12-30",
-   "stage": "招标",
-   "area": "龙岗区",
-   "channel": "政府采购",
-   "source": "szggzy",
-   "source_name": "深圳公共资源交易中心",
-   "source_kind": "政府",
-   "province": "",
-   "matched_keywords": [
-    "人工智能"
    ],
    "match_scope": "title",
    "is_new": true
@@ -1227,6 +3557,51 @@
     "智能照明"
    ],
    "match_scope": "content",
+   "is_new": false
+  },
+  {
+   "title": "河南省南水北调运行保障中心河南省南水北调受水区供水配套工程调度中心物业服务项目-中标公告",
+   "url": "https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20261230/04946cb4-b76b-42cb-9444-90f2c39958ed.html",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "hen_ggzy",
+   "source_name": "河南省公共资源交易中心",
+   "source_kind": "政府",
+   "province": "河南",
+   "matched_keywords": [
+    "调度中心"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "YZCG-DLG2026131-1禹州市第二人民医院DSA及64排CT维保服务项目二次-公开招标公告",
+   "url": "https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002001/20261230/1cd3e1e5-ebda-45b5-b34b-4762deadeedf.html",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "hen_ggzy",
+   "source_name": "河南省公共资源交易中心",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "河南省洛阳正骨医院（河南省骨科医院）洛阳院区购置数字化平板移动式C型臂X光机项目-中标公告",
+   "url": "https://hnsggzyjy.henan.gov.cn/jyxx/002002/002002003/20261230/44266b9c-11ce-499d-bd92-39ad68673ab1.html",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "hen_ggzy",
+   "source_name": "河南省公共资源交易中心",
+   "source_kind": "政府",
+   "province": "河南",
+   "matched_keywords": [
+    "数字化"
+   ],
+   "match_scope": "title",
    "is_new": true
   },
   {
@@ -1325,7 +3700,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年-2027年南方电网数字电网集团（广东）有限公司客户终端设备、综合布线维护及终端安全系统...",
@@ -1339,7 +3714,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南方电网互联网服务有限公司2027-2028年度赫兹乐购商品质量检测服务招标公告",
@@ -1353,7 +3728,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广东电网公司2026年单相费控电能表表箱（PC外壳）框架招标招标公告",
@@ -1367,7 +3742,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南网能源院电力脑电脑控等辅助服务项目招标公告",
@@ -1381,7 +3756,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年信通公司网络安全软硬件资源购置项目招标公告",
@@ -1395,7 +3770,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南网能源院2026-2028年基于大规模新能源基地的弱外送系统稳定机理与源网协调控制关键技术研究项...",
@@ -1409,7 +3784,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电力建设监理咨询有限责任公司2026年第五批服务类专项采购（公开招标采购）(标1包1二次招标)...",
@@ -1423,7 +3798,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳供电局有限公司2026年信息类硬件（液冷推理一体机）第二批次物资专项公开招标招标公告",
@@ -1437,7 +3812,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南网储能公司云南西畴电站施工期及试运行期环境监测、水土保持监测，广东电白电站建设征地移民安...",
@@ -1451,7 +3826,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026年社会责任实践报告及实践分册编制、设计、制作服务项目专项采购（公开...",
@@ -1465,7 +3840,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026-2027年计量中心第1批服务类框架采购（公开询比）中标公告",
@@ -1479,7 +3854,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026-2029年会计档案装订及零星辅助服务框架采购（公开询比采购）中标公告",
@@ -1493,7 +3868,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026年《党建带团建引领青年友好型国企建设路径探析》咨询服务类专项采购（...",
@@ -1507,7 +3882,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026年-2027年第20批货物类整合框架采购（公开招标）中标结果公告",
@@ -1521,7 +3896,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广西电网公司南宁供电局2026年第六批生产技术专业各类生产设备（含实训设备）返厂维修等6个公开...",
@@ -1535,7 +3910,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广西",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026-2027年系统运行部第2批服务类框架采购（公开谈判采购）中标公告",
@@ -1549,7 +3924,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电力试验研究院（集团）有限公司2026年第2批服务框架采购（公开询比）[CG0500062002418350]...",
@@ -1563,7 +3938,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广西电网公司2026年第六批省级物资集中询比采购项目中标公示",
@@ -1577,7 +3952,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广西",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云南电网有限责任公司2026年第2批电力物资整合专项采购（公开询比）成交结果公告",
@@ -1591,7 +3966,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广西博联信息通信技术有限责任公司业财一体财务共享系统账表一致性核对服务零星采购项目(二次采...",
@@ -1605,7 +3980,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广西",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年昭通巧家供电局综合服务中心桶装水配送服务零星采购零星采购公告",
@@ -1619,7 +3994,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "南网财务公司云南分公司2027年车位租赁服务零星采购项目零星采购公告",
@@ -1633,7 +4008,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "超高压输电公司广州局2026年电导率变送器零星采购项目零星采购公告",
@@ -1647,7 +4022,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "超高压输电公司广州局2026年钢芯耐热导线零星采购项目零星采购公告",
@@ -1661,7 +4036,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "西双版纳供电局2027年职工子女假期爱心托管服务零星采购公告",
@@ -1675,7 +4050,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "海口供电局1楼LED大屏采购项目零星采购公告",
@@ -1689,7 +4064,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "海南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027-2028年昭通永善供电局周转房租赁服务项目零星采购（第十套）零星采购澄清公告",
@@ -1703,7 +4078,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027-2028年昭通永善供电局周转房租赁服务项目零星采购（第十一套）零星采购澄清公告",
@@ -1717,7 +4092,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027-2028年昭通永善供电局周转房租赁服务项目零星采购（第四套）零星采购澄清公告",
@@ -1731,7 +4106,7 @@
    "_nofilter": true,
    "_src_province": "",
    "province": "云南",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年度采购管理系统升级项目（二期）-邀请函",
@@ -3873,6 +6248,141 @@
    "is_new": false
   },
   {
+   "title": "【市级】[S110000A001045204001]北京地铁10号线一期、房山线电梯更新工程电梯采购及安装工程中标结果公示",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxzbgg/20261230/5864842.html",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "地铁"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000C005117407001]北京电影学院2027-2029年度两校区技防系统维保服务采购项目公开招标公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxcggg/20261230/5865472.html",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "维保"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000C005116713001]北京增值电信业务扩大对外开放监管平台运行维护云计算服务采购项目更正公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxgzsx/20261230/5865241.html",
+   "date": "2026-12-30",
+   "stage": "更正",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "云计算"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000C005116396001]北京市政府网站集约化平台服务及运维项目（应用系统运维、业务运维、安全接入及运维）中标公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxzbjggg/20261230/5865692.html",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】[S110000C005116550001]信息化基础设施网络运维保障服务中标公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxzbjggg/20261230/5865522.html",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "运维"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】天安门地区管委会2027-2029年天安门广场预约参观系统市级政务云租用基础资源服务招标公告",
+   "url": "https://ggzyfw.beijing.gov.cn/xmcgzbgg/20261230/5865201.html",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "",
+   "matched_keywords": [
+    "政务云"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】北京增值电信业务扩大对外开放监管平台运行维护云计算服务采购项目更正公告",
+   "url": "https://ggzyfw.beijing.gov.cn/xmcggzgg/20261230/5865204.html",
+   "date": "2026-12-30",
+   "stage": "更正",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "云计算"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【市级】北京市退役军人事务局2027年政务云服务采购项目成交结果公告",
+   "url": "https://ggzyfw.beijing.gov.cn/xmcgzbjj/20261230/5865111.html",
+   "date": "2026-12-30",
+   "stage": "中标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "政务云"
+   ],
+   "match_scope": "title",
+   "is_new": true
+  },
+  {
+   "title": "【密云区】[S110000A001045524008]潮白河密怀顺段综合治理工程（一期）(其他)招标公告",
+   "url": "https://ggzyfw.beijing.gov.cn/jyxxggjtbyqs/20261230/5865633.html",
+   "date": "2026-12-30",
+   "stage": "招标",
+   "source": "bj_ggzyfw",
+   "source_name": "北京市公共资源交易服务平台",
+   "source_kind": "政府",
+   "province": "北京",
+   "matched_keywords": [
+    "博物馆"
+   ],
+   "match_scope": "content",
+   "is_new": true
+  },
+  {
    "title": "湖南海吉星供应链有限公司标准化配送中心（共享仓）项目网络及监控等综合布线工程升级调整项目候选人公示",
    "url": "https://ygcg.szexgrp.com/jyxxDetails.htm?bidSectionNumber=YG26ZY0063471-01&contentId=20852863&code=hxrgs",
    "date": "2026-12-29",
@@ -3945,7 +6455,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "明鑫大厦1#厂房八层报告厅装修工程项目",
@@ -3960,7 +6470,7 @@
     "报告厅"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "会展北国际酒店项目智能门锁采购项目更正公告",
@@ -3975,7 +6485,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年群星广场购物中心电梯维保服务结果公示",
@@ -3990,7 +6500,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年度信息化运维服务（国内采购）",
@@ -4005,7 +6515,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能深圳机场调蓄水池水面光伏发电项目（一期）工程管理与咨询服务[0310-ZBZX-服务-20260281]-招标公告",
@@ -4020,7 +6530,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳歌剧院项目主要展演区幕墙工程二标段-钢材招标采购公告",
@@ -4035,7 +6545,7 @@
     "剧院"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳城市轨道交通地铁19号线一期工程19101标-沙湖停车场综合工区预压块租赁公开竞价采购公告",
@@ -4051,7 +6561,7 @@
    ],
    "match_scope": "title",
    "bid_method": "竞价",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "酒店用品纸巾类供应商采购项目",
@@ -4066,7 +6576,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "橙果酒店东门店空气能热水泵一台",
@@ -4081,7 +6591,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "“网络安全红队工具服务采购”中标结果公示",
@@ -4096,7 +6606,7 @@
     "网络安全"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "御府名筑小区电梯维保候选人公示",
@@ -4111,7 +6621,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳大厦酒店安保服务采购项目候选人公示",
@@ -4141,7 +6651,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳大厦酒店客房楼层计件服务采购项目候选人公示",
@@ -4156,7 +6666,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳大厦酒店2027年餐饮服务及管事服务外包采购项目候选人公示",
@@ -4171,7 +6681,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "腾讯数码大厦与前海湾地铁站连接通道工程可行性研究报告编制服务（二次）结果公示",
@@ -4186,7 +6696,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "视听会商智能化系统集成服务项目",
@@ -4201,7 +6711,7 @@
     "系统集成"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "布吉农批2027年度安防维保服务外包",
@@ -4216,7 +6726,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "KSY2615项目四足巡检机器人及配套系统采购公告",
@@ -4231,7 +6741,7 @@
     "机器人"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "阜宁益林10MW光伏电站2027年度运维承包",
@@ -4246,7 +6756,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年信息化运维服务",
@@ -4261,7 +6771,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "国际演艺中心周边市政路污水管道新建工程甲供主材项目采购公告",
@@ -4276,7 +6786,7 @@
     "演艺中心"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "酒店用品塑料包装袋供应商采购项目",
@@ -4291,7 +6801,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳国际交流中心会议中心皮质会议用品采购项目",
@@ -4306,7 +6816,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027 年国商大厦电梯维保服务项目",
@@ -4321,7 +6831,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027 年翠竹苑电梯维保服务项目",
@@ -4336,7 +6846,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027 年湖景大厦电梯维保服务项目",
@@ -4351,7 +6861,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深铁运营2号线香景区间钢弹簧浮置板服役状态检测评估结果公告",
@@ -4366,7 +6876,7 @@
     "景区"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "国信证券机构交易外接网络安全隔离建设项目-网络入侵阻断系统设备采购定标结果公示",
@@ -4381,7 +6891,7 @@
     "网络安全"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "国信证券机构交易外接网络安全隔离建设项目-信创路由器采购定标结果公示",
@@ -4396,7 +6906,7 @@
     "信创"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "特发新小梅沙关于深圳美高梅酒店2026年客房纱帘的采购项目结果公示",
@@ -4411,7 +6921,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳希诺检测有限公司2026年信息化运维服务项目",
@@ -4426,7 +6936,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "布吉农批中心与大白菜科技公司签订资源性资产管理与经营系统技术运维及存储服务合同",
@@ -4441,7 +6951,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "北森招聘管理系统服务项目结果公示",
@@ -4456,7 +6966,7 @@
     "管理系统"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳中兴和泰海景酒店投资发展有限公司协议合同续签",
@@ -4471,7 +6981,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能锡林郭勒西乌珠穆沁旗电网侧压缩空气储能项目宣传展示及视频制作服务",
@@ -4486,7 +6996,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "市政污泥事业部关于2027年压力容器及其附属安全装置年度维保与检验服务采购采购公告",
@@ -4501,7 +7011,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能新疆分公司集团统一运维服务项目",
@@ -4516,7 +7026,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年湖滨新村电梯维保服务项目",
@@ -4531,7 +7041,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年文锦花园电梯维保服务项目",
@@ -4546,7 +7056,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "冷库维保项目服务续期结果公示",
@@ -4561,7 +7071,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年怡景花园电梯维保服务项目",
@@ -4576,7 +7086,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "生态园地铁通道灯箱广告设施建设与商业氛围提升服务采购项目（二次）",
@@ -4591,7 +7101,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳五洲国际酒店管理集团有限公司安全生产系统数字化资源服务项目直接委托",
@@ -4607,7 +7117,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "消防维保三项问题整改候选人公示",
@@ -4622,7 +7132,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "生态园地铁通道灯箱广告设施建设与商业氛围提升服务采购项目-采购失败公示",
@@ -4637,7 +7147,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "宿州水环境公司2027年-2028年管网、附属设施维保及应急抢修项目结果公告",
@@ -4652,7 +7162,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深汕粮库北库区地面巡逻机器人及配套设备采购项目候选人公示",
@@ -4667,7 +7177,7 @@
     "机器人"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "湾区未来科技城展厅沙盘模型制作服务公开询价询价采购公告",
@@ -4683,7 +7193,7 @@
    ],
    "match_scope": "title",
    "bid_method": "最低价",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "宝安书城电梯维保服务采购结果公示",
@@ -4698,7 +7208,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能保定发电有限公司环保视频监控硬盘录像机采购(二次）候选人公示",
@@ -4714,7 +7224,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳城市轨道交通地铁 19 号线一期工程19101标-沙湖停车场综合工区预应力混凝土二次采购第1次变更公告",
@@ -4729,7 +7239,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "沙湖水厂一期工程-全过程宣传视频服务分包（二次招标）公开竞价采购公告",
@@ -4745,7 +7255,7 @@
    ],
    "match_scope": "title",
    "bid_method": "竞价",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深城交政务信息化项目办公用房租赁服务",
@@ -4760,7 +7270,7 @@
     "信息化项目"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "宝安书城电梯维保服务采购候选人公示",
@@ -4775,7 +7285,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "泗县深能生物质发电有限公司2026年信息化运维服务项目",
@@ -4790,7 +7300,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "赛易特公司年度运维优化工作辅助配套项目中标结果公示",
@@ -4805,7 +7315,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "潮州市潮安区深能燃气有限公司2027-2028年综合信息化项目",
@@ -4820,7 +7330,7 @@
     "信息化项目"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能南控公司所属新能源电站2027年度消防设施维保服务项目结果公告",
@@ -4835,7 +7345,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年信息化运维服务（惠东分公司）",
@@ -4850,7 +7360,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能绿燃2027年信息化运维服务项目",
@@ -4865,7 +7375,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "景田天健花园2027年电梯维保服务单一来源采购邀请函",
@@ -4880,7 +7390,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "翠景园续签消防维保服务合同",
@@ -4895,7 +7405,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能北方能源控股有限公司宣传视频制作服务采购寻源",
@@ -4910,7 +7420,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "万德大厦AI视频分析网络设备中标候选人公示",
@@ -4925,7 +7435,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "城建云宸汇项目2026-2027年高低压配电房维保服务项目",
@@ -4940,7 +7450,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "城建云宸汇项目2026-2029年电梯维保服务采购项目",
@@ -4955,7 +7465,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳能源光明电力有限公司2027年信息化运维服务项目",
@@ -4970,7 +7480,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "小梅沙片区IDC及各地块IT设备维保项目结果公示",
@@ -4985,7 +7495,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "潮州市饶平县深能燃气有限公司2027年信息化运维服务",
@@ -5000,7 +7510,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "特发小梅沙投资网络信息安全加固及运维保障服务项目候选人公示",
@@ -5015,7 +7525,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "中山港口岸进境免税店施工项目(信息化建设)(二次)结果公示",
@@ -5030,7 +7540,7 @@
     "信息化建设"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场飞行区东南停机坪UPS采购项目终止公告",
@@ -5045,7 +7555,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市国贸科技园服务有限公司产业园分公司2027-2028年度柴油发电机组维保服务项目结果公示",
@@ -5060,7 +7570,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深城交政务信息化项目办公用房租赁服务采购-采购失败公示",
@@ -5075,7 +7585,7 @@
     "信息化项目"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【深圳MUJI】酒店2026年客房布草中标候选人公示",
@@ -5090,7 +7600,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深业泰富雅诗阁酒店项目外立面保洁公开招标公告",
@@ -5105,7 +7615,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027坪山消防维保",
@@ -5120,7 +7630,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广州五洲花城酒店保安服务外包采购项目招标公告",
@@ -5135,7 +7645,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能华盛(清远)燃气有限公司房屋租赁合同(清远建滔裕花园酒店606室)",
@@ -5150,7 +7660,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深能燃气(清远)有限公司房屋租赁合同(清远建滔裕花园酒店606室)",
@@ -5165,7 +7675,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于在办公租赁地建滔裕花园酒店停车事宜的协议",
@@ -5180,7 +7690,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "广州五洲花城酒店2026年度水果、蔬菜类食材采购项目（二次）中标结果公示",
@@ -5195,7 +7705,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "假日酒店龙城新苑13栋员工宿舍翻新改造工程中选结果公告",
@@ -5210,7 +7720,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场快件中心2026年海关智能卡口系统维保服务项目候选人公示",
@@ -5226,7 +7736,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场动力分公司暖通保障部冷却水泵变频器备件采购项目（二次）结果公示",
@@ -5241,7 +7751,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳地铁12号线设备仪器及工具采购项目（2026年度）结果公告",
@@ -5256,7 +7766,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "平湖街道山厦学校新建工程精装修及智能化工程板材、龙骨类招标采购公告",
@@ -5271,7 +7781,7 @@
     "智能化工程"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市宝安区深能环保有限公司一期26年12月锅炉专业系统开发工具软件（机器人）采购（二次）",
@@ -5286,7 +7796,7 @@
     "机器人"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "特发集团网络信息安全加固及运维保障服务项目费用分摊项目结果公示",
@@ -5301,7 +7811,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "池州市供水有限公司客户服务中心关于2027-2029年热线运维服务业务采购项目（二）中标候选人公示",
@@ -5316,7 +7826,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "全州深能环保有限公司2027年信息化运维服务合同",
@@ -5331,7 +7841,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "龙川新城三加一综合体（科技馆、文化馆、工人文化宫、集中商业）项目临时用电增容",
@@ -5346,7 +7856,7 @@
     "科技馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年前海桂湾酒店饮用水采购项目",
@@ -5361,7 +7871,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年和林格尔数据中心电锅炉系统维保项目",
@@ -5377,7 +7887,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深城交政务信息化项目办公用房租赁服务采购候选人公示",
@@ -5392,7 +7902,7 @@
     "信息化项目"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "万和证券2027年总部办公区IT运维外包服务采购项目候选人公示",
@@ -5407,7 +7917,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳国际交流中心会议中心生活垃圾清运服务合同续签",
@@ -5422,7 +7932,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云海酒店2027年度运营配套辅助岗位外包服务项目",
@@ -5437,7 +7947,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "云海酒店2027年安保外包服务项目",
@@ -5452,7 +7962,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场“来深飞”国际中转品牌营销服务项目中标结果公示",
@@ -5467,7 +7977,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "潮州市潮安区深能燃气有限公司2027年信息化运维服务",
@@ -5482,7 +7992,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "潮州市深能中创燃气有限公司2027年信息化运维服务",
@@ -5497,7 +8007,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市深能南部生态环保有限公司二期2027和2028年度能源工业互联网平台安全态势感知系统安全运维服务项目结果公示",
@@ -5513,7 +8023,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深铁酒店运营期保险服务项目（2027-2028年度）第二次中标结果公示",
@@ -5528,7 +8038,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "车公庙泰然工业区第一更新单元二期项目与7号线、9号线地铁连通道工程涉地铁安全影响评估结果公告",
@@ -5543,7 +8053,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深铁酒店运营期保险服务项目（2027-2028年度）第二次结果公告",
@@ -5558,7 +8068,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "贵安园区净水站年度维保服务候选人公示",
@@ -5573,7 +8083,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "前海深港创新产业园项目初步及施工图设计（一期）地铁出入口及附属设施与建筑一体化项目安全影响评估项目结果公告",
@@ -5588,7 +8098,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市深能南部生态环保有限公司一期2027和2028年度能源工业互联网平台安全态势感知系统安全运维服务项目结果公示",
@@ -5604,7 +8114,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "宜春宜阳小区2027年电梯维保服务采购项目中标结果公示",
@@ -5619,7 +8129,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026-2027年基础设施运营运维服务项目中标结果公示",
@@ -5634,7 +8144,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "东湖企服数字化资料与数据台账运维服务项目结果公示",
@@ -5650,7 +8160,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "(2027)深圳机场停车场和交通场站区域交通保障服务结果公示",
@@ -5665,7 +8175,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场集团2027年度通用管理类培训服务商招选项目公告",
@@ -5680,7 +8190,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年度深业置地资源租赁及办公信息化运维服务项目成交结果公示",
@@ -5695,7 +8205,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深业科技2027年度深业集团ERP系统运维服务采购项目成交结果公示",
@@ -5710,7 +8220,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳环水集团2027年度用友财务系统运维服务项目(二次采购)中标候选人公示",
@@ -5725,7 +8235,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年至2027年“管杆缆房”综合一体化运维巡检劳务服务项目(二次)",
@@ -5740,7 +8250,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "视频会议系统调度与处理类设备采购项目(二次)",
@@ -5755,7 +8265,7 @@
     "视频会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "天健智能楼宇四害防治组药品的采购项目成交候选人公示",
@@ -5770,7 +8280,7 @@
     "智能楼宇"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深业科技2026-2027年深业集团地产售楼系统运维服务采购项目成交结果公示",
@@ -5785,7 +8295,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "河源电厂2027年信息化运维服务",
@@ -5800,7 +8310,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "全州深能环保有限公司2026年信息化运维服务项目",
@@ -5815,7 +8325,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场飞行区综合类工程设计服务项目（2026-2028）三次招选",
@@ -5830,7 +8340,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "丰达电厂2027~2028年全厂起重机械年度维保询价",
@@ -5846,7 +8356,7 @@
    ],
    "match_scope": "title",
    "bid_method": "最低价",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳时尚小镇美憬阁精选酒店2027年度消防系统维护保养服务结果公示",
@@ -5861,7 +8371,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026年深铁塘朗城君璞酒店餐饮易耗品及清洁工具项目成交候选人公示",
@@ -5876,7 +8386,7 @@
     "酒店"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "城建集团信息化系统信创符合性审查项目结果公示",
@@ -5891,7 +8401,7 @@
     "信创"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "地铁大厦2027-2028年外墙楼宇logo和精神堡垒委外维保服务项目结果公告",
@@ -5922,7 +8432,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳时尚小镇美憬阁精选酒店打印机租赁服务采购结果公示",
@@ -5983,7 +8493,7 @@
     "文化中心"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "鹤壁市深水山污水处理有限公司2026-2028年度生产物资招标（阳离子PAM标段）采购...",
@@ -6117,7 +8627,7 @@
     "智能化工程"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "宝安新桥东重点城市更新项目新桥东先进制造产业园五号园区及科创五中心智能化工程截标信息",
@@ -6134,7 +8644,7 @@
     "智能化工程"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【延续合同】2026年龙岗区数字化城管监督员服务项目(重新采购第1次)合同公示",
@@ -6151,7 +8661,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "大数据精准教学和阅卷考试系统服务的采购结果公告",
@@ -6168,7 +8678,7 @@
     "大数据"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】市公安局政务信息系统开发服务项目（软件开发-警务协同）合同公示",
@@ -6185,7 +8695,7 @@
     "软件开发"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市中西医结合医院智能采血管理系统购置项目中标（成交）结果公告",
@@ -6202,7 +8712,7 @@
     "管理系统"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "样本评价及共享管理系统的采购结果公告",
@@ -6219,7 +8729,7 @@
     "管理系统"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市政务服务和数据管理局市政务和数据局政务信息化运维服务项目（2027年度）-市政府管理服务指挥中心和市一体化协同办公平台意向公开",
@@ -6237,7 +8747,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】深圳信息职业技术大学智能制造场景人工智能技术应用项目合同公示",
@@ -6254,7 +8764,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市公安局盐田分局盐田区一、二类视频监控外包服务采购意向公开",
@@ -6272,7 +8782,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于深圳清华大学研究院河套分院（粤港澳大湾区（广东）国创中心国际总部）大模型推理服务器采购项目的采购失败公告",
@@ -6289,7 +8799,7 @@
     "大模型"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "国产大模型服务项目招标失败公告",
@@ -6306,7 +8816,7 @@
     "大模型"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于医鸿社康智慧中医药服务智能体项目的采购失败公告",
@@ -6323,7 +8833,7 @@
     "智能体"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市罗湖区财政局国库支付中心2027年度综合财务管理平台运维服务采购项目的采购结果公告",
@@ -6340,7 +8850,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市南山区平山学校2027年游泳馆运维及课程服务采购招标公告",
@@ -6358,7 +8868,7 @@
     "游泳馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市生态环境局福田管理局福田区环境自动监测网点运维服务意向公开",
@@ -6375,7 +8885,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市政务服务和数据管理局市政务和数据局政务信息化运维服务项目（2027年度）-“深治慧”平台和关键绩效调度信息系统意向公开",
@@ -6392,7 +8902,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "两院区维修维保项目论证咨询服务的采购结果公告",
@@ -6409,7 +8919,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2027年新闻广播宣传项目的采购结果公告",
@@ -6426,7 +8936,7 @@
     "广播"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于深圳市广播电视技术中心2027年供配电设备维护保养采购项目（第二次）的采购失败公告",
@@ -6443,7 +8953,7 @@
     "广播"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "宝安图书馆慧科新闻检索平台服务的采购结果公告",
@@ -6460,7 +8970,7 @@
     "图书馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】深圳图书馆自助图书馆服务机维修维护合同公示",
@@ -6477,7 +8987,7 @@
     "图书馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市梧桐山风景区管理处2027年梧桐山风景区零星修缮项目意向公开",
@@ -6494,7 +9004,7 @@
     "景区"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市盐田高级中学师生往返海山地铁站接驳车、特殊活动用车、走读录取生定制巴士服务项目（A）招标公告(重新采购第1次)",
@@ -6511,7 +9021,7 @@
     "地铁"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深汕湾机器人小镇市政道路建设工程发展大道施工总承包",
@@ -6528,7 +9038,7 @@
     "机器人"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "招商银行总部大厦项目T4栋智能化及会议系统工程资审及业绩公示",
@@ -6545,7 +9055,7 @@
     "会议"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳宝安国际机场T2航站区及配套设施工程电梯采购及安装工程开标情况",
@@ -6562,7 +9072,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳机场智慧能源运控巡视系统（一阶段）建设项目最高投标限价",
@@ -6579,7 +9089,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "平湖火车站内涝点治理二期工程造价咨询中标结果公示",
@@ -6596,7 +9106,7 @@
     "车站"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "平湖火车站内涝点治理二期工程造价咨询定标结果公示",
@@ -6613,7 +9123,7 @@
     "车站"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市儿童医院两院区一体化信息化建设方案咨询设计服务项目的采购结果公告",
@@ -6630,7 +9140,7 @@
     "信息化建设"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "数字化摄影X射线机一套（DR)采购项目的采购公告",
@@ -6647,7 +9157,7 @@
     "数字化"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "市卫生健康委数据治理服务项目（2026年）（A）招标公告",
@@ -6664,7 +9174,7 @@
     "数据治理"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市第二高级中学中心校区智慧校园管理—信息化运维服务的采购结果公告",
@@ -6682,7 +9192,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "学生宿舍视频监控增补招标公告",
@@ -6700,7 +9210,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】深汕特别合作区视频监控综合运维服务（2027年）项目合同公示",
@@ -6718,7 +9228,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳莲花山学校LED屏采购项目（A）招标公告(重新采购第1次)",
@@ -6735,7 +9245,7 @@
     "LED"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【初始合同】深圳市公安局龙岗分局雪亮工程大运维维护服务项目合同公示",
@@ -6752,7 +9262,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市广播电视技术中心2027年供配电设备维护保养采购项目（第三次）的采购公告",
@@ -6769,7 +9279,7 @@
     "广播"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【延续合同】深圳市广播电视技术中心2026年物业管理服务项目合同公示",
@@ -6786,7 +9296,7 @@
     "广播"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "校园广播系统升级改造项目的采购结果公告",
@@ -6803,7 +9313,7 @@
     "广播"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于深圳市文化馆新馆2027年度物业管理服务项目的更正公告",
@@ -6820,7 +9330,7 @@
     "文化馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "深圳市文化馆消防设施维护保养及驻点技术服务项目的采购结果公告",
@@ -6837,7 +9347,7 @@
     "文化馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "【延续合同】深圳市宝安区公共文化体育服务中心图书馆和城市规划展览馆物业管理服务项目合同公示",
@@ -6854,7 +9364,7 @@
     "图书馆"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "中共安新县委政法委员会社会治安视频监控系统建设服务项目成...",
@@ -7073,7 +9583,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "ZFCG-G2026128号许昌市公安局“许昌市公安局许昌市中心城区交通设施统一运维项目（基础设施标段）项目”-中标公告",
@@ -7088,7 +9598,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南省第二监狱视频监控升级改造项目（二次）-公开招标公告",
@@ -7104,7 +9614,7 @@
     "视频"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南省国土空间调查规划院河南省自然资源“一张图”数据治理项目设备采购项目成交结果公告",
@@ -7119,7 +9629,7 @@
     "数据治理"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南省南水北调渠首生态环境监测应急中心丹江口库区地表水自动监测站运维项目-成交公告",
@@ -7134,7 +9644,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南省公安厅公安云计算平台交换机采购项目-公开招标公告",
@@ -7149,7 +9659,7 @@
     "云计算"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "郑州新郑国际机场北货运区跨境电商空运中心配套空侧作业棚项目施工总承包招标公告",
@@ -7164,7 +9674,7 @@
     "机场"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南省图书馆2027-2028年度安保服务项目-中标公告",
@@ -7179,7 +9689,7 @@
     "图书馆"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "郑州大学第五附属医院人工智能体重管理系统采购项目-中标公告",
@@ -7195,7 +9705,7 @@
     "人工智能"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南省郑州生态环境监测中心2027年环境空气自动监测运维项目-成交公告",
@@ -7210,7 +9720,7 @@
     "运维"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "河南中医药大学第一附属医院导管室飞利浦DSA设备维保服务采购项目-中标公告",
@@ -7225,7 +9735,7 @@
     "维保"
    ],
    "match_scope": "title",
-   "is_new": false
+   "is_new": true
   },
   {
    "title": "南网储能公司2027年-2028年科技成果转化支撑服务，储能科研院电力储能用烟火式熔断器智能控制技...",
@@ -16493,7 +19003,7 @@
    "province": "陕西",
    "zbr_name": "中国外运股份有限公司工程设备运输分公司",
    "gg_guid": "4837c118-c942-4f89-85b2-0bea58c110a0",
-   "end_date": "2026-12-31",
+   "end_date": "2027-01-05",
    "project_no": "G1100000175304280001",
    "zb_method": "1",
    "ciesco_type": "menhugglist",
@@ -29145,7 +31655,7 @@
    "_nofilter": true,
    "_src_province": "广东",
    "province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "关于生殖医学中心病案数字化扫描与异地托管仓储服务项目的更正公告",
@@ -36336,7 +38846,7 @@
    "_nofilter": true,
    "_src_province": "广东",
    "province": "安徽",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "龙岗区二次供水设施提标改造工程（查漏补缺）—深水龙岗水务集团供水片区项目企...",
@@ -300666,7 +303176,7 @@
     "dataLeiXing": "",
     "gongGaoType": "1"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "会议椅采购项目(第1次)小额零星采购公告",
@@ -301856,7 +304366,7 @@
     "dataLeiXing": "",
     "gongGaoType": "1"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "孖洲岛2026年度基础设施维保&零星工程服务年度采购-询比采购公告",
@@ -313872,7 +316382,7 @@
    "_nofilter": true,
    "_src_province": "广东",
    "bid_method": "最低价",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "松岗水务运营中心2026年度五指耙水厂双画面显示器升级改造、中控投屏及厂区LED大屏智能化改造...",
@@ -313885,7 +316395,7 @@
    "source_kind": "国企",
    "_nofilter": true,
    "_src_province": "广东",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "SZUCG20260560HW 实验室智能管理系统 中标（成交）结果公告",
@@ -313903,7 +316413,7 @@
     "管理系统"
    ],
    "match_scope": "title",
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "SZUCG20260666EQ 立式钢琴（12.11）下午",
@@ -314698,7 +317208,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "智慧海事视频纳管与融合应用模块系统建设项目结果公告",
@@ -314743,7 +317253,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "上海静安苏河湾【静安苏河湾】-一期-静安苏河湾项目展示区灯光设计服务成交候选人公示",
@@ -314788,7 +317298,7 @@
     "dataLeiXing": "4",
     "gongGaoType": "2"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "丹东港集装箱分公司2026年数字化弱电集成改造项目成交候选人公示",
@@ -315055,7 +317565,7 @@
     "dataLeiXing": "1",
     "gongGaoType": "2"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "北京公司职能采购-0299北京招商-写字楼项目委托服务-北京新时代成交候选人公示",
@@ -316125,7 +318635,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "招商局集团2026年大模型算力集群管理平台维保项目结果公告",
@@ -316171,7 +318681,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "2026机器人和智能制造技术与标准创新发展(重庆)大会合作结果公告",
@@ -316216,7 +318726,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "招商积余安徽公司金科博翠天辰项目电梯维保服务结果公告",
@@ -316261,7 +318771,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "三亚招商海月花园物业管理处-三亚招商海月花园-三亚招商海月花园电梯维保采购结果公告",
@@ -316306,7 +318816,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "招商车研出口认证GSR组合驾驶机器人测试系统采购项目中标结果公告",
@@ -316351,7 +318861,7 @@
     "dataLeiXing": "1",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "智能喷砂、喷漆机器人系统研发结果公告",
@@ -316396,7 +318906,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "船舶检验监督管理系统建设项目结果公告",
@@ -316441,7 +318951,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "招商港科铁路运营管理系统专网通信设备项目结果公告",
@@ -316486,7 +318996,7 @@
     "dataLeiXing": "5",
     "gongGaoType": "3"
    },
-   "is_new": true
+   "is_new": false
   },
   {
    "title": "甘肃省疾病预防控制中心细菌检验设备项目(二次)招标公告",
